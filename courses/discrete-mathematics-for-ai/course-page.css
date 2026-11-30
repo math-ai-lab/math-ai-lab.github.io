@@ -318,10 +318,22 @@ select {
 }
 
 
-.course-nav-menu li:first-child a {
-
-    color: var(--accent);
-
+/* The linked wordmark is the single route to the lab homepage. */
+.course-nav-menu li:has(> .cta-secondary) { display: none; }
+.course-header .navbar-logo {
+    gap: .5rem;
+    color: #152d46;
+    font: 700 clamp(1.2rem, 2vw, 1.55rem)/1.15 Georgia, serif;
+}
+.course-nav-menu a {
+    font: 500 .9rem/1.45 system-ui, sans-serif;
+    color: #20364f;
+    text-underline-offset: .3em;
+}
+.course-nav-menu a:is(:hover, :focus-visible) {
+    background: #edf6f7;
+    color: #15566d;
+    text-decoration: underline;
 }
 
 
