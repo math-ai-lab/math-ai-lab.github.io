@@ -2,6 +2,7 @@
   "artifacts": [
     {
       "title": "ThinkXP",
+      "featured": true,
       "summary": "Explore the learning and assessment prototype in development.",
       "url": "thinkxp.html",
       "date": "2026-11-23"

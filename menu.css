@@ -1,0 +1,8 @@
+.menu-toggle { display: none; }
+@media (max-width: 960px) {
+  header:has(.menu-toggle) { display:flex; flex-flow:row nowrap; justify-content:space-between; align-items:center; position:relative; z-index:20; }
+  header .menu-toggle { display:grid; place-content:center; width:44px; height:44px; padding:0; background:#163746; color:white; font-size:24px; }
+  header .menu-toggle[aria-expanded="false"] + nav { display:none; }
+  header .menu-toggle[aria-expanded="true"] + nav { display:flex; position:absolute; top:100%; right:0; width:min(82vw,300px); max-height:75vh; overflow:auto; flex-flow:column nowrap; align-items:stretch; gap:0; padding:12px; background:white; color:#163746; box-shadow:0 10px 25px #10293033; }
+  header .menu-toggle + nav a { padding:12px 16px; }
+}

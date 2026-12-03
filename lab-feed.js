@@ -15,7 +15,7 @@
     const blogs=catalog.blogs.map(v=>({...v,type:'Blog'}));
     const projects=(catalog.projects||[]).map(v=>({...v,type:'Project'}));
     const list=mode==='projects'?projects:mode==='videos'?media:mode==='blogs'?blogs:mode==='artifacts'?artifacts:[...projects,...artifacts,...blogs,...media];
-    const cards=list.filter(v=>safe(v.url)&&Date.parse(v.date)<=Date.now()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,mode==='news'?3:mode==='videos'?3:Infinity);
+    const cards=list.filter(v=>safe(v.url)&&Date.parse(v.date)<=Date.now()).sort((a,b)=>(mode === "news" && (Number(!!b.featured) - Number(!!a.featured))) || Date.parse(b.date)-Date.parse(a.date)).slice(0,mode==='news'?3:mode==='videos'?3:Infinity);
     const rail=host.querySelector('.feed-rail');rail.replaceChildren();
     for(const v of cards){
       const card=document.createElement('a');card.className='feed-card';card.href=safe(v.url);
