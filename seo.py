@@ -27,6 +27,7 @@ def add_metadata(file, html):
             f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
             f'<meta property="og:title" content="{title}"><meta property="og:description" content="{description}">')
     if key == "index":
+        tags += '<meta property="og:site_name" content="Math &amp; AI Lab"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Math & AI Lab", "alternateName": ["Mathematics & Artificial Intelligence Lab", "mathailab.pk"], "url": "https://mathailab.pk/"}</script>'
         organization = {"@context":"https://schema.org","@type":"Organization","name":"Math & AI Lab","url":BASE,
                         "founder":{"@type":"Person","name":"Dr. Hira Benish"},"sameAs":["https://github.com/math-ai-lab"]}
         tags += '<script type="application/ld+json">' + json.dumps(organization) + '</script>'

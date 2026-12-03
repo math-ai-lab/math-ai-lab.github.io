@@ -1,4 +1,7 @@
 # Math & AI Lab
+
+[Official Math & AI Lab website](https://mathailab.pk/) · Independent research and innovation initiative founded by Dr. Hira Benish. Explore [digital artifacts](https://mathailab.pk/artifacts.html) and [mathematics courses](https://mathailab.pk/courses.html).
+
 Open index.html locally or serve the repository root with python -m http.server.
 ## Digital Artifacts
 
