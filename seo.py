@@ -29,6 +29,6 @@ def add_metadata(file, html):
     if key == "index":
         tags += '<meta property="og:site_name" content="Math &amp; AI Lab"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Math & AI Lab", "alternateName": ["Mathematics & Artificial Intelligence Lab", "mathailab.pk"], "url": "https://mathailab.pk/"}</script>'
         organization = {"@context":"https://schema.org","@type":"Organization","name":"Math & AI Lab","url":BASE,
-                        "founder":{"@type":"Person","name":"Dr. Hira Benish"},"sameAs":["https://github.com/math-ai-lab"]}
+                        "founder":{"@type":"Person","@id":BASE+"about.html#founder","name":"Dr. Hira Benish","jobTitle":"Founder & Director","url":BASE+"about.html#founder","sameAs":["https://drhirabenish.github.io/"]},"sameAs":["https://github.com/math-ai-lab"]}
         tags += '<script type="application/ld+json">' + json.dumps(organization) + '</script>'
     return re.sub(r'<title>.*?</title><meta name="description" content="[^"]*">', lambda _: tags, html, count=1)

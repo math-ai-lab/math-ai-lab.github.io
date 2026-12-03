@@ -18,3 +18,6 @@ Create the repository in the founder-controlled organization. Push this folder t
 Use individual GitHub accounts, issue or pull request review, and record each contributor and role. Grant access per repository. Keep organization ownership, two-factor recovery codes and hosting recovery in the founder’s control. Keep an independent clone and periodic release archives. Do not commit credentials or private student or project data.
 ## Model
 The transit line is an idealized unweighted path. Sensors report exact shortest-path distances. A single remaining candidate enables dispatch; the highlighted route is the unique path from C. A fault at C requires no travel. All incidents are simulated.
+
+### Release checks
+Run `python build.py` and `python check_release.py`. Stage the reviewed output, rebuild, and run `git diff --exit-code` to check reproducibility. After deployment, run `python check_release.py --live`. At phone width, tap the menu, open a page, and follow the first homepage news card to ThinkXP.
