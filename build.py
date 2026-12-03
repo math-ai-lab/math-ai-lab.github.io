@@ -1,5 +1,6 @@
 """Build the offline-compatible review site using the Python standard library."""
 from pathlib import Path
+from seo import add_metadata
 from studio import enrich, learning
 from scanner import scanner
 from html import escape
@@ -34,7 +35,7 @@ def page(file,title,body):
         body = body.replace('</h1>', '</h1>'+course_link, 1)
     body=enrich(file,body)
     html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} | Math &amp; AI Lab</title><meta name="description" content="Explore digital artifacts, graph experiments and learning resources from Math &amp; AI Lab."><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="studio.css?v=compact-1"><link rel="stylesheet" href="news.css?v=motion2"><link rel="stylesheet" href="cinema.css?v=overview"><link rel="stylesheet" href="footer.css"><link rel="stylesheet" href="menu.css"><script defer src="menu.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary">{nav}</nav></header><main id="main">{body}</main>{(root/'footer.html').read_text()}<script defer src="locator.js"></script><script defer src="studio.js"></script><script defer src="lab-feed.js?v=latest2"></script></body></html>'''
-    (root/file).write_text(html)
+    (root/file).write_text(add_metadata(file, html))
 home = (root/'cinema.html').read_text() + '<script defer src="cinema.js?v=overview"></script><div class="lab-trail">'
 outputs = [
     ('artifacts.html#incident', 'Interactive experiments', 'Use sensor distances to locate a fault on a five-station network.', 'Try the experiment'),
