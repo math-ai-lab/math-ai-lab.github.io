@@ -10,6 +10,13 @@
   ],
   "blogs": [
     {
+      "title": "It Sounds Like Your Sister. Is It Really Her?",
+      "summary": "Two sounds. One apparent match. Play both tones and uncover the hidden math of voice matching.",
+      "url": "ai-voice-scam-test.html",
+      "date": "2026-12-07",
+      "thumbnail": "assets/blogs/ai-voice-scam-cover.png"
+    },
+    {
       "title": "What Does GPT Actually Learn?",
       "summary": "Start with five points and two parameters. Adjust a weight, watch the prediction change, and see how the idea scales to a language model.",
       "url": "what-does-gpt-learn.html",
