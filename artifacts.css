@@ -132,3 +132,24 @@
   #mini-labs .mini-card-link{display:flex;flex-direction:column}
   #mini-labs .mini-illustration{border-radius:calc(1rem - 1px) calc(1rem - 1px) 0 0}
 }
+
+/* Locate the Fault: an illustrated reading from the Loop experiment. */
+.gallery-cards #incident{border-color:#bfb8e6;box-shadow:0 4px 16px #34246515}
+.gallery-cards .fault-thumb{
+  background:radial-gradient(ellipse at 7% 15%,#155e80 0,transparent 54%),
+             radial-gradient(ellipse at 96% 96%,#6b378a 0,transparent 64%),
+             linear-gradient(118deg,#142d55,#342058);
+}
+.gallery-visual.fault-thumb svg{display:block;width:100%;height:100%}
+#incident .gallery-copy{background:linear-gradient(155deg,#f9f5ff,#fcfdff 76%)}
+#incident .gallery-status{background:#eae0fb;color:#4e3279}
+#incident .gallery-copy a{color:#4f3381}
+@media(max-width:650px){.gallery-visual.fault-thumb{height:clamp(100px,32vw,137px)}}
+@media(prefers-reduced-motion:no-preference){
+  .fault-thumb-pulse{transform-box:fill-box;transform-origin:center}
+  #incident:focus-within .fault-thumb-pulse{animation:fault-card-ping 1.5s ease-out 2}
+  @keyframes fault-card-ping{0%,100%{opacity:1;transform:scale(1)}70%{opacity:.36;transform:scale(1.28)}}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #incident:hover .fault-thumb-pulse{animation:fault-card-ping 1.5s ease-out 2}
+}
