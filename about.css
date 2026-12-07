@@ -66,19 +66,18 @@
 .about-redesign .about-steps li:not(:last-child):after{content:"→";position:absolute;right:-14px;top:42%;z-index:2;color:#2757a3;background:#edf4ff;font-weight:850;width:13px;text-align:center}
 .about-redesign .about-steps strong{display:block;font-size:1.14rem;letter-spacing:-.03em}
 .about-redesign .about-steps span{font-size:.89rem;color:var(--muted)}
-.about-redesign .about-people{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.about-redesign .about-person,.about-redesign .about-collab{padding:25px;border-radius:15px;border:1px solid var(--line);background:#fff}
+.about-redesign .about-person{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(18px,4vw,54px);padding:clamp(18px,3vw,36px);border-radius:15px;border:1px solid var(--line);background:#fff}
 .about-redesign .about-people h2{font-size:clamp(1.55rem,2.4vw,1.85rem);letter-spacing:-.025em;margin:7px 0 10px}
 .about-redesign .about-people ul{padding-left:19px;margin:0 0 14px;color:var(--muted);font-size:.92rem}
 .about-redesign .about-people li+li{margin-top:3px}
-.about-redesign .about-people a{font-weight:740;color:#174992;text-underline-offset:3px}
+.about-redesign .about-people a{display:inline-block;margin:0 16px 3px 0;font-weight:740;color:#174992;text-underline-offset:3px}
 @media(max-width:880px){
 .about-redesign .about-hero-grid{gap:25px;padding-block:48px}
 .about-redesign .about-wrap{width:calc(100% - 44px)}
 }
 @media(max-width:660px){
 .about-redesign .about-wrap{width:calc(100% - 32px)}
-.about-redesign .about-hero-grid,.about-redesign .about-cards,.about-redesign .about-people,.about-redesign .about-steps{grid-template-columns:1fr}
+.about-redesign .about-hero-grid,.about-redesign .about-cards,.about-redesign .about-person,.about-redesign .about-steps{grid-template-columns:1fr}
 .about-redesign .about-hero-grid{gap:25px;padding-block:34px}
 .about-redesign .about-hero h1{font-size:clamp(2.38rem,10vw,3.2rem);margin-block:12px}
 .about-redesign .about-lead{font-size:.98rem}

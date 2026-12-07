@@ -57,7 +57,7 @@ page('thinkxp.html',name,'<p><a href="artifacts.html">← Digital Artifacts</a><
 sections={
 'learning':('Learning &amp; resources','Mathematics Behind AI connects classroom mathematics to computational examples.','Try graph-based reasoning','Use the Digital Artifacts fault locator to compare one sensor with two. Before connecting sensor E, predict which pairs of stations the control room can distinguish. Explore teaching resources through the founder’s academic site.','https://drhirabenish.github.io/teaching.html','Explore teaching resources'),
 'contact':('Contact','For collaboration, artifact feedback, or teaching enquiries, contact Dr. Hira Benish, Founder &amp; Director.','Start a conversation','Include the project or resource name and the question you want to explore. For feedback on a digital artifact, include the steps you tried and what you observed.','https://drhirabenish.github.io/contact.html','Open Dr. Hira Benish’s contact page')}
-page('about.html','About the lab','<link rel="stylesheet" href="about.css?v=home-type-2">' + (root / 'about-content.html').read_text())
+page('about.html','About the lab','<link rel="stylesheet" href="about.css?v=mission-first-3">' + (root / 'about-content.html').read_text())
 page('collaborations.html', 'Collaborations', (root / 'collaborations-content.html').read_text())
 page('research.html', 'Research', (root / 'research-content.html').read_text())
 for slug,(title,intro,heading,detail,url,label) in sections.items():
