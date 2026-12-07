@@ -1,14 +1,23 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Interactive Mathematics Tools and Digital Artifacts | Math &amp; AI Lab</title><meta name="description" content="Explore mathematical tools from the lab and investigate how graph distances help locate a fault on a transit network."><link rel="canonical" href="https://mathailab.pk/artifacts.html"><meta property="og:url" content="https://mathailab.pk/artifacts.html"><meta property="og:title" content="Interactive Mathematics Tools and Digital Artifacts | Math &amp; AI Lab"><meta property="og:description" content="Explore mathematical tools from the lab and investigate how graph distances help locate a fault on a transit network."><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="studio.css?v=compact-1"><link rel="stylesheet" href="news.css?v=motion2"><link rel="stylesheet" href="cinema.css?v=overview"><link rel="stylesheet" href="footer.css"><link rel="stylesheet" href="menu.css"><script defer src="menu.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="/">Home</a><a href="about.html">About</a><a aria-current="page" href="artifacts.html">Digital Artifacts</a><a href="research.html">Research</a><a href="collaborations.html">Collaborations</a><a href="courses.html">Learning</a><a href="blogs.html">Blogs</a><a href="youtube.html">YouTube</a><a href="contact.html">Contact</a></nav></header><main id="main"><link rel="stylesheet" href="lab-grid.css">
-<link rel="stylesheet" href="artifacts.css">
+<link rel="stylesheet" href="artifacts.css?v=gallery-1">
 <div class="art-page">
-  <h1>Digital Artifacts</h1>
+  <section class="gallery-hero" aria-labelledby="gallery-title">
+    <span class="gallery-label">MATH &amp; AI LAB / PROJECT GALLERY</span>
+    <h1 id="gallery-title">Digital Artifacts</h1>
+    <p class="gallery-lede">Try the mathematics behind AI.</p>
+    <p>Run a graph experiment, see how moving a point changes a prediction, or explore how we’re building a learning game.</p>
+    <a class="gallery-jump" href="#gallery">Explore the artifacts ↓</a>
+    <svg class="gallery-motif" viewBox="0 0 420 200" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width="1.4"><path d="M25 121 123 63 219 110 316 43 391 91 345 159 219 110 142 165 25 121M123 63l19 102m174-122 29 116"/><circle cx="219" cy="110" r="39" stroke-dasharray="3 5"/><circle cx="219" cy="110" r="62" opacity=".5" stroke-dasharray="3 6"/></g><g fill="currentColor"><circle cx="25" cy="121" r="5"/><circle cx="123" cy="63" r="7"/><circle cx="219" cy="110" r="10" fill="#82edda"/><circle cx="316" cy="43" r="7"/><circle cx="391" cy="91" r="5"/><circle cx="345" cy="159" r="7"/><circle cx="142" cy="165" r="6"/></g></svg>
+  </section>
+  <section class="gallery-index" id="gallery" aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">Choose an artifact</h2>
+    <div class="gallery-cards">
+      <article><div class="gallery-visual gv-graph"><svg viewBox="0 0 220 64" aria-hidden="true"><path d="m18 38 45-14 47 21 47-21 45 14" fill="none" stroke="#9ce9da" stroke-width="2"/><g fill="#9ce9da"><circle cx="18" cy="38" r="4"/><circle cx="63" cy="24" r="4"/><circle cx="110" cy="45" r="7"/><circle cx="157" cy="24" r="4"/><circle cx="202" cy="38" r="4"/></g></svg></div><div class="gallery-copy"><span class="gallery-status">Interactive experiment</span><h3>Locate the fault</h3><p>Use two sensor readings to narrow down which station has a fault.</p><a href="#incident">Run the experiment →</a></div></article>
+      <article><div class="gallery-visual gv-bench"><svg viewBox="0 0 220 64" aria-hidden="true"><path d="M43 54 178 14" stroke="#8b6bc4" stroke-width="2" stroke-dasharray="4 4"/><g fill="#825db4"><circle cx="68" cy="23" r="4"/><circle cx="91" cy="15" r="4"/><circle cx="137" cy="16" r="4"/></g><g fill="#287f91"><circle cx="97" cy="51" r="4"/><circle cx="144" cy="44" r="6"/><circle cx="168" cy="34" r="4"/></g></svg></div><div class="gallery-copy"><span class="gallery-status">Interactive tool</span><h3>Mathematical Workbench</h3><p>Explore classification, connectivity and best-fit lines using the same data.</p><a href="#workbench">Open the workbench →</a></div></article>
+      <article id="thinkxp"><div class="gallery-visual gv-think"><img src="assets/thinkxp-thumbnail.svg" alt="" width="900" height="600"></div><div class="gallery-copy"><span class="gallery-status prototype">Prototype · In development</span><h3>ThinkXP</h3><p>See how a learning game combines questions, gameplay and progress tracking.</p><a href="thinkxp.html">View prototype details →</a></div></article>
+    </div>
+  </section>
   <div class="art-layout">
-    <nav class="art-directory" aria-label="Artifact directory">
-      <strong>Artifact directory</strong>
-      <a href="#incident">Fault investigation</a>
-      <a href="#thinkxp">ThinkXP</a>
-      <a href="#workbench">Mathematical workbench</a>
-    </nav>
     <div class="art-content">
       <section id="incident" class="investigation">
         <h2>Can you locate the fault?</h2>
@@ -29,20 +38,8 @@
         <details><summary>Could one sensor locate every fault?</summary><p>Yes. From endpoint A, the five stations are 0, 1, 2, 3 and 4 stops away. Each distance identifies exactly one station. In graph theory, A alone forms a resolving set for this path.</p></details>
         <noscript>Enable JavaScript to place a sensor and dispatch the crew.</noscript>
       </section>
-      <section id="thinkxp">
-        <h2>ThinkXP</h2>
-        
-        <div class="thinkxp-preview">
-          <a href="thinkxp.html" aria-label="View ThinkXP prototype details"><img src="assets/thinkxp-thumbnail.svg" width="900" height="600" loading="lazy" alt="ThinkXP with illustrated mathematics and progress tiles" style="display:block;width:100%;height:auto"></a>
-          <div class="prototype-note">
-            <small>Flagship prototype · In development</small>
-            <p>ThinkXP brings questions, gameplay, and learner progress into one experience.</p>
-            <a href="thinkxp.html">View prototype details →</a>
-          </div>
-        </div>
-      </section>
       <section id="workbench"><h2>Mathematical workbench</h2><p>Move one point. What changes? Explore classification, connectivity, and optimization with the same observations.</p>
-        <aside class="bench" aria-label="Interactive mathematical workbench"><canvas class="wave-field" aria-hidden="true"></canvas><div class="bench-top"><div class="modes" aria-label="Experiment"><button aria-pressed="true">Classify</button><button aria-pressed="false">Connect</button><button aria-pressed="false">Optimize</button></div><button type="button" id="play-motion">Play motion</button></div><h2 id="question">Can you change the prediction?</h2><p id="hint">Drag the white point or use the arrow keys.</p><svg id="field" viewBox="0 0 100 50" tabindex="0" role="group" aria-labelledby="question hint"></svg><label id="adjust" hidden><span></span> <input type="range"></label><button id="fit" hidden>Find best fit</button><output id="result" aria-live="polite"></output><details><summary>How it works</summary><p id="method"></p></details></aside><script src="workbench.js?v=motion2" defer></script>
+        <aside class="bench" aria-label="Interactive mathematical workbench"><canvas class="wave-field" aria-hidden="true"></canvas><div class="bench-top"><div class="modes" aria-label="Experiment"><button aria-pressed="true">Classify</button><button aria-pressed="false">Connect</button><button aria-pressed="false">Optimize</button></div><button type="button" id="play-motion">Play motion</button></div><h2 id="question">Can you change the prediction?</h2><p id="hint">Drag the white point or use the arrow keys.</p><svg id="field" viewBox="0 0 100 50" tabindex="0" role="group" aria-labelledby="question hint"></svg><label id="adjust" hidden><span></span> <input type="range"></label><button id="fit" hidden>Find best fit</button><output id="result" aria-live="polite"></output><details><summary>How it works</summary><p id="method"></p></details></aside><script src="workbench.js?v=gallery-1" defer></script>
 
       </section>
       <a class="art-next" href="research.html">Next: Research →</a>

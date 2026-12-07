@@ -65,7 +65,7 @@
   svg.onkeydown=e=>{const delta={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,2],ArrowDown:[0,-2]}[e.key];if(delta&&mode==='Classify'){e.preventDefault();probe=[clamp(probe[0]+delta[0],100),clamp(probe[1]+delta[1],50)];draw()}};
   select(mode);
   const bench=svg.closest('.bench');
-  const hero=bench.closest('.hero');
+  const hero=bench.closest('.hero') || bench;
   const canvas=bench.querySelector('.wave-field');
   hero.prepend(canvas);
   const ctx=canvas.getContext('2d');
