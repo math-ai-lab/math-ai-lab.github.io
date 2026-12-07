@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mathematical Workbench | Math &amp; AI Lab</title><meta name="description" content="Explore three mathematical models through one set of sample campus deliveries."><link rel="canonical" href="https://mathailab.pk/mathematical-workbench.html"><meta property="og:type" content="website"><meta property="og:url" content="https://mathailab.pk/mathematical-workbench.html"><meta property="og:title" content="Mathematical Workbench | Math &amp; AI Lab"><meta property="og:description" content="Use eight sample deliveries to recommend a vehicle, group trips and estimate the load."><link rel="stylesheet" href="assets/workbench/lab.css?v=guided-2"><script defer src="assets/workbench/model.js"></script><script defer src="assets/workbench/lab.js?v=guided-2"></script></head>
+<body><header class="brand"><div><strong><a href="./">Math &amp; AI Lab</a></strong><span>Mathematical Foundations. Intelligent Future.</span></div><a href="artifacts.html#workbench">Digital Artifacts</a></header>
+<main>
+<section class="hero"><p class="eyebrow">Mathematical Workbench · Interactive artifact</p><h1>One dataset.<br>Three ways to use it.</h1><p>You’re planning campus deliveries. Use eight sample trips to recommend a vehicle for a new trip, group similar trips, or estimate the load from the route length. The same eight trips stay on the chart. Each experiment asks a different question about them.</p><ul class="tags"><li>Nearest neighbors</li><li>Graph connectivity</li><li>Least squares</li></ul></section>
+<section class="lab" aria-labelledby="heading"><div class="chooser" role="group" aria-label="Choose an experiment"><button type="button" data-mode="classify" aria-pressed="true">Recommend a vehicle</button><button type="button" data-mode="connect" aria-pressed="false">Group similar trips</button><button type="button" data-mode="fit" aria-pressed="false">Estimate the load</button></div>
+<div class="intro"><div><p class="eyebrow" id="lens"></p><h2 id="heading"></h2><p id="instructions"></p></div><button class="secondary" type="button" id="reset">Reset experiment</button></div>
+<div class="guide" aria-label="Before you start">
+<section><h3>Why use it?</h3><p id="guide-why"></p></section>
+<section><h3>What to change</h3><p id="guide-change"></p></section>
+<section><h3>How it works</h3><p id="guide-how"></p></section>
+</div>
+<div class="workspace">
+<div class="visual">
+<svg id="chart" viewBox="0 0 360 306" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Sample delivery trips on a scatterplot</title><desc id="chart-desc">X is route distance score, Y is delivery load score. Both use a 0 to 10 scale.</desc><g id="grid"></g><g id="marks"></g></svg>
+<div class="legend"><span><i class="bike"></i> Bike trip</span><span><i class="van"></i> Van trip</span><span id="legend-kind"></span></div></div>
+<div class="panel"><p class="eyebrow">What happens</p><h3 id="verdict" aria-live="polite"></h3><p id="evidence"></p>
+<p class="interpretation" id="interpretation"></p>
+<div id="classify-controls" class="controls"><label>New trip: route distance <output id="x-out" for="x"></output><input id="x" type="range" min="0" max="10" step=".5" value="5"></label><label>New trip: delivery load <output id="y-out" for="y"></output><input id="y" type="range" min="0" max="10" step=".5" value="2.5"></label></div>
+<div id="connect-controls" class="controls" hidden><label>Similarity radius <output id="r-out" for="radius"></output><input id="radius" type="range" min="0" max="5" step=".01" value="1.5"></label></div>
+<div id="fit-controls" class="controls" hidden><label>Line slope <output id="s-out" for="slope"></output><input id="slope" type="range" min="-.5" max="1.5" step="any" value=".2"></label><label>Route distance to estimate <output id="fx-out" for="fit-x"></output><input id="fit-x" type="range" min="1" max="8" step=".5" value="6"></label></div>
+<button class="action" id="reveal" hidden></button><p id="reveal-note" class="reveal" hidden></p></div>
+</div>
+<section class="worked" aria-labelledby="worked-heading">
+<div class="worked-head"><div><p class="eyebrow">Change one thing</p><h3 id="worked-heading"></h3></div><p id="worked-explain" aria-live="polite"></p></div>
+<div class="worked-pair">
+<button type="button" class="worked-step" id="worked-before" aria-pressed="false"><strong>Before</strong><span id="worked-before-value"></span><span id="worked-before-result"></span></button>
+<button type="button" class="worked-step" id="worked-after" aria-pressed="false"><strong>After</strong><span id="worked-after-value"></span><span id="worked-after-result"></span></button>
+</div><p class="worked-tip">Select Before or After to load that exact setup in the chart and result above.</p></section>
+<details><summary>See the sample data and the math</summary><p id="method"></p><p>The sample scores run from 0 to 10 and are made up for this experiment. They’re not kilometres, kilograms, or delivery policy. Close points are similar in the two scores, not necessarily close on a map.</p><div class="data"><table><caption>Eight example campus deliveries</caption><thead><tr><th scope="col">Trip</th><th scope="col">Route distance</th><th scope="col">Delivery load</th><th scope="col">Vehicle used</th></tr></thead><tbody id="data-rows"></tbody></table></div></details>
+</section><footer>Math &amp; AI Lab · Designed for exploration, not operational decisions.</footer></main></body></html>
