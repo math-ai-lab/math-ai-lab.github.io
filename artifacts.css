@@ -95,7 +95,7 @@
 .art-content .bench{position:relative;isolation:isolate}
 .art-content .bench .wave-field{pointer-events:none;z-index:-1;position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:420px){.art-content .bench-top,.art-content .modes{flex-wrap:wrap}.art-content .modes{max-width:100%}.gallery-cards article{border-radius:12px}.gallery-visual,.gv-think img{height:58px}}
-#thinkxp{scroll-margin-top:6.25rem}
+#thinkxp,#incident{scroll-margin-top:6.25rem}
 
 /* Try the Math experiment gallery */
 #mini-labs.mini-showcase{margin-top:clamp(1rem,3vw,2.9rem);padding:clamp(.9rem,3vw,2rem);border:1px solid #cfcbe8;border-radius:clamp(1rem,2vw,1.5rem);background:linear-gradient(134deg,#f4f1fe,#e9eefb);color:#192442}

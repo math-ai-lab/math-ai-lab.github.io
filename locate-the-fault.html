@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locate the Fault | Math &amp; AI Lab</title><meta name="description" content="Place sensors on three networks and use graph distances to find the minimum needed to locate any fault.">
+<link rel="canonical" href="https://mathailab.pk/locate-the-fault.html"><meta property="og:type" content="website"><meta property="og:url" content="https://mathailab.pk/locate-the-fault.html"><meta property="og:title" content="Locate the Fault | Math &amp; AI Lab"><meta property="og:description" content="Place sensors on three networks and find the minimum needed to pinpoint a fault."><link rel="stylesheet" href="assets/fault-lab/fault.css?v=verdict-2">
+<script type="module" src="assets/fault-lab/fault.js?v=verdict-2"></script></head>
+<body><a class="skip" href="#experiment">Skip to experiment</a>
+<header class="top"><a href="./" class="brand"><svg width="25" height="28" viewBox="0 0 28 31" aria-hidden="true"><path fill="#27a7ab" d="M14 0 27 7 14 14 1 7z"/><path fill="#235dc0" d="M1 8l13 7v15L1 23z"/><path fill="#6951c8" d="M14 15 27 8v15L14 30z"/></svg>Math &amp; AI Lab</a><a class="top-link" href="artifacts.html#incident">Digital Artifacts</a></header>
+<main>
+<section class="hero" aria-labelledby="title"><span class="eyebrow">Graph theory / Sensor placement</span><h1 id="title">Locate the Fault</h1><p>Place sensors so you can identify a fault at any station. Your goal is to make every station distinguishable using the fewest sensors possible.</p><a class="hero-button" href="#experiment">Start the experiment</a>
+<svg class="hero-art" viewBox="0 0 324 190" fill="none" aria-hidden="true"><g stroke="#8f9dd0"><path d="M19 106 83 40 162 92 234 35 302 89 235 153 162 92 84 150 19 106M83 40l1 110m150-115 1 118"/><circle cx="162" cy="92" r="43" stroke-dasharray="3 5"/><circle cx="162" cy="92" r="67" stroke-dasharray="3 7" opacity=".55"/></g><g fill="#9da9d7"><circle cx="19" cy="106" r="4"/><circle cx="83" cy="40" r="6"/><circle cx="84" cy="150" r="6"/><circle cx="234" cy="35" r="6"/><circle cx="235" cy="153" r="6"/><circle cx="302" cy="89" r="5"/><circle cx="162" cy="92" r="10" fill="#88e7d7"/></g></svg></section>
+<section id="experiment" aria-labelledby="exp-title">
+<div class="intro"><div><span class="eyebrow">Interactive experiment</span><h2 id="exp-title">Design your sensor network</h2></div><p>Each sensor reports the shortest distance to the fault, measured in hops. If two stations would produce the same readings, the sensors cannot tell those stations apart.</p></div>
+<ol class="lab-steps"><li>Choose a network.</li><li>Tap stations to add or remove sensors.</li><li>Check the count and whether the placement works.</li></ol>
+<div class="presets" role="group" aria-label="Choose a network"><button type="button" data-net="line" aria-pressed="true">Line</button><button type="button" data-net="loop" aria-pressed="false">Loop</button><button type="button" data-net="branched" aria-pressed="false">Branched</button></div>
+<div class="desk">
+<div class="map-panel">
+<div class="map-head"><div><h3 id="map-title">Line</h3><p id="map-meta"></p></div><button class="quiet" id="clear" type="button">Clear sensors</button></div>
+<div id="graph" class="graph" role="group" aria-label="Station sensor controls">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="legend"><span><i class="sensor"></i> Sensor station</span><span><i class="ambig"></i> Shares a signature</span><span><i class="plain"></i> No sensor</span></div>
+<p class="map-hint" id="hint"></p>
+</div>
+<section class="results" aria-labelledby="result-title">
+<span class="eyebrow">Your placement</span><h3 id="result-title"></h3>
+<div class="metrics"><div><strong id="sensor-count">1</strong><span>Sensors placed</span></div><div><strong id="required-count"></strong><span>Minimum needed</span></div><div><strong id="unique-count">1 / 5</strong><span>Stations uniquely identified</span></div></div>
+<div class="verdict" id="verdict" aria-live="polite" aria-atomic="true"><strong id="verdict-label"></strong><p id="verdict-copy"></p></div>
+<div id="collision" class="readout" aria-live="polite"></div>
+<button class="primary" type="button" id="benchmark" aria-expanded="false" aria-controls="benchmark-result">Show how the minimum was found</button>
+<div id="benchmark-result" class="benchmark" hidden><p id="benchmark-copy"></p><button class="quiet" type="button" id="apply">Try a minimum placement</button></div>
+</section>
+</div>
+<div class="lower">
+<section class="panel drill" aria-labelledby="drill-title"><div><span class="eyebrow">Optional fault drill</span><h3 id="drill-title">Test a hidden fault</h3><p>Simulate a fault and see which stations fit its sensor readings.</p></div><button type="button" id="drill" class="quiet">Simulate a fault</button><div id="drill-result" class="readout" aria-live="polite" hidden></div></section>
+<details class="panel signature"><summary>See all station signatures</summary><p id="signature-note"></p><div id="table"></div></details>
+<details class="panel example"><summary>Try all three cases on the Line</summary>
+<ul><li><strong>Too few:</strong> Clear all sensors. There are no readings, so every station looks the same.</li>
+<li><strong>Just enough:</strong> Place one sensor at A. The five stations are 0, 1, 2, 3 and 4 hops away, so every reading identifies a different station. A sensor at C also meets the minimum count, but it cannot distinguish A from E.</li>
+<li><strong>Surplus:</strong> Keep the sensor at A and add one at E. The placement still works, but one sensor would have been enough.</li></ul></details>
+<details class="panel method"><summary>What the math tells us</summary><p>A station’s <strong>distance signature</strong> is its ordered list of shortest-path distances to the sensors. If no two stations have the same list, the sensors form a <strong>resolving set</strong>. The smallest size of a resolving set is the graph’s <strong>metric dimension</strong>.</p><p>The minimum here is exact: the tool tries every placement of each size, starting at zero, and stops at the first size that works. It checks all placements of that size, so it can also show how many optimal choices there are.</p><p><strong>Model assumptions:</strong> one fault on a station, exact readings, and links that work in both directions and count as one hop. A sensor can read zero hops if its own station is the fault. Weighted links, noise, and multiple simultaneous faults are outside this model.</p></details>
+</div>
+<noscript>This experiment needs JavaScript to compute distances and compare sensor placements.</noscript>
+</section>
+</main><footer>Math &amp; AI Lab <span>From graph theory to decisions you can test.</span></footer>
+</body></html>

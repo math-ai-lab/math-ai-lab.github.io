@@ -38,7 +38,7 @@ def page(file,title,body):
     (root/file).write_text(add_metadata(file, html))
 home = (root/'cinema.html').read_text() + '<script defer src="cinema.js?v=overview"></script><div class="lab-trail">'
 outputs = [
-    ('artifacts.html#incident', 'Interactive experiments', 'Use sensor distances to locate a fault on a five-station network.', 'Try the experiment'),
+    ('locate-the-fault.html', 'Interactive experiments', 'Find the fewest sensors needed to pinpoint a fault on three networks.', 'Try the experiment'),
     ('thinkxp.html', 'Learning applications', 'ThinkXP is our learning and assessment prototype, currently in development.', 'View ThinkXP development details'),
     ('research.html', 'Computational research', 'We investigate when language models mistake local graph evidence for a global conclusion.', 'Explore the investigation'),
     ('courses.html', 'Courses &amp; explainers', 'Study linear algebra, discrete mathematics, and computing through lessons and interactive examples.', 'Browse courses'),
