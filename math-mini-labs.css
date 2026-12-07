@@ -44,3 +44,40 @@
 .mini-lab [hidden]{display:none!important}
 
 .mini-lab{width:min(1100px,calc(100% - 2rem));margin:1rem auto 2rem;background:transparent}.mini-lab .mini-back{display:inline-block;margin:.5rem 0;color:#273e75;text-underline-offset:.2em}.mini-lab .switcher b{margin:0}.mini-lab .outcome{max-width:none}.mini-lab .switcher{list-style:none}.mini-lab .lab-panel{min-width:0}.mini-lab .experiment [type=range]{box-shadow:none}
+
+/* Try the Math experiment gallery */
+#lab-experiments.mini-showcase{margin-top:clamp(1rem,3vw,2.9rem);padding:clamp(.9rem,3vw,2rem);border:1px solid #cfcbe8;border-radius:clamp(1rem,2vw,1.5rem);background:linear-gradient(134deg,#f4f1fe,#e9eefb);color:#192442}
+#lab-experiments .mini-heading{margin:0 0 clamp(.85rem,2vw,1.4rem)}
+#lab-experiments .mini-heading h2{color:#192442;line-height:1.08;margin:0 0 .52rem}
+#lab-experiments .mini-lede{margin:0;line-height:1.45;color:#41516a}
+#lab-experiments .mini-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.68rem,1.5vw,1.15rem);align-items:stretch}
+#lab-experiments .mini-card{--mini-deep:#221b49;--mini-soft:#39306c;--mini-wash:#ece4ff;--mini-foreground:#49357b;box-sizing:border-box;min-width:0;display:flex;padding:0;margin:0;border-radius:1rem;background:#fff;border:1px solid #d7d1e9;box-shadow:0 4px 13px rgba(29,28,65,.08)}
+#lab-experiments .mini-functions{--mini-deep:#222651;--mini-soft:#34316b;--mini-wash:#dff5ef;--mini-foreground:#165e53}
+#lab-experiments .mini-derivatives{--mini-deep:#122843;--mini-soft:#302d5b;--mini-wash:#e2ecff;--mini-foreground:#2a4a7f}
+#lab-experiments .mini-card-link{display:flex;flex:1;flex-direction:column;min-width:0;text-decoration:none;color:#1a2542;border-radius:inherit}
+#lab-experiments .mini-card-link:focus-visible{outline:3px solid #5941a2;outline-offset:3px}
+#lab-experiments .mini-illustration{position:relative;isolation:isolate;display:grid;place-items:center;min-height:0;overflow:hidden;border-radius:calc(1rem - 1px) calc(1rem - 1px) 0 0;background:radial-gradient(ellipse at 52% 80%,var(--mini-soft),transparent 80%),var(--mini-deep)}
+#lab-experiments .mini-illustration svg{display:block;box-sizing:border-box;width:100%;height:auto;max-width:24rem;font-family:Inter,system-ui,sans-serif}
+#lab-experiments .mini-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:clamp(.82rem,1.55vw,1.2rem)}
+#lab-experiments .mini-tag{display:inline-block;border-radius:999px;padding:.32rem .62rem;background:var(--mini-wash);color:var(--mini-foreground);font-size:.68rem;font-weight:800;letter-spacing:.035em}
+#lab-experiments .mini-copy h3{color:#182441;font-size:clamp(1.18rem,2.05vw,1.63rem);line-height:1.12;letter-spacing:normal;margin:.62rem 0 .48rem;text-wrap:balance}
+#lab-experiments .mini-copy p{color:#42526b;font-size:.89rem;line-height:1.5;margin:0 0 .88rem}
+#lab-experiments .mini-action{display:flex;gap:.45rem;align-items:center;margin-top:auto;color:var(--mini-foreground);font-size:.86rem;font-weight:800}
+#lab-experiments .mini-action span{display:grid;place-items:center;width:1.52rem;height:1.52rem;border-radius:50%;background:var(--mini-wash);font-size:.91rem;line-height:1}
+#lab-experiments .mini-card-link:hover .mini-action,#lab-experiments .mini-card-link:focus-visible .mini-action{text-decoration:underline;text-underline-offset:.2em}
+@media(prefers-reduced-motion:no-preference){
+  #lab-experiments .mini-card{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
+  #lab-experiments .mini-card:hover{transform:translateY(-3px);border-color:#a191cb;box-shadow:0 9px 18px rgba(39,32,75,.13)}
+}
+@media(max-width:780px){
+  #lab-experiments .mini-deck{grid-template-columns:1fr}
+  #lab-experiments .mini-card-link{display:grid;grid-template-columns:minmax(140px,.78fr) minmax(0,1fr)}
+  #lab-experiments .mini-illustration{border-radius:calc(1rem - 1px) 0 0 calc(1rem - 1px)}
+}
+@media(max-width:500px){
+  #lab-experiments .mini-card-link{display:flex;flex-direction:column}
+  #lab-experiments .mini-illustration{border-radius:calc(1rem - 1px) calc(1rem - 1px) 0 0}
+}
+
+#lab-experiments.mini-showcase{margin:1rem 0 1.25rem;scroll-margin-top:1rem}
+#lab-experiments .mini-card-link[aria-current="location"]{box-shadow:inset 0 0 0 2px #7658ad}
