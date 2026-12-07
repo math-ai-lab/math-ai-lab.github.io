@@ -26,10 +26,13 @@ def feed(mode, heading):
     return f'<section class="lab-feed" data-feed="{mode}"><h2>{heading}</h2><div class="feed-rail" tabindex="0" aria-label="{heading}"></div></section>'
 
 def page(file,title,body):
-    labels=['Home','About','Digital Artifacts','Research','Collaborations','Learning','Blogs','YouTube','Contact']
+    labels=['Home','About','Interactive Tools','Research','Collaborations','Learning','Blogs','YouTube','Contact']
     links=['index.html','about.html','artifacts.html','research.html','collaborations.html','courses.html','blogs.html','youtube.html','contact.html']
     nav=''.join(f'<a href="{url}">{label}</a>' for label,url in zip(labels,links))
     nav=nav.replace(f'href="{file}"',f'aria-current="page" href="{file}"')
+    contact_note = '<p><strong>Lab email:</strong> <span class="contact-todo">TODO: Add the official lab email address.</span></p>'
+    if file == 'contact.html':
+        body = body.replace('<a href="https://drhirabenish.github.io/contact.html">',contact_note+'<a href="https://drhirabenish.github.io/contact.html">',1)
     course_link = '<p><a class="button" href="courses.html" style="color:white">Browse courses →</a></p>'
     if file == 'learning.html':
         body = body.replace('</h1>', '</h1>'+course_link, 1)
@@ -40,7 +43,7 @@ home = (root/'cinema.html').read_text() + '<script defer src="cinema.js?v=overvi
 outputs = [
     ('locate-the-fault.html', 'Interactive experiments', 'Find the fewest sensors needed to pinpoint a fault on three networks.', 'Try the experiment'),
     ('thinkxp.html', 'Learning applications', 'ThinkXP is our learning and assessment prototype, currently in development.', 'View ThinkXP development details'),
-    ('research.html', 'Computational research', 'We investigate when language models mistake local graph evidence for a global conclusion.', 'Explore the investigation'),
+    ('research.html', 'Computational research', 'We plan to test whether language models mistake local graph evidence for a global conclusion.', 'Explore the investigation'),
     ('courses.html', 'Courses &amp; explainers', 'Study linear algebra, discrete mathematics, and computing through lessons and interactive examples.', 'Browse courses'),
     ("blogs.html", "Lab blog", "Follow a mathematical idea from a question to a worked example, starting with how a model learns its weights.", "Read the blog"),
     ("youtube.html", "Mathematics Behind AI", "On Dr. Hira Benish’s YouTube channel, visual lessons turn abstract ideas into examples you can follow, from Hasse diagrams to the linear algebra of machine learning.", "Watch the latest videos"),
@@ -51,12 +54,12 @@ home += '<div id="latest">'+feed('news','Latest from the lab')+'</div></div>'
 page('index.html','Home',home)
 (root/'site.css').write_text(css)
 gallery = (root / 'artifact-gallery.html').read_text()
-page('artifacts.html', 'Digital Artifacts', gallery)
+page('artifacts.html', 'Interactive Tools', gallery)
 page('math-mini-labs.html', 'Try the Math', (root / 'math-mini-labs-content.html').read_text())
 thinkxp_thumbnail = '<img src="assets/thinkxp-thumbnail.svg" width="900" height="600" loading="lazy" alt="ThinkXP with illustrated mathematics and progress tiles" style="display:block;width:100%;height:auto">' 
-page('thinkxp.html',name,'<p><a href="artifacts.html">← Digital Artifacts</a></p><span class="eyebrow">Educational technology · In development</span><h1>ThinkXP</h1><p>'+purpose+'</p>'+thinkxp_thumbnail+row('problem','The learning problem','<p>A single score gives learners little sense of the questions they have worked through. ThinkXP brings assessment activities and progress into the same learning experience.</p>')+row('workflow','How it works','<p>Work through a question, submit a response, and continue through the activity. Learner progress provides a record across the experience.</p>')+row('foundations','Educational foundations','<p>Question-based practice gives learners repeated opportunities to retrieve and apply knowledge. An evaluation of ThinkXP’s learning outcomes remains future work.</p>')+row('status','Development &amp; credits','<p>Developed by <a href="about.html#founder">Dr. Hira Benish</a>. ThinkXP is undergoing deployment preparation. Public access, technical documentation, and release details are pending verification.</p>'))
+page('thinkxp.html',name,'<p><a href="artifacts.html">← Interactive Tools</a></p><span class="eyebrow">Educational technology · In development</span><h1>ThinkXP</h1><p>'+purpose+'</p>'+thinkxp_thumbnail+row('problem','The learning problem','<p>A single score gives learners little sense of the questions they have worked through. ThinkXP brings assessment activities and progress into the same learning experience.</p>')+row('workflow','How it works','<p>Work through a question, submit a response, and continue through the activity. Learner progress provides a record across the experience.</p>')+row('foundations','Educational foundations','<p>Question-based practice gives learners repeated opportunities to retrieve and apply knowledge. An evaluation of ThinkXP’s learning outcomes remains future work.</p>')+row('status','Development &amp; credits','<p>Developed by <a href="about.html#founder">Dr. Hira Benish</a>. ThinkXP is undergoing deployment preparation. Public access, technical documentation, and release details are pending verification.</p>'))
 sections={
-'learning':('Learning &amp; resources','Mathematics Behind AI connects classroom mathematics to computational examples.','Try graph-based reasoning','Use the Digital Artifacts fault locator to compare one sensor with two. Before connecting sensor E, predict which pairs of stations the control room can distinguish. Explore teaching resources through the founder’s academic site.','https://drhirabenish.github.io/teaching.html','Explore teaching resources'),
+'learning':('Learning &amp; resources','Mathematics Behind AI connects classroom mathematics to computational examples.','Try graph-based reasoning','Use the Interactive Tools fault locator to compare one sensor with two. Before connecting sensor E, predict which pairs of stations the control room can distinguish. Explore teaching resources through the founder’s academic site.','https://drhirabenish.github.io/teaching.html','Explore teaching resources'),
 'contact':('Contact','For collaboration, artifact feedback, or teaching enquiries, contact Dr. Hira Benish, Founder &amp; Director.','Start a conversation','Include the project or resource name and the question you want to explore. For feedback on a digital artifact, include the steps you tried and what you observed.','https://drhirabenish.github.io/contact.html','Open Dr. Hira Benish’s contact page')}
 page('about.html','About the lab','<link rel="stylesheet" href="about.css?v=mission-first-3">' + (root / 'about-content.html').read_text())
 page('collaborations.html', 'Collaborations', (root / 'collaborations-content.html').read_text())
@@ -75,3 +78,7 @@ page('blogs.html','Blogs',(root/'blogs-index.html').read_text())
 page('what-does-gpt-learn.html','What Does GPT Actually Learn?',(root/'reader.html').read_text())
 (root/'learning.html').write_text((root/'courses.html').read_text())
 
+
+# Shared footer, preview metadata, seeded feeds and canonical sitemap.
+from site_publish import sync
+sync()

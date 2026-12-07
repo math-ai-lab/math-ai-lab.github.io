@@ -39,3 +39,14 @@
 .learning-tools svg {display:block;max-width:100%;max-height:10rem;margin:.5rem auto;}
 .learning-tools input[type=range] {width:100%;max-width:100%;}
 .learning-tools output {display:block;margin-top:.65rem;}
+
+/* Short factual course details, below each existing summary. */
+.learning-catalog .course-card .course-details,
+.learning-catalog .course-card .course-external {
+  color:#465671;
+  font-size:.875rem;
+  line-height:1.45;
+  margin:.4rem 0 .65rem;
+}
+.learning-catalog .course-card .course-details strong,
+.learning-catalog .course-card .course-external strong { color:#293e63; }

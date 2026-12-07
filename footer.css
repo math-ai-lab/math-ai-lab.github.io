@@ -19,3 +19,8 @@ p.lab-closing {
 @media (min-width: 800px) {
   p.lab-closing { white-space: nowrap; }
 }
+
+/* The shared site footer also appears on standalone course material. */
+.lab-colophon, .lab-colophon * { box-sizing: border-box; }
+.lab-colophon .colophon-directory nav { position:static; }
+.course-note { text-align:center; margin:1rem auto; }

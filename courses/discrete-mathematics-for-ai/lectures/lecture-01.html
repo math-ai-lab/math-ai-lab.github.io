@@ -14,7 +14,23 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media print{body{background:white;color:#182839;font-size:11pt}.cover{min-height:auto;height:235mm;page-break-after:always;print-color-adjust:exact}.toolbar,.toc,.screen-only,.interactive{display:none!important}.print-only,.print-visual{display:block!important}.layout{display:block;padding:0}.chapter{border:0;box-shadow:none;border-radius:0;padding:0;margin:0 0 1.15rem;page-break-inside:auto}.chapter h2{page-break-after:avoid;margin-top:1.2rem}.example,.callout,figure,table,pre{break-inside:avoid}main{width:100%}}
 </style>
-<link rel="canonical" href="https://mathailab.pk/courses/discrete-mathematics-for-ai/lectures/lecture-01.html"></head>
+<link rel="canonical" href="https://mathailab.pk/courses/discrete-mathematics-for-ai/lectures/lecture-01.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/courses/discrete-mathematics-for-ai/lectures/lecture-01.html">
+<meta property="og:title" content="Week 1 · Mathematical Reasoning and Propositional Logic">
+<meta property="og:description" content="Week 1 of Discrete Mathematics for BSAI: mathematical reasoning and propositional logic, with visual explanations and interactive activities.">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Week 1 · Mathematical Reasoning and Propositional Logic">
+<meta name="twitter:description" content="Week 1 of Discrete Mathematics for BSAI: mathematical reasoning and propositional logic, with visual explanations and interactive activities.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head>
 <body><nav aria-label="Course navigation" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="../">← Discrete Mathematics for AI</a></nav>
 <header class="cover">
  <div class="eyebrow">BS Artificial Intelligence · Semester 1 · Week 01</div>
@@ -139,7 +155,7 @@ print((not p) or q)</code></pre><p><strong>After running — explain:</strong> T
 <section class="chapter" id="terms"><h2>20 · Key Terms</h2><div class="table-wrap"><table><thead><tr><th>Term</th><th>Working meaning</th></tr></thead><tbody><tr><td>Mathematical reasoning</td><td>Drawing conclusions with explicit justification.</td></tr><tr><td>Proposition</td><td>A declarative statement that, in a specified context, is either true or false.</td></tr><tr><td>Truth value</td><td>True or false.</td></tr><tr><td>Compound proposition</td><td>A proposition formed using one or more logical connectives.</td></tr><tr><td>Negation, conjunction, disjunction</td><td>Not, and, inclusive or.</td></tr><tr><td>Implication</td><td>An if–then statement with one false truth-table row.</td></tr><tr><td>Premise and conclusion</td><td>The condition after “if” and the statement after “then.”</td></tr><tr><td>Truth table</td><td>A systematic list of possible truth-value combinations.</td></tr></tbody></table></div></section>
 <section class="chapter" id="next"><h2>21 · What Comes Next</h2><p>Next week, statements will gain variables and quantifiers such as “every” and “some.” You will combine facts and rules in the major case study <em>Can the System Conclude This?</em> For now, choose one rule you encounter in everyday life. Write its premise and conclusion, find the observation that would violate it, and ask whether its converse must be true.</p><p><strong>Exit reflection:</strong> “I once thought an if–then statement meant ______. Now I understand ______.”</p></section>
 <section class="chapter print-only" id="answers"><h2>Selected Answers and Explanations</h2><p>Use these after attempting the workbook activities. The complete worked truth table in Section 07 is available for another check.</p><p><strong>Paper proposition sort:</strong> “8 is odd” is P (false); “Please open” is N (request); “Is the server active?” is N (question); “x &gt; 5” is O (x unspecified).</p><p><strong>Quick checks:</strong> ¬P=T if P=F; A∧H=F if the card is invalid; E∨S=F if both message channels fail; a late submission with confirmation does not break the stated promise.</p><p><strong>Logic Playground rows (¬P, P∧Q, P∨Q, P→Q):</strong> TT → F,T,T,T; TF → F,F,T,F; FT → T,F,T,T; FF → T,F,F,T. For FT, the rule is not broken because no motion occurred, so this rule places no requirement on Q in this case.</p><p><strong>Activity B:</strong> The conditional column is T,F,T,T in standard row order. It is false only when motion occurs and the lamp is off.</p><p><strong>Self-check:</strong> (1) Yes, “8 is odd” is a false proposition. (2) AND and OR differ when exactly one input is true. (3) P=T, Q=F. (4) Lamp on alone does not prove motion.</p><p><strong>Selected practice:</strong> (1) First and fourth are propositions. (2) Not raining at the stated time, not “never.” (3) F,F,T,F. (4) S∧N. (5) ¬P∧Q: F,F,T,F. (6) The light might be activated by maintenance. (7) P∧Q=F, P∨Q=T.</p><p><strong>Challenge:</strong> V→G and G→U. The second rule is violated by V=T, G=T, U=F. U=T alone does not establish V=T.</p></section>
-<footer class="course-foot">Discrete Mathematics for BSAI · Week 01 · Dr. Hira Benish</footer>
+<div class="course-foot">Discrete Mathematics for BSAI · Week 01 · Dr. Hira Benish</div>
 </main></div>
 <script>
 "use strict";
@@ -209,5 +225,22 @@ document.getElementById("reset-table").addEventListener("click",function(){body.
 function updateSim(){const p=document.getElementById("sensor").value==="T",q=document.getElementById("lamp").value==="T";const target=document.getElementById("sim-status");const good=!p||q;target.className="status "+(good?"good":"bad");target.textContent=good?(p?"Rule satisfied: motion and lamp on.":"Rule satisfied: no motion, so this rule places no requirement on Q in this case."):"Rule violated: motion was detected but the lamp is off."}
 document.getElementById("sensor").addEventListener("change",updateSim);document.getElementById("lamp").addEventListener("change",updateSim);updateSim();
 </script>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Tools</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
