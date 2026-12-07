@@ -97,7 +97,38 @@
 @media(max-width:420px){.art-content .bench-top,.art-content .modes{flex-wrap:wrap}.art-content .modes{max-width:100%}.gallery-cards article{border-radius:12px}.gallery-visual,.gv-think img{height:58px}}
 #thinkxp{scroll-margin-top:6.25rem}
 
-.gallery-mini-lede{margin:-.3rem 0 1rem;color:#42536b}
-.gallery-mini-mark{height:68px;background:#eae4f7;color:#3b2d72;font:2rem Georgia,serif}
-#mini-labs article:nth-child(2) .gallery-mini-mark{background:#e0f1ec;color:#22534b}
-#mini-labs article:nth-child(3) .gallery-mini-mark{background:#e5ebfb;color:#2b4180}
+/* Try the Math experiment gallery */
+#mini-labs.mini-showcase{margin-top:clamp(1rem,3vw,2.9rem);padding:clamp(.9rem,3vw,2rem);border:1px solid #cfcbe8;border-radius:clamp(1rem,2vw,1.5rem);background:linear-gradient(134deg,#f4f1fe,#e9eefb);color:#192442}
+#mini-labs .mini-heading{margin:0 0 clamp(.85rem,2vw,1.4rem)}
+#mini-labs .mini-kicker{margin:0 0 .36rem;color:#524382;font-size:.68rem;font-weight:800;letter-spacing:.145em;text-transform:uppercase}
+#mini-labs .mini-heading h2{color:#192442;line-height:1.08;margin:0 0 .52rem}
+#mini-labs .mini-lede{margin:0;line-height:1.45;color:#41516a}
+#mini-labs .mini-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.68rem,1.5vw,1.15rem);align-items:stretch}
+#mini-labs .mini-card{--mini-deep:#221b49;--mini-soft:#39306c;--mini-wash:#ece4ff;--mini-foreground:#49357b;box-sizing:border-box;min-width:0;display:flex;padding:0;margin:0;border-radius:1rem;background:#fff;border:1px solid #d7d1e9;box-shadow:0 4px 13px rgba(29,28,65,.08)}
+#mini-labs .mini-functions{--mini-deep:#222651;--mini-soft:#34316b;--mini-wash:#dff5ef;--mini-foreground:#165e53}
+#mini-labs .mini-derivatives{--mini-deep:#122843;--mini-soft:#302d5b;--mini-wash:#e2ecff;--mini-foreground:#2a4a7f}
+#mini-labs .mini-card-link{display:flex;flex:1;flex-direction:column;min-width:0;text-decoration:none;color:#1a2542;border-radius:inherit}
+#mini-labs .mini-card-link:focus-visible{outline:3px solid #5941a2;outline-offset:3px}
+#mini-labs .mini-illustration{position:relative;isolation:isolate;display:grid;place-items:center;min-height:0;overflow:hidden;border-radius:calc(1rem - 1px) calc(1rem - 1px) 0 0;background:radial-gradient(ellipse at 52% 80%,var(--mini-soft),transparent 80%),var(--mini-deep)}
+#mini-labs .mini-illustration svg{display:block;box-sizing:border-box;width:100%;height:auto;max-width:24rem;font-family:Inter,system-ui,sans-serif}
+#mini-labs .mini-number{position:absolute;z-index:1;top:.58rem;left:.58rem;display:grid;place-items:center;width:1.65rem;height:1.65rem;border:1px solid #9c9bc77d;border-radius:50%;background:#17172bc4;color:#eeeaff;font-size:.62rem;font-weight:750;letter-spacing:.04em}
+#mini-labs .mini-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:clamp(.82rem,1.55vw,1.2rem)}
+#mini-labs .mini-tag{display:inline-block;border-radius:999px;padding:.32rem .62rem;background:var(--mini-wash);color:var(--mini-foreground);font-size:.68rem;font-weight:800;letter-spacing:.035em}
+#mini-labs .mini-copy h3{color:#182441;font-size:clamp(1.18rem,2.05vw,1.63rem);line-height:1.12;letter-spacing:normal;margin:.62rem 0 .48rem;text-wrap:balance}
+#mini-labs .mini-copy p{color:#42526b;font-size:.89rem;line-height:1.5;margin:0 0 .88rem}
+#mini-labs .mini-action{display:flex;gap:.45rem;align-items:center;margin-top:auto;color:var(--mini-foreground);font-size:.86rem;font-weight:800}
+#mini-labs .mini-action span{display:grid;place-items:center;width:1.52rem;height:1.52rem;border-radius:50%;background:var(--mini-wash);font-size:.91rem;line-height:1}
+#mini-labs .mini-card-link:hover .mini-action,#mini-labs .mini-card-link:focus-visible .mini-action{text-decoration:underline;text-underline-offset:.2em}
+@media(prefers-reduced-motion:no-preference){
+  #mini-labs .mini-card{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
+  #mini-labs .mini-card:hover{transform:translateY(-3px);border-color:#a191cb;box-shadow:0 9px 18px rgba(39,32,75,.13)}
+}
+@media(max-width:780px){
+  #mini-labs .mini-deck{grid-template-columns:1fr}
+  #mini-labs .mini-card-link{display:grid;grid-template-columns:minmax(140px,.78fr) minmax(0,1fr)}
+  #mini-labs .mini-illustration{border-radius:calc(1rem - 1px) 0 0 calc(1rem - 1px)}
+}
+@media(max-width:500px){
+  #mini-labs .mini-card-link{display:flex;flex-direction:column}
+  #mini-labs .mini-illustration{border-radius:calc(1rem - 1px) calc(1rem - 1px) 0 0}
+}

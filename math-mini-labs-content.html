@@ -3,9 +3,18 @@
 <nav id="lab-experiments" class="switcher" aria-label="Choose a mini lab"><a href="#sets"><b aria-hidden="true">∩</b> Sets</a><a href="#functions"><b aria-hidden="true">f</b> Functions</a><a href="#derivatives"><b aria-hidden="true">′</b> Derivatives</a></nav>
 <section id="sets" class="experiment" aria-labelledby="sets-title">
   <style>
-    #sets .meal-rules{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-block:.7rem 1rem}
-    #sets .meal-rules span{display:inline-flex;align-items:center;gap:.4rem}
-    #sets .meal-rules b{display:inline-grid;place-items:center;inline-size:1.5rem;block-size:1.5rem;border-radius:50%;background:#e8edf9;color:#26386b}
+    #sets .set-rosters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:0 0 1.15rem}
+    #sets .set-roster{border:1px solid #bdc9e2;border-top:4px solid #465a9b;border-radius:.85rem;padding:.88rem;background:#fafbff;min-width:0}
+    #sets .set-roster-b{border-top-color:#297265}
+    #sets .set-roster h3{font-size:1.4rem;margin:0}
+    #sets .set-roster p{font-size:.92rem;color:#42536b;margin:.34rem 0 .72rem}
+    #sets .set-roster ul{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;padding:0;margin:0}
+    #sets .set-roster li{border:1px solid #cbd5e9;background:#edf1fa;border-radius:.45rem;padding:.18rem .46rem;color:#26385e;font-size:.87rem}
+    #sets .set-roster li.is-chosen{border-color:#25715e;background:#dcf3e9;color:#114637;font-weight:700}
+    #sets .set-equation{color:#124739;font-weight:700;overflow-wrap:anywhere}
+    #sets .set-equation:empty{display:none}
+    #sets .meal-menu{margin:.8rem 0;color:#344d78}
+    @media(max-width:560px){#sets .set-rosters{grid-template-columns:1fr;gap:.6rem}}
     #sets .meal-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:.6rem .8rem}
     #sets .meal-actions button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.25rem .5rem;min-height:44px;border:1px solid #8694ae;padding:.5rem .85rem;border-radius:10px;background:#fff;color:#26386b;font:inherit;font-weight:650;cursor:pointer}
     #sets .meal-actions button span{font-size:.82em;font-weight:450}
@@ -25,18 +34,35 @@
   </style>
   <span class="eyebrow">01 / SETS</span>
   <h2 id="sets-title">What can I cook in 20 minutes?</h2>
-  <p class="intro">You want a quick dinner, and your guest is vegetarian. Which dishes meet both needs?</p>
+  <p class="intro">You want a quick dinner, and your guest is vegetarian. The eight dishes on the menu form our universe U. Every element of A and B is a dish. Time and vegetarian status are rules for deciding which dishes belong to each set.</p>
   <div class="lab-panel">
-    <div class="meal-rules">
-      <span><b>A</b> Quick: 20 minutes or less</span>
-      <span><b>B</b> Vegetarian</span>
+    <div class="set-rosters" aria-label="The two sets of dishes">
+      <section class="set-roster set-roster-a" aria-labelledby="roster-A"><h3 id="roster-A">Set A</h3><p><strong>Membership rule:</strong> Dishes that take 20 minutes or less</p>
+        <ul aria-label="Elements of set A">
+          <li data-dish="Chana chaat">Chana chaat</li>
+          <li data-dish="Paneer wrap">Paneer wrap</li>
+          <li data-dish="Cucumber raita bowl">Cucumber raita bowl</li>
+          <li data-dish="Chicken wrap">Chicken wrap</li>
+          <li data-dish="Tuna sandwich">Tuna sandwich</li>
+        </ul>
+      </section>
+      <section class="set-roster set-roster-b" aria-labelledby="roster-B"><h3 id="roster-B">Set B</h3><p><strong>Membership rule:</strong> Vegetarian dishes</p>
+        <ul aria-label="Elements of set B">
+          <li data-dish="Chana chaat">Chana chaat</li>
+          <li data-dish="Paneer wrap">Paneer wrap</li>
+          <li data-dish="Cucumber raita bowl">Cucumber raita bowl</li>
+          <li data-dish="Dal and rice">Dal and rice</li>
+          <li data-dish="Vegetable pulao">Vegetable pulao</li>
+        </ul>
+      </section>
     </div>
-    <p class="meal-challenge">Predict: how many dishes belong to both A and B? Count first, then tap “Both”.</p>
+    <p class="meal-challenge">Predict: how many dishes belong to both A and B? Find the dish names that appear in both lists, then tap “Both”.</p>
     <div class="meal-actions" role="group" aria-label="Choose a set operation">
       <button type="button" data-meal-op="intersection" aria-pressed="false">Both <span aria-hidden="true">A ∩ B</span></button>
       <button type="button" data-meal-op="union" aria-pressed="false">Either or both <span aria-hidden="true">A ∪ B</span></button>
       <button type="button" data-meal-op="difference" aria-pressed="false">Quick, not vegetarian <span aria-hidden="true">A − B</span></button>
     </div>
+    <details class="meal-menu"><summary>See the full menu and prep times (universe U)</summary>
     <ul class="meal-grid" aria-label="Illustrative menu">
       <li data-time="10" data-veg="true"><strong>Chana chaat</strong><small>10 min · Vegetarian</small><span class="meal-status"></span></li>
       <li data-time="20" data-veg="true"><strong>Paneer wrap</strong><small>20 min · Vegetarian</small><span class="meal-status"></span></li>
@@ -47,8 +73,10 @@
       <li data-time="40" data-veg="true"><strong>Vegetable pulao</strong><small>40 min · Vegetarian</small><span class="meal-status"></span></li>
       <li data-time="45" data-veg="false"><strong>Chicken biryani</strong><small>45 min · Not vegetarian</small><span class="meal-status"></span></li>
     </ul>
+    </details>
     <div class="result meal-result" role="status" aria-live="polite" aria-atomic="true">
       <strong data-meal-count>Choose a rule to check your answer.</strong>
+      <p class="set-equation" data-meal-set></p>
       <p data-meal-insight></p>
     </div>
     <p class="meal-footnote">Illustrative menu and prep times.</p>
@@ -60,23 +88,26 @@
       const root = document.getElementById('sets');
       const meals = [...root.querySelectorAll('.meal-grid li')];
       const buttons = [...root.querySelectorAll('[data-meal-op]')];
+      const rosterDishes = [...root.querySelectorAll('[data-dish]')];
       const operation = {
-        intersection: {test: (a, b) => a && b, insight:'Every match meets both dinner requirements. Notice that the 20-minute wrap qualifies.'},
-        union: {test: (a, b) => a || b, insight:'This broadens your options, but some meals take too long or are not vegetarian.'},
-        difference: {test: (a, b) => a && !b, insight:'Every match is fast, but none suits your vegetarian guest.'}
+        intersection: {label: 'A ∩ B', test: (a, b) => a && b, insight:'Every match meets both dinner requirements. Notice that the 20-minute wrap qualifies.'},
+        union: {label: 'A ∪ B', test: (a, b) => a || b, insight:'This broadens your options, but some meals take too long or are not vegetarian.'},
+        difference: {label: 'A − B', test: (a, b) => a && !b, insight:'Every match is fast, but none suits your vegetarian guest.'}
       };
       buttons.forEach(button => button.addEventListener('click', () => {
         const rule = operation[button.dataset.mealOp];
         buttons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
-        let count = 0;
+        const chosen = new Set();
         meals.forEach(meal => {
           const matches = rule.test(Number(meal.dataset.time) <= 20, meal.dataset.veg === 'true');
-          count += Number(matches);
+          if (matches) chosen.add(meal.querySelector('strong').textContent);
           meal.classList.toggle('is-match', matches);
           meal.classList.toggle('is-miss', !matches);
           meal.querySelector('.meal-status').textContent = matches ? '✓ Matches' : 'Not included';
         });
-        root.querySelector('[data-meal-count]').textContent = count + ' of ' + meals.length + ' dishes match.';
+        root.querySelector('[data-meal-count]').textContent = chosen.size + ' of ' + meals.length + ' dishes match.';
+        rosterDishes.forEach(item => item.classList.toggle('is-chosen', chosen.has(item.dataset.dish)));
+        root.querySelector('[data-meal-set]').textContent = rule.label + ' = {' + [...chosen].join(', ') + '}';
         root.querySelector('[data-meal-insight]').textContent = rule.insight;
       }));
     })();
