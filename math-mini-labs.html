@@ -1,0 +1,331 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Interactive Sets, Functions and Derivatives | Math &amp; AI Lab</title><meta name="description" content="Try three interactive mathematics experiments: combine dinner filters with sets, compare ride fares with functions, and use derivatives to improve an AI prediction."><link rel="canonical" href="https://mathailab.pk/math-mini-labs.html"><meta property="og:url" content="https://mathailab.pk/math-mini-labs.html"><meta property="og:title" content="Interactive Sets, Functions and Derivatives | Math &amp; AI Lab"><meta property="og:description" content="Try three interactive mathematics experiments: combine dinner filters with sets, compare ride fares with functions, and use derivatives to improve an AI prediction."><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="studio.css?v=compact-1"><link rel="stylesheet" href="news.css?v=motion2"><link rel="stylesheet" href="cinema.css?v=overview"><link rel="stylesheet" href="footer.css"><link rel="stylesheet" href="menu.css"><script defer src="menu.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html">About</a><a href="artifacts.html">Digital Artifacts</a><a href="research.html">Research</a><a href="collaborations.html">Collaborations</a><a href="courses.html">Learning</a><a href="blogs.html">Blogs</a><a href="youtube.html">YouTube</a><a href="contact.html">Contact</a></nav></header><main id="main"><link rel="stylesheet" href="math-mini-labs.css"><div class="mini-lab"><a class="mini-back" href="artifacts.html#mini-labs">Back to Digital Artifacts</a>
+<div class="mast"><span class="eyebrow">Interactive mini labs</span><h1>Try the Math</h1><p>Plan dinner, compare two ride fares, and train a tiny AI model. Predict what will happen, change one input, then check the result.</p><svg viewBox="0 0 350 190" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2"><circle cx="77" cy="87" r="40"/><circle cx="110" cy="87" r="40"/><path d="M169 121V55m0 66h72m-64-11c29-2 47-25 56-50M252 136h78m-76-82c24 129 56 91 74-3"/><path d="m269 104 46 17" stroke-dasharray="5 6"/></g><g fill="#94eedb"><circle cx="93" cy="87" r="4"/><circle cx="210" cy="91" r="4"/><circle cx="294" cy="113" r="4"/></g></svg></div>
+<nav id="lab-experiments" class="switcher" aria-label="Choose a mini lab"><a href="#sets"><b aria-hidden="true">∩</b> Sets</a><a href="#functions"><b aria-hidden="true">f</b> Functions</a><a href="#derivatives"><b aria-hidden="true">′</b> Derivatives</a></nav>
+<section id="sets" class="experiment" aria-labelledby="sets-title">
+  <style>
+    #sets .meal-rules{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-block:.7rem 1rem}
+    #sets .meal-rules span{display:inline-flex;align-items:center;gap:.4rem}
+    #sets .meal-rules b{display:inline-grid;place-items:center;inline-size:1.5rem;block-size:1.5rem;border-radius:50%;background:#e8edf9;color:#26386b}
+    #sets .meal-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:.6rem .8rem}
+    #sets .meal-actions button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.25rem .5rem;min-height:44px;border:1px solid #8694ae;padding:.5rem .85rem;border-radius:10px;background:#fff;color:#26386b;font:inherit;font-weight:650;cursor:pointer}
+    #sets .meal-actions button span{font-size:.82em;font-weight:450}
+    #sets .meal-actions button[aria-pressed="true"]{background:#253b79;border-color:#253b79;color:#fff}
+    #sets .meal-actions button:focus-visible{outline:3px solid #237564;outline-offset:3px}
+    #sets .meal-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:.5rem;margin:.65rem 0}
+    #sets .meal-grid li{border:1px solid #b9c5d4;background:#f7f9fc;border-radius:10px;padding:.5rem .65rem;display:grid;gap:.14rem;align-content:start;color:#27364d}
+    #sets .meal-grid li.is-match{border:2px solid #277364;padding:calc(.5rem - 1px) calc(.65rem - 1px);background:#e6f5ef;color:#173e35}
+    #sets .meal-grid li.is-miss{background:#fff;border-style:dashed}
+    #sets .meal-grid small{display:block;line-height:1.35;color:#44536b}
+    #sets .meal-status{font-size:.78rem;font-weight:700;color:#216557}
+    #sets .meal-grid .is-miss .meal-status{color:#536177}
+    #sets .meal-challenge{margin-block:.5rem;font-weight:650}
+    #sets .meal-result{min-height:3.2em}
+    #sets .meal-result p{margin:.25em 0}
+    #sets .meal-footnote{font-size:.83rem;color:var(--muted,#4a5870)}
+  </style>
+  <span class="eyebrow">01 / SETS</span>
+  <h2 id="sets-title">What can I cook in 20 minutes?</h2>
+  <p class="intro">You want a quick dinner, and your guest is vegetarian. Which dishes meet both needs?</p>
+  <div class="lab-panel">
+    <div class="meal-rules">
+      <span><b>A</b> Quick: 20 minutes or less</span>
+      <span><b>B</b> Vegetarian</span>
+    </div>
+    <p class="meal-challenge">Predict: how many dishes belong to both A and B? Count first, then tap “Both”.</p>
+    <div class="meal-actions" role="group" aria-label="Choose a set operation">
+      <button type="button" data-meal-op="intersection" aria-pressed="false">Both <span aria-hidden="true">A ∩ B</span></button>
+      <button type="button" data-meal-op="union" aria-pressed="false">Either or both <span aria-hidden="true">A ∪ B</span></button>
+      <button type="button" data-meal-op="difference" aria-pressed="false">Quick, not vegetarian <span aria-hidden="true">A − B</span></button>
+    </div>
+    <ul class="meal-grid" aria-label="Illustrative menu">
+      <li data-time="10" data-veg="true"><strong>Chana chaat</strong><small>10 min · Vegetarian</small><span class="meal-status"></span></li>
+      <li data-time="20" data-veg="true"><strong>Paneer wrap</strong><small>20 min · Vegetarian</small><span class="meal-status"></span></li>
+      <li data-time="15" data-veg="true"><strong>Cucumber raita bowl</strong><small>15 min · Vegetarian</small><span class="meal-status"></span></li>
+      <li data-time="18" data-veg="false"><strong>Chicken wrap</strong><small>18 min · Not vegetarian</small><span class="meal-status"></span></li>
+      <li data-time="15" data-veg="false"><strong>Tuna sandwich</strong><small>15 min · Not vegetarian</small><span class="meal-status"></span></li>
+      <li data-time="35" data-veg="true"><strong>Dal and rice</strong><small>35 min · Vegetarian</small><span class="meal-status"></span></li>
+      <li data-time="40" data-veg="true"><strong>Vegetable pulao</strong><small>40 min · Vegetarian</small><span class="meal-status"></span></li>
+      <li data-time="45" data-veg="false"><strong>Chicken biryani</strong><small>45 min · Not vegetarian</small><span class="meal-status"></span></li>
+    </ul>
+    <div class="result meal-result" role="status" aria-live="polite" aria-atomic="true">
+      <strong data-meal-count>Choose a rule to check your answer.</strong>
+      <p data-meal-insight></p>
+    </div>
+    <p class="meal-footnote">Illustrative menu and prep times.</p>
+  </div>
+  <p class="outcome"><strong>What can you achieve?</strong> Narrow a menu to options that meet every requirement before choosing what to cook. Shopping and streaming apps use the same logic to combine filters.</p>
+  <details class="math-note"><summary>The mathematics</summary><p><strong>Intersection</strong> (A ∩ B) keeps only dishes in both sets. Here A has 5 dishes, B has 5, and 3 are shared, so the union has 5 + 5 − 3 = 7 dishes. <strong>Union</strong> (A ∪ B) takes members of either set and counts shared items once. <strong>Difference</strong> (A − B) keeps members of A that are not in B.</p></details>
+  <script>
+    (() => {
+      const root = document.getElementById('sets');
+      const meals = [...root.querySelectorAll('.meal-grid li')];
+      const buttons = [...root.querySelectorAll('[data-meal-op]')];
+      const operation = {
+        intersection: {test: (a, b) => a && b, insight:'Every match meets both dinner requirements. Notice that the 20-minute wrap qualifies.'},
+        union: {test: (a, b) => a || b, insight:'This broadens your options, but some meals take too long or are not vegetarian.'},
+        difference: {test: (a, b) => a && !b, insight:'Every match is fast, but none suits your vegetarian guest.'}
+      };
+      buttons.forEach(button => button.addEventListener('click', () => {
+        const rule = operation[button.dataset.mealOp];
+        buttons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+        let count = 0;
+        meals.forEach(meal => {
+          const matches = rule.test(Number(meal.dataset.time) <= 20, meal.dataset.veg === 'true');
+          count += Number(matches);
+          meal.classList.toggle('is-match', matches);
+          meal.classList.toggle('is-miss', !matches);
+          meal.querySelector('.meal-status').textContent = matches ? '✓ Matches' : 'Not included';
+        });
+        root.querySelector('[data-meal-count]').textContent = count + ' of ' + meals.length + ' dishes match.';
+        root.querySelector('[data-meal-insight]').textContent = rule.insight;
+      }));
+    })();
+  </script>
+</section>
+
+<section id="functions" class="experiment" aria-labelledby="fx-title">
+  <span class="eyebrow">02 / Functions</span>
+  <h2 id="fx-title">Which ride costs less?</h2>
+  <p class="intro">One trip, two fare plans. A function turns your distance into one fare for each plan. Can the plan that’s cheaper for a short trip lose on a long one?</p>
+  <div class="lab-panel fx-panel">
+    <div class="control fx-control">
+      <label for="fx-distance">Trip distance</label>
+      <output id="fx-distance-text" for="fx-distance">3 km</output>
+      <input id="fx-distance" type="range" min="0" max="15" step="1" value="3" aria-valuetext="3 kilometres">
+      <div class="fx-ticks" aria-hidden="true"><span>0 km</span><span>5 km</span><span>10 km</span><span>15 km</span></div>
+    </div>
+    <div class="fx-fares" aria-label="Fare comparison">
+      <div class="fx-fare fx-a">
+        <div class="fx-fare-top"><strong>Plan A</strong><span id="fx-a-total">PKR 164</span></div>
+        <div class="fx-formula">80 + 28 × distance</div>
+        <div class="fx-track" aria-hidden="true"><div id="fx-a-bar" style="width:32.8%"></div></div>
+      </div>
+      <div class="fx-fare fx-b">
+        <div class="fx-fare-top"><strong>Plan B</strong><span id="fx-b-total">PKR 188</span></div>
+        <div class="fx-formula">140 + 16 × distance</div>
+        <div class="fx-track" aria-hidden="true"><div id="fx-b-bar" style="width:37.6%"></div></div>
+      </div>
+    </div>
+    <p id="fx-result" class="result" role="status" aria-live="polite" aria-atomic="true">At 3 km, Plan A saves PKR 24.</p>
+    <p class="math-note fx-note">Fictional fares in Pakistani rupees. The bars use the same PKR 0–500 scale.</p>
+  </div>
+  <details class="fx-challenge">
+    <summary><span>Predict first:</span> What happens at 10 km?</summary>
+    <p>Plan B wins: PKR 300 versus PKR 360. Try dragging the slider back until they tie. The crossover is at <strong>5 km</strong>: both cost PKR 220. A starts cheaper, but B adds less for each kilometre.</p>
+  </details>
+  <details class="math-note"><summary>Why do the fares tie at 5 km?</summary><p>Let <em>d</em> be distance in kilometres. The fares match when 80 + 28d = 140 + 16d. Subtracting gives 12d = 60, so d = 5. Each fare is PKR 220 there. Below 5 km, Plan A’s lower starting fee wins; above 5 km, Plan B’s lower rate per kilometre wins.</p></details>
+  <p class="outcome"><strong>What you can do with it:</strong> Compare services with a fixed fee plus a per-unit charge. The break-even point tells you when to switch plans.</p>
+
+  <style>
+    #functions .fx-panel{display:grid;gap:.9rem}
+    #functions .fx-control{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem .75rem}
+    #functions .fx-control label,#functions .fx-control output{font-weight:750}
+    #functions .fx-control output{color:#14473e;font-variant-numeric:tabular-nums}
+    #functions .fx-control input[type="range"]{display:block;grid-column:1/-1;margin:0;width:100%;min-height:2.1rem;accent-color:#187a65;cursor:pointer}
+    #functions .fx-ticks{grid-column:1/-1;display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted,#4d5d68);font-variant-numeric:tabular-nums}
+    #functions .fx-fares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+    #functions .fx-fare{min-width:0;background:#f8fbfa;border:1px solid #dbe8e4;border-radius:.75rem;padding:.68rem .8rem}
+    #functions .fx-b{background:#faf8fd;border-color:#e7e0f2}
+    #functions .fx-fare-top{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem .65rem;flex-wrap:wrap}
+    #functions .fx-fare-top span{font-weight:800;font-variant-numeric:tabular-nums}
+    #functions .fx-formula{margin:.17rem 0 .52rem;color:var(--muted,#4d5d68);font-size:.87rem}
+    #functions .fx-track{height:.42rem;background:#e0ebe6;border-radius:1rem;overflow:hidden}
+    #functions .fx-b .fx-track{background:#ebe4f5}
+    #functions .fx-track > div{height:100%;background:#197664;border-radius:inherit}
+    #functions .fx-b .fx-track > div{background:#7348a4}
+    #functions .fx-note,#functions #fx-result{margin:0}
+    #functions .fx-challenge{margin:.8rem 0;border:1px solid var(--line,#d4dfe2);border-radius:.7rem;padding:.6rem .85rem}
+    #functions .fx-challenge summary{cursor:pointer;padding:.27rem 0;font-weight:650}
+    #functions .fx-challenge summary span{color:#14473e}
+    #functions .fx-challenge p{margin:.5rem 0 .25rem}
+    @media(max-width:460px){#functions .fx-fares{grid-template-columns:1fr}}
+  </style>
+  <script>
+    (() => {
+      const el = id => document.getElementById('fx-' + id);
+      const slider = el('distance');
+      const fares = d => [80 + 28 * d, 140 + 16 * d];
+      function render() {
+        const d = slider.valueAsNumber, [a, b] = fares(d);
+        el('distance-text').textContent = d + ' km';
+        slider.setAttribute('aria-valuetext', d + (d === 1 ? ' kilometre' : ' kilometres'));
+        el('a-total').textContent = 'PKR ' + a;
+        el('b-total').textContent = 'PKR ' + b;
+        el('a-bar').style.width = 100 * a / 500 + '%';
+        el('b-bar').style.width = 100 * b / 500 + '%';
+        el('result').textContent = a === b
+          ? 'At ' + d + ' km, both plans cost PKR ' + a + '. This is the break-even distance.'
+          : 'At ' + d + ' km, Plan ' + (a < b ? 'A' : 'B') + ' saves PKR ' + Math.abs(a - b) + '.';
+      }
+      slider.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</section>
+
+<section id="derivatives" class="experiment" aria-labelledby="d-title">
+  <style>
+    #derivatives .d-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:1rem;align-items:start}
+    #derivatives .d-plot{margin:0;background:#f1f5fb;border:1px solid var(--line,#d8e0ed);border-radius:1rem;padding:.65rem .8rem}
+    #derivatives .d-plot svg{display:block;width:100%;height:auto}
+    #derivatives .d-plot figcaption{font-size:.88rem;line-height:1.5;color:var(--muted,#496181);padding:.2rem .2rem .45rem}
+    #derivatives .d-label{display:flex;justify-content:space-between;gap:.35rem .8rem;align-items:baseline;flex-wrap:wrap;font-weight:650}
+    #derivatives .d-range{display:block;width:100%;margin:.55rem 0;accent-color:#315abe;min-height:2rem}
+    #derivatives .d-range-ends{display:flex;justify-content:space-between;color:var(--muted,#496181);font-size:.82rem;margin-top:-.35rem}
+    #derivatives .d-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.8rem 0}
+    #derivatives .d-metric{margin:0;padding:.65rem;border:1px solid var(--line,#d8e0ed);border-radius:.7rem;background:#f8fbff}
+    #derivatives .d-metric dt{font-size:.82rem;color:var(--muted,#496181)}
+    #derivatives .d-metric dd{margin:0;font-size:1.28rem;font-weight:750;font-variant-numeric:tabular-nums}
+    #derivatives .d-actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+    #derivatives .d-actions button{min-height:44px;cursor:pointer;font:inherit;font-weight:650;border:1px solid #2c4682;border-radius:.55rem;padding:.54rem .78rem;background:#fff;color:#223a71}
+    #derivatives .d-actions #d-train{background:#284d9d;color:#fff;border-color:#284d9d}
+    #derivatives .d-actions #d-train:disabled{opacity:.62;cursor:default}
+    #derivatives .d-actions button:focus-visible,#derivatives .d-range:focus-visible,#derivatives summary:focus-visible{outline:3px solid #4262ae;outline-offset:3px}
+    #derivatives .d-feedback{margin:.7rem 0 0;min-height:3em;line-height:1.5}
+    #derivatives .d-outcome{margin-top:1rem}
+    @media(max-width:730px){#derivatives .d-layout{grid-template-columns:1fr}}
+    @media(max-width:370px){#derivatives .d-actions button{flex:1 1 100%}}
+  </style>
+  <span class="eyebrow">03 / Derivatives · AI</span>
+  <h2 id="d-title">Which way should the weight move?</h2>
+  <p class="intro">A tiny model multiplies its input by one adjustable weight, <em>w</em>. For input <strong>2</strong>, we want the model to predict <strong>6</strong>. The derivative measures how quickly the error changes as we move the weight. Its sign tells us which direction to try.</p>
+  <div class="d-layout">
+    <div class="lab-panel">
+      <label class="d-label" for="d-weight"><span>Choose a starting weight <em>w</em></span><output id="d-weight-value" for="d-weight">1</output></label>
+      <input class="d-range" id="d-weight" type="range" min="0" max="6" step="any" value="1">
+      <div class="d-range-ends" aria-hidden="true"><span>0</span><span>6</span></div>
+      <dl class="d-metrics">
+        <div class="d-metric"><dt>Prediction · 2w</dt><dd id="d-prediction">2</dd></div>
+        <div class="d-metric"><dt>Squared error</dt><dd id="d-error">16</dd></div>
+      </dl>
+      <div class="d-actions">
+        <button id="d-reveal" type="button">Reveal the slope</button>
+        <button id="d-train" type="button">Take one training step</button>
+        <button id="d-reset" type="button">Reset</button>
+      </div>
+      <p class="d-feedback result" id="d-feedback" aria-live="polite" aria-atomic="true">Predict first: should the weight go up, go down, or stay put?</p>
+    </div>
+    <figure class="d-plot">
+      <svg viewBox="0 0 282 176" role="img" aria-labelledby="d-chart-title" font-family="system-ui, sans-serif">
+        <title id="d-chart-title">Squared error versus weight. The curve reaches its lowest point at weight 3.</title>
+        <g fill="none" stroke="#d4ddeb" stroke-width="1">
+          <path d="M35 26H262 M35 63H262 M35 100H262"/>
+          <path d="M148.5 26V137" stroke-dasharray="3 4"/>
+        </g>
+        <path d="M35 24V137H262" fill="none" stroke="#58708d" stroke-width="1.2"/>
+        <g fill="#415873" font-size="10">
+          <text x="34" y="16">Squared error</text>
+          <text x="27" y="30" text-anchor="end">36</text>
+          <text x="27" y="67" text-anchor="end">24</text>
+          <text x="27" y="104" text-anchor="end">12</text>
+          <text x="27" y="140" text-anchor="end">0</text>
+          <text x="35" y="153" text-anchor="middle">0</text>
+          <text x="148.5" y="153" text-anchor="middle">3</text>
+          <text x="262" y="153" text-anchor="middle">6</text>
+          <text x="148.5" y="169" text-anchor="middle">Weight w</text>
+        </g>
+        <path d="M35 26Q148.5 248 262 26" stroke="#325eaf" fill="none" stroke-width="2.6"/>
+        <path id="d-tangent" visibility="hidden" stroke="#963e07" fill="none" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle id="d-marker" cx="72.8333" cy="87.6667" r="5.3" fill="#af4a07" stroke="white" stroke-width="1.7"/>
+      </svg>
+      <figcaption>Blue curve: error at each weight. The dot marks your weight; reveal the slope to see the dashed tangent.</figcaption>
+    </figure>
+  </div>
+  <div class="outcome d-outcome"><strong>What this achieves in AI:</strong> The model can improve its prediction by adjusting the weight in small steps, rather than trying every possible value. That is the idea behind gradient descent.</div>
+  <details class="math-note">
+    <summary>See the math</summary>
+    <p>Prediction: 2w. Squared error: L(w) = (2w − 6)². By the chain rule, L′(w) = 4(2w − 6) = 8w − 24. A training step subtracts 0.10 × L′(w) from the current weight. If the slope is negative, this increases the weight; if it is positive, this decreases it. With this learning rate, each step leaves one-fifth of the previous distance from w = 3, so the squared error becomes one twenty-fifth of its previous value. The slope is zero at the minimum, w = 3.</p>
+  </details>
+  <script>
+    (() => {
+      'use strict';
+      const root = document.getElementById('derivatives');
+      const el = id => root.querySelector('#d-' + id);
+      const slider = el('weight');
+      const loss = w => (2*w-6)**2;
+      const slope = w => 8*w-24;
+      const x = w => 35 + (227/6)*w;
+      const y = l => 137 - (111/36)*l;
+      const prompt = 'Predict first: should the weight go up, go down, or stay put?';
+      let w = 1, showSlope = false;
+      const fmt = n => {
+        if (n === 0) return '0';
+        if (Math.abs(n) < .001) return n.toExponential(1);
+        return new Intl.NumberFormat('en', {maximumSignificantDigits: 6, useGrouping: false}).format(n);
+      };
+      const signed = n => n > 0 ? '+' + fmt(n) : fmt(n).replace('-', '−');
+      const atMinimum = () => w === 3;
+      function draw() {
+        slider.value = String(w);
+        slider.setAttribute('aria-valuetext', fmt(w));
+        el('weight-value').textContent = fmt(w);
+        el('prediction').textContent = fmt(2*w);
+        el('error').textContent = fmt(loss(w));
+        el('train').disabled = atMinimum();
+        el('marker').setAttribute('cx', x(w));
+        el('marker').setAttribute('cy', y(loss(w)));
+        const g = slope(w), l = loss(w);
+        let a = Math.max(0, w-.68), b = Math.min(6, w+.68);
+        if (g !== 0) {
+          const bounds = [w-l/g, w+(36-l)/g].sort((n,m) => n-m);
+          a = Math.max(a,bounds[0]); b = Math.min(b,bounds[1]);
+        }
+        el('tangent').setAttribute('d', 'M' + x(a) + ' ' + y(l+g*(a-w)) + ' L' + x(b) + ' ' + y(l+g*(b-w)));
+        el('tangent').setAttribute('visibility', showSlope ? 'visible' : 'hidden');
+      }
+      function reveal() {
+        showSlope = true;
+        const g = slope(w);
+        const direction = g < 0 ? 'Negative slope: increase the weight to reduce the error.' : g > 0 ? 'Positive slope: decrease the weight to reduce the error.' : 'Zero slope: stay put. The prediction already matches 6.';
+        el('feedback').textContent = 'Slope ' + signed(g) + '. ' + direction;
+        draw();
+      }
+      slider.addEventListener('input', () => {
+        w = Number(slider.value);
+        showSlope = false;
+        el('feedback').textContent = prompt;
+        draw();
+      });
+      el('reveal').addEventListener('click', reveal);
+      el('train').addEventListener('click', () => {
+        const before = w, g = slope(w);
+        w = 3 + (before - 3) / 5; // Algebraically equivalent to before − 0.10 × slope(before).
+        showSlope = false;
+        draw();
+        el('feedback').textContent = 'Slope ' + signed(g) + ' at the old weight. Weight: ' + fmt(before) + ' → ' + fmt(w) + '. Squared error: ' + fmt(loss(before)) + ' → ' + fmt(loss(w)) + '.' + (atMinimum() ? ' The model now predicts 6.' : '');
+      });
+      el('reset').addEventListener('click', () => {
+        w = 1; showSlope = false;
+        el('feedback').textContent = prompt;
+        draw();
+      });
+      draw();
+    })();
+  </script>
+</section>
+<script>
+(()=>{const links=[...document.querySelectorAll('.switcher a')], sections=[...document.querySelectorAll('section.experiment')];function sync(){
+const match=sections.find(el=>'#'+el.id===location.hash);if(location.hash&&!match){sections.forEach(el=>el.hidden=false);links.forEach(el=>el.removeAttribute('aria-current'));return}
+const current=match||sections[0];if(!current)return;
+sections.forEach(el=>el.hidden=el!==current);links.forEach(el=>{if(el.hash==='#'+current.id)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')})
+}addEventListener('hashchange',sync);sync()})()
+</script>
+</div>
+</main><p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="index.html"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="artifacts.html">Digital artifacts</a><a href="courses.html">Courses</a><a href="blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="contact.html">Contact the lab</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+<script defer src="locator.js"></script><script defer src="studio.js"></script><script defer src="lab-feed.js?v=latest2"></script></body></html>

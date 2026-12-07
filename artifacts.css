@@ -96,3 +96,8 @@
 .art-content .bench .wave-field{pointer-events:none;z-index:-1;position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:420px){.art-content .bench-top,.art-content .modes{flex-wrap:wrap}.art-content .modes{max-width:100%}.gallery-cards article{border-radius:12px}.gallery-visual,.gv-think img{height:58px}}
 #thinkxp{scroll-margin-top:6.25rem}
+
+.gallery-mini-lede{margin:-.3rem 0 1rem;color:#42536b}
+.gallery-mini-mark{height:68px;background:#eae4f7;color:#3b2d72;font:2rem Georgia,serif}
+#mini-labs article:nth-child(2) .gallery-mini-mark{background:#e0f1ec;color:#22534b}
+#mini-labs article:nth-child(3) .gallery-mini-mark{background:#e5ebfb;color:#2b4180}

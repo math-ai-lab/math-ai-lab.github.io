@@ -1,0 +1,46 @@
+.mini-lab{color-scheme:light;--ink:#192b47;--muted:#42536b;--accent:#385091;--line:#d3dceb;--wash:#eff3fa;--teal:#146b63}
+.mini-lab *{box-sizing:border-box}
+.mini-lab{margin:0;background:#f2f5fb;color:var(--ink);font:1rem/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+.mini-lab h1,.mini-lab h2,.mini-lab h3{font-family:Georgia,serif;line-height:1.12;font-weight:400;margin:0}
+.mini-lab h2{font-size:clamp(1.88rem,4.6vw,3rem)}
+.mini-lab h3{font-size:1.35rem}
+.mini-lab p{margin:.45em 0}
+.mini-lab .top,.mini-lab main,.mini-lab footer{width:min(1100px,100% - 2rem);margin:auto}
+.mini-lab .top{padding:1rem 0;display:flex;justify-content:space-between;align-items:center;gap:.8rem;border-bottom:1px solid var(--line)}
+.mini-lab .brand{display:flex;gap:.55rem;align-items:center;font-family:Georgia,serif;font-weight:bold;font-size:1.18rem}
+.mini-lab .brand svg{flex:none}
+.mini-lab .top small{color:var(--muted);font-size:.83rem;text-align:right}
+.mini-lab .mast{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#151f3b,#282951);border-radius:22px;color:white;margin:1.1rem 0;padding:clamp(1.35rem,4.8vw,3.5rem)}
+.mini-lab .mast h1{font-size:clamp(2.7rem,8vw,5.25rem);max-width:14ch;margin:.27rem 0 .6rem}
+.mini-lab .mast p{max-width:34rem;color:#e9ebfa;font-size:clamp(1rem,2.4vw,1.16rem)}
+.mini-lab .eyebrow{display:block;font-weight:750;text-transform:uppercase;letter-spacing:.09em;font-size:.83rem;color:var(--accent);margin-bottom:.45rem}
+.mini-lab .mast .eyebrow{color:#9ce3d9}
+.mini-lab .mast svg{position:absolute;right:2%;top:12%;width:min(42%,380px);height:80%;z-index:-1;color:#a6b4ef;opacity:.65}
+.mini-lab .switcher{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin:1.2rem 0 1.25rem}
+.mini-lab .switcher a{border:1px solid #b9c7e1;border-radius:.85rem;background:#fcfdff;padding:.67em .8em;text-decoration:none;color:var(--accent);display:flex;align-items:center;gap:.65rem;min-height:48px;font-weight:700}
+.mini-lab .switcher a:hover{background:#e9eefc}
+.mini-lab .switcher a[aria-current]{background:#263c73;color:white;border-color:#263c73}
+.mini-lab .switcher b{display:grid;place-items:center;flex:0 0 1.85rem;height:1.85rem;border-radius:.4rem;background:#ecf0ff;color:#263c73;font-size:.9rem}
+.mini-lab .experiment{padding:clamp(1rem,4vw,2.2rem);max-width:100%;background:#fff;border:1px solid var(--line);border-radius:20px;margin-bottom:1.2rem;scroll-margin-top:1rem}
+.mini-lab .intro{color:var(--muted);max-width:67ch;margin:.65rem 0 1.15rem}
+.mini-lab .lab-panel,.mini-lab .control,.mini-lab .result,.mini-lab .outcome,.mini-lab .math-note{border-radius:.8rem}
+.mini-lab .lab-panel,.mini-lab .control{background:var(--wash);border:1px solid var(--line);padding:clamp(.8rem,2vw,1.15rem)}
+.mini-lab .result,.mini-lab .outcome{background:#eaf5f1;border:1px solid #b8dacf;padding:.8rem 1rem}
+.mini-lab .math-note{background:#f2effb;border:1px solid #dbd4ec;padding:.8rem 1rem}
+.mini-lab .pill{display:inline-block;border-radius:99px;font-size:.89rem;background:#eaf0ff;color:#263c73;padding:.24rem .62rem;font-weight:700}
+.mini-lab summary{cursor:pointer;font-weight:700}
+.mini-lab button,.mini-lab input,.mini-lab select{font:inherit}
+.mini-lab input[type=range]{accent-color:var(--accent);max-width:100%;cursor:pointer}
+.mini-lab button{cursor:pointer}
+.mini-lab a:focus-visible,.mini-lab button:focus-visible,.mini-lab input:focus-visible,.mini-lab summary:focus-visible{outline:3px solid #2859b3;outline-offset:3px}
+.mini-lab footer{padding:1rem 0 2rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.mini-lab a.skip{position:absolute;top:0;left:0;transform:translateY(-110%);background:white;color:var(--accent);padding:.4rem .7rem;z-index:5}
+.mini-lab a.skip:focus{transform:none}
+@media(max-width:610px){
+.mini-lab .mast svg{opacity:.23;width:60%}
+.mini-lab .switcher a{justify-content:center;padding:.48em .16em;font-size:clamp(.78rem,3.15vw,1rem);gap:.26rem}
+.mini-lab .switcher a b{flex-basis:1.3em;height:1.3em;font-size:.83em}
+.mini-lab .switcher{gap:.3rem}}
+.mini-lab [hidden]{display:none!important}
+
+.mini-lab{width:min(1100px,calc(100% - 2rem));margin:1rem auto 2rem;background:transparent}.mini-lab .mini-back{display:inline-block;margin:.5rem 0;color:#273e75;text-underline-offset:.2em}.mini-lab .switcher b{margin:0}.mini-lab .outcome{max-width:none}.mini-lab .switcher{list-style:none}.mini-lab .lab-panel{min-width:0}.mini-lab .experiment [type=range]{box-shadow:none}
