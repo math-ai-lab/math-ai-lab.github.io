@@ -49,7 +49,7 @@
   }catch{}
   try{
     const feed=await read('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id='+channel));
-    const latest=(feed.items||[]).map(item=>({id:new URL(item.link).searchParams.get('v')||item.guid?.split(':').pop(),title:item.title,date:item.pubDate.replace(' ','T')+'Z'})).filter(v=>/^[\w-]{11}$/.test(v.id)&&Number.isFinite(Date.parse(v.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
+    const latest=(feed.items||[]).map(item=>({id:new URL(item.link).searchParams.get('v')||item.guid?.split(':').pop(),title:item.title.replace(/&(?:amp|quot|apos|lt|gt);/g, entity => ({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>'})[entity]),date:item.pubDate.replace(' ','T')+'Z'})).filter(v=>/^[\w-]{11}$/.test(v.id)&&Number.isFinite(Date.parse(v.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
     if(latest.length===3&&Date.parse(latest[0].date)>=(Date.parse(snapshot?.[0]?.date)||0)){videos=latest;render();try{localStorage.setItem(key,JSON.stringify({time:Date.now(),videos}))}catch{}}
   }catch{/* The verified snapshot stays visible during a feed outage. */}
 })().catch(()=>{});

@@ -136,7 +136,10 @@ def transform(path, html, footer):
     html=labels(html,url)
     html=shared_footer(html,footer)
     html=SITE_FOOTER_STYLE.sub('',html)
-    html=html.replace('lab-feed.js?v=latest2','lab-feed.js?v=static-1')
+    if 'data-feed="news"' in html or 'data-feed="videos"' in html:
+        html=re.sub(r'lab-feed\.js\?v=(?:latest2|static-1|static-2)', 'lab-feed.js?v=static-2', html)
+    else:
+        html=html.replace('lab-feed.js?v=latest2','lab-feed.js?v=static-1')
     html=seed_feeds(html)
     if path.name in ('courses.html','learning.html'):
         html=re.sub(r'<title>.*?</title>','<title>Courses &amp; Learning | Math &amp; AI Lab</title>',html,count=1,flags=re.I|re.S)
