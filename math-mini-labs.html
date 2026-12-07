@@ -80,7 +80,8 @@
       </article>
     </div>
   </section>
-<section id="sets" class="experiment" aria-labelledby="sets-title">
+<noscript><p>Enable JavaScript to open and use the Mini Labs.</p></noscript>
+<section id="sets" class="experiment" hidden aria-labelledby="sets-title">
   <style>
     #sets .set-rosters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:0 0 1.15rem}
     #sets .set-roster{border:1px solid #bdc9e2;border-top:4px solid #465a9b;border-radius:.85rem;padding:.88rem;background:#fafbff;min-width:0}
@@ -193,7 +194,7 @@
   </script>
 </section>
 
-<section id="functions" class="experiment" aria-labelledby="fx-title">
+<section id="functions" class="experiment" hidden aria-labelledby="fx-title">
   <span class="eyebrow">02 / Functions</span>
   <h2 id="fx-title">Which ride costs less?</h2>
   <p class="intro">One trip, two fare plans. A function turns your distance into one fare for each plan. Can the plan that’s cheaper for a short trip lose on a long one?</p>
@@ -273,7 +274,7 @@
   </script>
 </section>
 
-<section id="derivatives" class="experiment" aria-labelledby="d-title">
+<section id="derivatives" class="experiment" hidden aria-labelledby="d-title">
   <style>
     #derivatives .d-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:1rem;align-items:start}
     #derivatives .d-plot{margin:0;background:#f1f5fb;border:1px solid var(--line,#d8e0ed);border-radius:1rem;padding:.65rem .8rem}
@@ -414,11 +415,24 @@
   </script>
 </section>
 <script>
-(()=>{const links=[...document.querySelectorAll('#lab-experiments .mini-card-link')], sections=[...document.querySelectorAll('section.experiment')];function sync(){
-const match=sections.find(el=>'#'+el.id===location.hash);if(location.hash&&!match){sections.forEach(el=>el.hidden=false);links.forEach(el=>el.removeAttribute('aria-current'));return}
-const current=match||sections[0];if(!current)return;
-const wasHidden=current.hidden;sections.forEach(el=>el.hidden=el!==current);if(match&&wasHidden)requestAnimationFrame(()=>{if(location.hash==="#"+current.id)current.scrollIntoView({block:"start"})});links.forEach(el=>{if(el.hash==='#'+current.id)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')})
-}addEventListener('hashchange',sync);sync()})()
+(() => {
+  const links = [...document.querySelectorAll('#lab-experiments .mini-card-link')];
+  const sections = [...document.querySelectorAll('.mini-lab section.experiment')];
+  function sync() {
+    const current = sections.find(section => '#' + section.id === location.hash);
+    const wasHidden = current?.hidden;
+    sections.forEach(section => { section.hidden = section !== current; });
+    links.forEach(link => {
+      if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    if (wasHidden) requestAnimationFrame(() => {
+      if (location.hash === '#' + current.id) current.scrollIntoView({block: 'start'});
+    });
+  }
+  addEventListener('hashchange', sync);
+  sync();
+})();
 </script>
 </div>
 </main><p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
