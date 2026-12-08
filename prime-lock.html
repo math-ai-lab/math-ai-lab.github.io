@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Prime Lock | Math &amp; AI Lab</title>
+<meta name="description" content="A three-level interactive number theory challenge: predict when a repeating pattern can reveal hidden prime factors.">
+<link rel="stylesheet" href="assets/artifact-shell.css?v=1">
+<link rel="stylesheet" href="menu.css">
+<script defer src="menu.js"></script>
+<style>
+:root{color-scheme:light;--paper:#f6f8ff;--ink:#172643;--mute:#485979;--line:#d6e0f1;--indigo:#373085;--teal:#036861}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.58 Inter,system-ui,sans-serif}main,footer,.mast{max-width:1140px;margin:auto;padding-inline:clamp(1rem,4.5vw,3rem)}main{padding-bottom:2.5rem}.mast{display:flex;align-items:center;justify-content:space-between;gap:.7rem;min-height:4.3rem;flex-wrap:wrap;padding-block:.65rem}.brand{font:bold 1.3rem Georgia,serif;color:inherit;text-decoration:none;display:inline-flex;gap:.65rem;align-items:center}.pill,.label{font-weight:780;letter-spacing:.09em;text-transform:uppercase;font-size:.82rem}.pill{border:1px solid var(--line);border-radius:99px;padding:.24rem .7rem}.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 90% 0,#414189,transparent 67%),#111f3d;color:#fff;border-radius:1.3rem;padding:clamp(1.5rem,6vw,3.6rem);margin-bottom:1.35rem}.hero .label{color:#94eddb}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:.4rem 0 .7rem}h1{font-size:clamp(3rem,8vw,5.4rem);letter-spacing:-.055em}h2{font-size:clamp(1.65rem,4vw,2.4rem)}h3,p{margin:.35rem 0 .65rem}.hero p{max-width:52ch;color:#e9efff;font-size:1.1rem;margin-bottom:0}.orbit{position:absolute;right:0;top:-32%;width:min(47%,475px);height:162%;opacity:.40;z-index:-1}.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-bottom:1rem}.level{text-align:left;display:flex;flex-direction:column;align-items:start;gap:.2rem;min-width:0}.level small{font-size:.88rem;font-weight:520}button{font:inherit;font-weight:720;min-height:44px;border:1px solid #aab8d3;border-radius:.6rem;background:white;color:var(--ink);padding:.56rem .78rem;cursor:pointer;text-wrap:balance}button:hover:not(:disabled){background:#edf1ff}button[aria-pressed=true],button.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}button[aria-pressed=true]:hover:not(:disabled),button.primary:hover:not(:disabled){background:#2d266b}button:disabled{cursor:default;opacity:.49}a{color:#314481;text-underline-offset:.2em}:focus-visible{outline:3px solid #0c877b;outline-offset:3px}.panel{border:1px solid var(--line);background:#fff;border-radius:1rem;padding:clamp(1rem,3vw,1.7rem)}.topic{color:var(--teal);margin:0}.controls{display:flex;flex-wrap:wrap;gap:.5rem}.challenge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.33fr);gap:1.15rem;margin-top:1rem}.challenge>div{min-width:0}.soft{border:1px solid var(--line);background:#f3f6ff;border-radius:.82rem;padding:1rem}.hint,.small{color:var(--mute)}.hint{min-height:2.7em}.chips{padding:0;margin:.75rem 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(3.35rem,1fr));gap:.34rem}.chip{border:1px solid #d4dcf0;color:#1f3658;background:white;border-radius:.52rem;display:flex;flex-direction:column;align-items:center;line-height:1.24;padding:.3rem .12rem;font-variant-numeric:tabular-nums}.chip span{font-size:.83rem;color:var(--mute)}.chip strong{font-size:1.18rem}.chip.current{box-shadow:inset 0 0 0 2px #6355a8}.chip.closed{color:#005b52;background:#cff4ed;border-color:#7ccac0}.result{margin-top:.85rem;border-radius:.75rem;border:1px solid #b1dcd6;background:#eafcf8;padding:1rem}.result.stop{background:#fff5e7;border-color:#e7c381}.result h3{margin-top:0}.math{margin:.9rem 0 0}.math summary{font-weight:730;cursor:pointer;padding:.62rem 0}.equation{background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:.6rem .75rem;overflow-wrap:anywhere}.context{margin-top:1rem}.context p{max-width:78ch}footer{border-top:1px solid var(--line);padding-block:1rem;color:var(--mute)}[hidden]{display:none!important}
+@media(max-width:740px){.challenge{grid-template-columns:1fr}.level{padding:.45rem;font-size:.91rem}.level small{display:none}.orbit{width:75%;opacity:.28}}@media(max-width:365px){.levels{gap:.3rem}.level{font-size:.83rem}.controls button{max-width:100%}}@media(prefers-reduced-motion:no-preference){.chip.current{animation:appear .2s ease-out}@keyframes appear{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}}
+.walkthrough{border:1px solid #cbdaf0;background:#f1f6ff;border-radius:.75rem;padding:.8rem 1rem;margin:.85rem 0}.walkthrough p,.step-card p{margin:.22rem 0}.step-card{border:1px solid #d1ddef;background:#fff;border-radius:.65rem;padding:.7rem .8rem;margin:.75rem 0}.step-card strong{display:block}.chip.halfway{background:#f0eaff;border-color:#7967b7;color:#422775}.chip .tag{font-size:.77rem;font-weight:750}.ledger{margin:.5rem 0}.ledger summary{min-height:44px;display:list-item;padding:.6rem .3rem;font-weight:700;cursor:pointer}.ledger ol{margin:.1rem 0 .5rem;padding-left:1.7rem}.ledger li{margin:.35rem 0}.proof-step{margin:.85rem 0;padding-left:.75rem;border-left:3px solid #8bb9b4}.proof-step h4{margin:.1rem 0 .35rem;font-size:1rem}.proof-step p{margin:.35rem 0}.proof-step:last-child{margin-bottom:0}
+ .walkthrough{border:0;border-left:4px solid #48bca8;border-radius:0 .6rem .6rem 0;padding:.55rem .9rem;background:#eef8f8}.walkthrough summary{cursor:pointer;font-weight:750;padding:.25rem 0}.walkthrough summary:focus-visible{outline-offset:2px}
+ .step-card{background:#142849;color:#f2f7ff;border-color:#142849;padding:.72rem .8rem}.step-card .small{color:#dfebff}.step-flow,.reveal-path{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.38rem;margin:.55rem 0}
+ .flow-tile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.47rem .16rem;border:1px solid #526789;border-radius:.55rem;background:#203b61;min-width:0;line-height:1.2}.flow-tile span{font-size:.88rem;overflow-wrap:anywhere}.flow-tile strong{font-variant-numeric:tabular-nums;font-size:clamp(1.25rem,4.6vw,1.8rem);margin:.04em 0 .09em}.flow-tile.keep{background:#baf2e6;color:#113a38;border-color:#baf2e6}.flow-arrow{font-size:1.28rem;font-weight:750;color:#a3b7d9;line-height:1}.stage-note{font-size:.9rem;margin:.3rem 0 .1rem}.reveal-path{margin:.65rem 0}.reveal-path .flow-tile{background:#fff;color:#223b59;border-color:#92c9c0}.reveal-path .flow-tile:first-child{background:#f0eaff;border-color:#a38bcc;color:#452970}.reveal-path .flow-tile:last-child{background:#d5f7ec;color:#064f48}.reveal-path .flow-arrow{color:#536f7e}.result.stop .reveal-path .flow-tile:last-child{background:#ffe8c0;color:#643b00;border-color:#e0b36e}
+ .factor-strip{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.65rem 0 .4rem}.factor-strip span{display:inline-block;padding:.24rem .65rem;background:#fff;border:1px solid #85beae;border-radius:999px;font-weight:750;color:#175552}.proof-step h4{color:#273d60}.chips{margin:.6rem 0}.chip.current{background:#e9edff}.chip.halfway{background:#eee4ff}.chip.closed{background:#cff4ed}
+ @media(max-width:440px){.step-flow,.reveal-path{gap:.21rem}.flow-tile span{font-size:.81rem}.flow-arrow{font-size:1rem}.step-card{padding:.6rem}.stage-note{font-size:.875rem}}
+
+ .story{border:1px solid var(--line);border-radius:1rem;background:#fff;padding:clamp(1rem,3.8vw,2rem);margin-bottom:1rem}.story p{max-width:60ch}.story h2{margin:.3rem 0 .7rem}.story-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem;align-items:center}.box-scene{background:#142849;color:white;padding:1rem .75rem;border-radius:.8rem;text-align:center}.box-scene span{display:block;color:#aef1e1;font-size:.85rem;font-weight:750}.box-scene strong{font:3.6rem/.98 Georgia,serif;display:block;margin:.3rem 0}.prime-note{border-left:4px solid #48bca8;padding:.4rem .8rem;background:#f1f9f9;margin:.75rem 0;border-radius:0 .65rem .65rem 0}
+ .story-stage{margin-top:1.05rem;padding-top:.85rem;border-top:1px solid var(--line)}.story-cycle{display:flex;flex-wrap:wrap;gap:.38rem;padding:0;list-style:none;margin:.7rem 0}.story-cycle li{min-width:2.8rem;text-align:center;padding:.26rem .46rem;border:1px solid #c8d7f0;background:#eef4ff;border-radius:.55rem}.story-cycle span{display:block;color:#475979;font-size:.75rem}.story-cycle strong{display:block;font-size:1.14rem}.story-cycle .latest{background:#ddf7f1;border:1px solid #3b937f}.story-cycle .half{background:#ede6ff;border-color:#9478bf}
+ .beat-note{padding:.65rem .85rem;border:1px solid #cbc5e8;background:#f5f1fd;border-radius:.6rem;margin:.55rem 0;min-height:2.4em}.story-math{margin:.3rem 0}.story-math summary,.deep>summary{cursor:pointer;min-height:44px;padding:.62rem .2rem;font-weight:750;color:#373085}.deep{margin-top:1rem}.deep>summary{border:1px solid var(--line);border-radius:.7rem;background:white;padding:.7rem .8rem;margin-bottom:.65rem}.story-foot{margin-top:1rem}.dial-block{display:grid;grid-template-columns:minmax(140px,235px) minmax(0,1fr);align-items:center;gap:clamp(.55rem,2vw,1.25rem)}.clock-face{display:block;width:100%;height:auto;background:#162744;border-radius:1rem}.clock-face .ring{fill:none;stroke:#55729e;stroke-width:1}.clock-face .tick{fill:#e1ecff;font:500 11px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}.clock-face .active-bg{fill:#aaf2e1}.clock-face .tick.active{fill:#133831;font-weight:850}.clock-face .dial-num{fill:white;text-anchor:middle;font:42px Georgia,serif}.clock-face .dial-caption{fill:#c0d4f3;text-anchor:middle;font:12px system-ui,sans-serif}.clock-face .hand{stroke:#9fe5d3;stroke-width:2;stroke-linecap:round}.clock-face .hub{fill:#243c65}.clock-face .dial-num,.clock-face .dial-caption{pointer-events:none}@media(max-width:520px){.dial-block{grid-template-columns:1fr}.clock-face{width:min(100%,220px);margin:auto}}@media(max-width:500px){.story-scene{grid-template-columns:minmax(90px,1fr) minmax(0,2fr);gap:.65rem}.box-scene{padding:.65rem .35rem}.box-scene strong{font-size:2.55rem}.story-cycle li{min-width:2.5rem}}
+
+ .hero{min-height:16.5rem;display:flex;align-items:start;justify-content:center;flex-direction:column}.fair-art{width:min(61%,640px);height:auto;position:absolute;bottom:0;right:0;z-index:-1;opacity:.92}.hero p{max-width:37ch}.story-scene{grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);align-items:center}.box-scene{position:relative;overflow:hidden;padding:.6rem .75rem .72rem;background:radial-gradient(ellipse at 50% 10%,#244e70,#142849 80%);border:1px solid #294f70}.story-box-svg{width:100%;max-height:210px;display:block;margin:auto}.box-scene .scene-state{font-size:.91rem;min-height:1.55rem;letter-spacing:.045em}.box-scene .box-pair{opacity:0;transform:translateY(12px)}.box-scene .box-door{transform-origin:264px 123px;transform-box:view-box}.box-scene[data-open=true] .box-door{transform:scaleX(.09);opacity:.42}.box-scene[data-open=true] .box-pair{opacity:1;transform:translateY(0)}.box-scene[data-open=true] .status-led{fill:#a9f4db}.story-map{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin:.75rem 0 1rem;padding:0;list-style:none}.story-map li{display:flex;gap:.38rem;align-items:center;flex-wrap:wrap;padding:.44rem .52rem;background:#f0f4fe;color:#41567b;border:1px solid #d4def3;border-radius:.55rem;font-size:.86rem;font-weight:640}.story-map b{color:#4656a2}.story-map li[aria-current=step]{border-color:#3fae9e;background:#dbf5ef;color:#07574d}.story-map li[aria-current=step] b{color:#07574d}
+ .prime-note{padding:.8rem .9rem}.prime-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.65rem 0 .12rem}.prime-tile{display:grid;align-content:start;grid-template-rows:1.2rem 3.2rem auto;gap:.32rem;background:#fff;border:1px solid #c9e0e2;border-radius:.55rem;padding:.5rem .55rem}.prime-tile svg{width:100%;height:100%;max-width:142px}.prime-tile small{color:#3b5370;font-size:.86rem}.half-picture{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin:.7rem 0}.half-picture div{border-radius:.62rem;padding:.55rem;text-align:center;background:#eee7ff;color:#473076;font-weight:750}.half-picture div:last-child{background:#d9f5ee;color:#0d5950}.half-picture span{display:block;font-size:.85rem}.half-picture strong{display:block;font-size:1.35rem}.clue-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:.65rem;align-items:center}.clue-layout .box-scene .story-box-svg{max-height:144px}@media(max-width:520px){.clue-layout{grid-template-columns:1fr}.clue-layout .box-scene{max-width:310px}}.success-feedback{background:#ddf7ef!important;color:#124d44;border-color:#68c8b0!important}
+ @media(max-width:680px){.fair-art{width:76%;opacity:.47;right:-12%}.hero{min-height:15rem}.story-scene{grid-template-columns:1fr}.story-map li{padding:.3rem .42rem}.box-scene{max-width:100%}.story-box-svg{max-height:186px}}
+ @media(prefers-reduced-motion:no-preference){.box-door,.box-pair{transition:transform .6s ease,opacity .55s ease}.story-cycle .latest{animation:arrive .22s ease-out}@keyframes arrive{from{transform:scale(.94);opacity:.75}to{transform:scale(1);opacity:1}}}
+
+ .finale{margin-top:1rem}.finale-head{max-width:64ch}.finale-head p{margin-top:.6rem}.rsa-card{background:#f2f5ff;border:1px solid #cbd8ee;border-radius:.9rem;padding:clamp(.65rem,2vw,1rem);margin-top:.85rem}.rsa-network{display:block;width:100%;height:auto;max-height:290px;background:#14284b;border-radius:.7rem}.rsa-network .rail{stroke:#81a0cc;stroke-width:2;stroke-dasharray:6 7}.rsa-network .station{fill:#233c65;stroke:#7895c1;stroke-width:1.5}.rsa-network .station-mark{stroke:#d1e1ff;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.rsa-network .env-closed{fill:#9aeedc;stroke:#223b65;stroke-width:2}.rsa-network .env-open{fill:#ffe7af;stroke:#223b65;stroke-width:2;opacity:0}.rsa-network .letter{fill:#fff6db;stroke:#476487;stroke-width:1.3;opacity:0}.rsa-network .lock-mark{fill:#1d4c5a;opacity:0}.rsa-network .pack{transform:translate(92px,61px)}.rsa-network[data-stage="2"] .pack{transform:translate(250px,61px)}.rsa-network[data-stage="3"] .pack{transform:translate(408px,61px)}.rsa-network[data-stage="0"] .letter,.rsa-network[data-stage="3"] .letter,.rsa-network[data-stage="0"] .env-open,.rsa-network[data-stage="3"] .env-open{opacity:1}.rsa-network[data-stage="0"] .env-closed,.rsa-network[data-stage="3"] .env-closed{opacity:0}.rsa-network[data-stage="1"] .lock-mark,.rsa-network[data-stage="2"] .lock-mark{opacity:1}.rsa-network[data-stage="0"] .sender,.rsa-network[data-stage="1"] .sender,.rsa-network[data-stage="2"] .network-node,.rsa-network[data-stage="3"] .receiver{fill:#276b72;stroke:#9aeedc;stroke-width:2}
+ .rsa-stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;text-align:center;color:#465b7e;font-size:.85rem;padding:.4rem .12rem .2rem}.rsa-stations strong{display:block;color:#203658}.rsa-status{min-height:4.6rem;padding:.6rem .7rem;border-left:4px solid #4a9e94;border-radius:0 .5rem .5rem 0;background:white;margin:.4rem 0 .65rem}.rsa-status strong{display:block}.watcher-view{display:block;margin:.45rem 0 0;padding:.38rem .55rem;border-radius:.4rem;background:#eaf0fd;color:#263b66;font-size:.9rem}.watcher-view code{letter-spacing:.05em}.watcher-view[hidden]{display:none!important}.rsa-status p{margin:.22rem 0}.rsa-controls{display:flex;flex-wrap:wrap;gap:.45rem}.rsa-controls button{flex:1 1 auto}
+ .shor-stage{position:relative;margin-top:1rem;border:1px solid #cdd6ef;background:#f7f3ff;border-radius:.9rem;padding:clamp(.75rem,2.6vw,1.2rem)}.shor-stage h3{font-family:Georgia,serif;font-size:1.6rem;color:#291d61}.cycle-machine{border-radius:.7rem;background:#221949;color:#f2eaff;padding:.65rem;margin:.7rem 0}.cycle-machine-title{margin:0 0 .38rem;color:#ddcbff;font-weight:750}.shor-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;gap:.27rem;margin:.4rem 0;padding:0}.shor-grid li{display:grid;place-items:center;min-height:2.2rem;border:1px solid #67588f;border-radius:.35rem;background:#352865;color:#f8f1ff;font-weight:750}.cycle-machine.found .shor-grid li:first-child{background:#a3f3de;color:#164444;border-color:#a3f3de}.period-bracket{margin:.2rem .1rem 0;border:solid #8ce8cf;border-width:0 2px 2px;padding:.23rem .2rem;text-align:center;color:#a9f1df;font-size:.88rem;font-weight:780}.quantum-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.43rem;margin:.35rem 0 .65rem}.quantum-path div{min-width:0;text-align:center;background:#ece5ff;border:1px solid #d2c3ef;border-radius:.55rem;padding:.42rem .25rem;color:#3b2a70;font-size:.85rem;font-weight:760}.quantum-path svg{display:block;width:100%;height:2.05rem;margin:0 auto .12rem;max-width:85px}.shor-explain{border:1px solid #dacbf3;border-radius:.65rem;background:#fff;padding:.75rem}.shor-explain p{margin:.22rem 0}.finale-link{display:inline-block;margin:.65rem 0 .1rem;font-weight:740}.caution{font-size:.92rem;color:#4a5c7a}
+ @media(max-width:500px){.rsa-stations{font-size:.81rem}.rsa-controls button{padding:.5rem .4rem}.cycle-machine{padding:.48rem}.shor-grid li{min-height:1.9rem}}
+ @media(prefers-reduced-motion:no-preference){.rsa-network .pack{transition:transform .55s ease}.rsa-network .env-closed,.rsa-network .env-open,.rsa-network .lock-mark,.rsa-network .letter{transition:opacity .23s ease}.cycle-machine.found .shor-grid li:first-child{animation:arrive .35s ease-out}}
+ </style>
+<link rel="canonical" href="https://mathailab.pk/prime-lock.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/prime-lock.html">
+<meta property="og:title" content="The Prime Lock | Math &amp; AI Lab">
+<meta property="og:description" content="A three-level interactive number theory challenge: predict when a repeating pattern can reveal hidden prime factors.">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Prime Lock | Math &amp; AI Lab">
+<meta name="twitter:description" content="A three-level interactive number theory challenge: predict when a repeating pattern can reveal hidden prime factors.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head>
+<body class="artifact-site"><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="https://mathailab.pk/">Home</a><a href="about.html">About</a><a aria-current="location" href="artifacts.html">Interactive Tools</a><a href="research.html">Research</a><a href="collaborations.html">Collaborations</a><a href="courses.html">Learning</a><a href="blogs.html">Blogs</a><a href="youtube.html">YouTube</a><a href="contact.html">Contact</a></nav></header>
+<main class="artifact-main" id="main">
+<nav class="artifact-crumb" aria-label="Breadcrumb"><a href="artifacts.html#prime-lock">Interactive Tools</a><span aria-hidden="true">/</span><span aria-current="page">The Prime Lock</span></nav>
+<section class="hero" aria-labelledby="title"><svg class="fair-art" aria-hidden="true" viewBox="0 0 640 340">
+ <defs><linearGradient id="fair-table" x2="0" y2="1"><stop stop-color="#5873c1"/><stop offset="1" stop-color="#263969"/></linearGradient><radialGradient id="fair-glow"><stop stop-color="#84efdd" stop-opacity=".34"/><stop offset="1" stop-color="#84efdd" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="402" cy="171" rx="195" ry="155" fill="url(#fair-glow)"/>
+ <path d="M69 72Q317 1 584 65" fill="none" stroke="#b6c9ff" stroke-width="2"/>
+ <g opacity=".88"><path fill="#87ead9" d="m134 55 35-8-12 35z"/><path fill="#d2b4ff" d="m211 40 38-4-20 33z"/><path fill="#ffd592" d="m291 35 36 1-19 31z"/><path fill="#7be5d7" d="m370 40 36 5-23 28z"/><path fill="#d2b4ff" d="m451 54 35 8-26 26z"/></g>
+ <ellipse cx="408" cy="301" rx="193" ry="21" fill="#0d1a37" opacity=".75"/>
+ <path d="M247 225h322l34 35H211z" fill="#adc5ff"/><path d="M211 260h392v42H211z" fill="url(#fair-table)"/><path d="M230 302h22v22h-22zm328 0h22v22h-22z" fill="#6780c6"/>
+ <g transform="translate(342 102)"><path d="M16 26 48 8h135l-30 19z" fill="#809cdb"/><path d="M153 27l30-19v114l-30 20z" fill="#213458"/><rect x="15" y="27" width="139" height="115" rx="12" fill="#354d81" stroke="#bad3ff"/><rect x="34" y="46" width="85" height="40" rx="6" fill="#152844" stroke="#74d7d1"/><text x="76" y="75" fill="#9cf2df" font-weight="bold" text-anchor="middle" font-family="monospace" font-size="27">21</text><circle cx="123" cy="109" r="16" fill="#657fb4" stroke="#c4d5f4"/><path d="M123 99v10l8 5" fill="none" stroke="#edf7ff" stroke-width="3" stroke-linecap="round"/></g>
+ <g transform="translate(270 206)"><rect x="0" y="11" width="55" height="27" rx="4" transform="rotate(-8)" fill="#ffd58e"/><rect x="34" y="1" width="55" height="27" rx="4" transform="rotate(10)" fill="#c6abff"/><path d="M15 18h13m27 2h15" stroke="#332d62" stroke-width="3" stroke-linecap="round"/></g>
+ <path d="M538 113v24m-12-12h24m-227 22v20m-10-10h20" stroke="#aff1e6" stroke-width="2" stroke-linecap="round"/>
+ </svg>
+<div class="label">Interactive number theory</div><h1 id="title">The Prime Lock</h1><p>A science-fair puzzle box shows one number on its screen. Can you work out the two prime numbers that made it?</p></section>
+<section class="story" aria-labelledby="story-title">
+ <p class="label topic">Start here · No notation needed</p>
+ <div class="story-scene"><div class="box-scene" id="story-box-art" data-open="false">
+ <svg class="story-box-svg" aria-hidden="true" viewBox="0 0 300 195">
+ <ellipse cx="154" cy="176" rx="120" ry="12" fill="#0b1730" opacity=".8"/>
+ <path d="M35 44 61 23h213l-21 21z" fill="#6389c5"/><path d="M253 44l21-21v118l-21 26z" fill="#22395d"/>
+ <rect x="34" y="44" width="219" height="122" rx="12" fill="#233f65" stroke="#adc0ec" stroke-width="2"/>
+ <rect x="49" y="56" width="189" height="95" rx="8" fill="#111e32"/>
+ <g class="box-pair"><rect x="73" y="73" width="54" height="64" rx="6" fill="#b2f5e6"/><rect x="156" y="73" width="54" height="64" rx="6" fill="#d7beff"/><text x="100" y="119" fill="#234252" font-family="Georgia" font-size="42" text-anchor="middle">3</text><text x="183" y="119" fill="#453364" font-family="Georgia" font-size="42" text-anchor="middle">7</text></g>
+ <g class="box-door"><rect x="48" y="55" width="191" height="96" rx="8" fill="#49679f" stroke="#a0bce6" stroke-width="2"/><rect x="64" y="70" width="105" height="52" rx="5" fill="#182d4b" stroke="#70c8cb" stroke-width="2"/><text x="116" y="108" fill="#acefe0" font-family="monospace" font-size="35" text-anchor="middle">21</text><circle cx="203" cy="98" r="22" fill="#243e69" stroke="#91aecf" stroke-width="2"/><path d="M203 87v11l14 6" fill="none" stroke="#d2e8ff" stroke-width="4" stroke-linecap="round"/><circle cx="223" cy="132" r="4" fill="#ffcb86" class="status-led"/></g>
+ </svg><span class="scene-state" id="story-box-state" aria-live="polite">LOCKED · CODE 21</span></div><div><h2 id="story-title" tabindex="-1">The science-fair lockbox</h2><p>Your team finds a puzzle box at the science fair. Its screen shows 21. To unlock it, find the two prime number cards the organizer multiplied to make that number.</p></div></div>
+ <ol class="story-map" aria-label="Your progress"><li id="mission-primes" aria-current="step"><b>01</b> Prime cards</li><li id="mission-dial"><b>02</b> Number dial</li><li id="mission-open"><b>03</b> Unlock</li></ol>
+ <div class="prime-note"><strong>What’s a prime?</strong> A whole number greater than 1 with only two positive divisors: 1 and itself.
+ <div class="prime-tiles">
+ <div class="prime-tile"><strong>5 is prime</strong><svg role="img" aria-label="Five counters in one row" viewBox="0 0 140 48"><g fill="#168776"><circle cx="14" cy="24" r="7"/><circle cx="37" cy="24" r="7"/><circle cx="60" cy="24" r="7"/><circle cx="83" cy="24" r="7"/><circle cx="106" cy="24" r="7"/></g></svg><small>Only 1 × 5 or 5 × 1.</small></div>
+ <div class="prime-tile"><strong>12 is not prime</strong><svg role="img" aria-label="Twelve counters in three rows of four" viewBox="0 0 140 48"><g fill="#6850a2"><circle cx="14" cy="9" r="5.5"/><circle cx="37" cy="9" r="5.5"/><circle cx="60" cy="9" r="5.5"/><circle cx="83" cy="9" r="5.5"/><circle cx="14" cy="24" r="5.5"/><circle cx="37" cy="24" r="5.5"/><circle cx="60" cy="24" r="5.5"/><circle cx="83" cy="24" r="5.5"/><circle cx="14" cy="39" r="5.5"/><circle cx="37" cy="39" r="5.5"/><circle cx="60" cy="39" r="5.5"/><circle cx="83" cy="39" r="5.5"/></g></svg><small>3 × 4 is another way to arrange it.</small></div>
+ </div></div>
+ <p>Making a code is easy: for example, 5 × 11 makes 55. Going backward, given only 55, means finding the hidden pair. With 21 you could test small divisors by hand. Here, try a different route: look for a repeating pattern.</p>
+ <button class="primary" id="story-start" type="button">Try the box’s number dial</button>
+ <section class="story-stage" id="story-dial" aria-labelledby="dial-title" hidden>
+ <h3 id="dial-title" tabindex="-1">Follow the dial</h3><p>Start at <strong>1</strong>. Each turn doubles the number. If it reaches 21 or more, wrap around by taking away 21. It’s like a clock, except this dial wraps at 21 instead of 12.</p>
+ <div class="dial-block"><svg id="story-wheel" class="clock-face" viewBox="0 0 220 220" role="img" aria-label="Number dial showing 1"><circle class="ring" cx="110" cy="110" r="88"/><g id="story-ticks"></g><line class="hand" id="story-hand" x1="110" y1="110" x2="110" y2="40"/><circle class="hub" cx="110" cy="110" r="45"/><text class="dial-num" id="story-number" x="110" y="118">1</text><text class="dial-caption" id="story-turn-label" x="110" y="140">START</text></svg><div><ol class="story-cycle" id="story-cells" aria-label="The number showing on each turn"></ol>
+ <p class="beat-note" id="story-beat" role="status"></p>
+ <div class="controls"><button class="primary" type="button" id="story-turn">Turn the dial</button><button type="button" id="story-why-button" hidden>Why does the middle matter?</button></div></div></div>
+ </section>
+ <section class="story-stage" id="story-why" aria-labelledby="why-title" hidden>
+ <h3 id="why-title" tabindex="-1">The halfway clue</h3>
+ <div class="half-picture" aria-label="The six turns split into two groups of three">
+ <div><span>Three turns from 1</span><strong>1 becomes 8</strong></div>
+ <div><span>Three more turns</span><strong>8 × 8 wraps to 1</strong></div></div>
+ <p>The dial returned to 1 after <strong>6 turns</strong>. After the first 3 turns, the dial showed <strong>8</strong>. Three more doublings are the same as multiplying by 8 again. That’s why <strong>8 × 8</strong> appears: it combines the two halves. The result, 64, is one more than three full laps of 21.</p>
+ <p>So the numbers one below and one above 8, <strong>7 and 9</strong>, multiply to 63, exactly three lots of 21. They give us a clue about what divides the lock number.</p>
+ <div class="clue-layout"><div><p><strong>Which clue divides 21 evenly?</strong></p><div class="controls" aria-label="Choose the clue" role="group"><button type="button" data-key="7" aria-pressed="false">7</button><button type="button" data-key="9" aria-pressed="false">9</button></div>
+ <p class="beat-note" id="story-feedback" role="status">Choose a clue to test the lock.</p><a class="finale-link" id="story-finale-link" href="#rsa-finale" hidden>Continue the story: Send a secret message</a></div><div id="story-outcome-art" class="box-scene" data-open="false" aria-hidden="true"></div></div>
+ <details class="story-math" id="story-math"><summary>Why check one below and one above?</summary><p>Multiplying (8 − 1) and (8 + 1) gives 8² − 1. We subtract 1 because the full cycle ended one past a multiple of 21. Since 7 divides 21, the other hidden prime is 21 ÷ 7 = 3. The 9 clue also shares a factor with 21: both divide evenly by 3.</p></details>
+ </section>
+ <div class="story-foot"><button type="button" id="story-reset" hidden>Restart the story</button></div>
+ </section>
+ <details class="deep" id="more-locks"><summary>Try more locks: 21, 35 and 77</summary>
+ <nav class="levels" aria-label="Challenge levels">
+<button class="level" data-level="0" aria-pressed="true">21 · Discover <small>Guided start</small></button>
+<button class="level" data-level="1" aria-pressed="false">35 · Apply <small>Independent practice</small></button>
+<button class="level" data-level="2" aria-pressed="false">77 · Investigate <small>Main challenge</small></button>
+</nav>
+<section class="panel" aria-labelledby="question"><p class="label topic" id="edition"></p><h2 id="question"></h2><p id="intro"></p>
+ <details class="walkthrough"><summary>New to remainders? Start here</summary><p>Start at 1. Multiply by the base, then keep what’s left over after dividing by the number you’re trying to unlock.</p><p id="mod-example"></p><p>The <strong>period</strong> is the number of steps it takes to return to 1 for the first time.</p></details>
+<div class="challenge">
+<div>
+<h3>1. Choose a base</h3><div class="controls" id="bases" role="group" aria-label="Choose a base"></div>
+<h3>2. Predict</h3><p>Will this cycle reveal a nontrivial factor?</p>
+<div class="controls" role="group" aria-label="Make a prediction"><button data-pred="yes" aria-pressed="false">It will</button><button data-pred="no" aria-pressed="false">It won’t</button></div>
+<p class="hint" id="pred-status" aria-live="polite">Pick a prediction, then test it.</p>
+</div>
+<div class="soft"><h3>3. Walk the cycle</h3><p id="rule"></p><div class="controls"><button id="step" type="button" class="primary">Next step</button><button id="run" type="button">Show full cycle</button><button id="reset" type="button">Reset</button></div>
+
+ <div class="step-card" aria-label="Current step"><strong id="step-title"></strong>
+ <div class="step-flow" id="step-flow" role="group" aria-label="Previous remainder, multiply by the base, keep the remainder">
+ <div class="flow-tile"><strong id="flow-start"></strong><span>Last remainder</span></div><span class="flow-arrow" aria-hidden="true">›</span>
+ <div class="flow-tile"><strong id="flow-product"></strong><span id="flow-base"></span></div><span class="flow-arrow" aria-hidden="true">›</span>
+ <div class="flow-tile keep"><strong id="flow-keep"></strong><span id="flow-mod"></span></div>
+ </div><p id="step-meaning" class="small stage-note"></p></div>
+ <ol class="chips" id="sequence" aria-label="Remainders by step"></ol><p class="small" id="status" role="status"></p><details class="ledger" id="ledger" hidden><summary>Check every step</summary><ol id="step-list"></ol></details>
+</div>
+</div>
+<div class="result" id="result" hidden><h3 id="result-title" tabindex="-1"></h3><p id="result-summary"></p>
+ <div id="reveal-path" class="reveal-path" role="group" aria-label="How two half cycles make a full cycle">
+ <div class="flow-tile"><strong id="reveal-half"></strong><span>Halfway remainder</span></div><span class="flow-arrow" aria-hidden="true">›</span>
+ <div class="flow-tile"><strong id="reveal-square"></strong><span>Repeat the same half</span></div><span class="flow-arrow" aria-hidden="true">›</span>
+ <div class="flow-tile"><strong id="reveal-return"></strong><span>Back to 1</span></div>
+ </div>
+ <div id="factor-strip" class="factor-strip" aria-label="Factors found" hidden></div>
+ <details class="math" id="math"><summary>Show the calculation and why it works</summary><div id="proof"></div></details></div>
+</section>
+</details>
+<section class="panel finale" id="rsa-finale" aria-labelledby="rsa-title">
+ <div class="finale-head"><a class="finale-link" href="#story-title">Back to the lockbox</a><p class="label topic">Second act · A secret goes online</p><h2 id="rsa-title">Can anyone else read it?</h2>
+ <p>Sana wants to send the science-fair judge a private message: <strong>“Meet at Booth 21.”</strong> Her message has to cross a network that other people could be watching. Can she send it without those people reading it?</p></div>
+ <div class="rsa-card">
+ <svg id="rsa-graphic" class="rsa-network" data-stage="0" viewBox="0 0 500 170" role="img" aria-label="Sana has an open message">
+ <path class="rail" d="M93 120H409"/>
+ <circle class="station sender" cx="92" cy="120" r="22"/><circle class="station network-node" cx="250" cy="120" r="22"/><circle class="station receiver" cx="408" cy="120" r="22"/>
+ <g class="station-mark"><path d="M81 115h22v13H81zm2 0 9 7 9-7"/><path d="M240 120Q250 110 260 120Q250 130 240 120Z"/><circle cx="250" cy="120" r="2"/><path d="M399 123a6 6 0 1 1 6 6l10-14m-4 6 4 3"/></g>
+ <g class="pack"><path class="env-open" d="M-34 2 0-23 34 2V26H-34Z"/><path class="letter" d="M-22-18h44v37h-44zM-13-9h26m-26 8h26m-26 8H4"/><path class="env-open" d="M-34 2 0 14 34 2V28H-34Z"/><rect class="env-closed" x="-34" y="-15" width="68" height="43" rx="7"/><path class="lock-mark" d="M-8 2v-3a8 8 0 0 1 16 0v3h3v16h-22V2zm4 0h8v-3a4 4 0 0 0-8 0z"/></g>
+ </svg>
+ <div class="rsa-stations"><span><strong>Sana</strong>Sender</span><span><strong>Network</strong>Someone might watch</span><span><strong>Judge</strong>Receiver</span></div>
+ <div class="rsa-status" role="status"><strong id="rsa-status-title"></strong><p id="rsa-status-copy"></p><span class="watcher-view" id="watcher-view" hidden>Watcher’s view: <code>7F · 2A · C8 · 04</code> (illustrative)</span></div>
+ <div class="rsa-controls"><button class="primary" id="rsa-next" type="button">Seal with the public key</button><button id="rsa-reset" type="button" disabled>Restart message</button></div>
+ </div>
+ <p class="caution">The envelope is a visual analogy. RSA uses mathematics to encrypt data; this scene doesn’t generate keys or encrypt a real message.</p>
+ <div class="shor-stage" id="shor-stage" hidden>
+ <p class="label topic">The twist · Shor’s idea</p><h3>What if the hidden primes were easier to find?</h3>
+ <p>Part of the public key is a number made by multiplying two very large primes. If those primes can be recovered, the private key can be worked out. In the lockbox puzzle, the first step was spotting a repeat.</p>
+ <button id="show-repeat" type="button" aria-expanded="false" aria-controls="repeat-machine">Spot the repeating beat</button>
+ <div id="repeat-machine" class="cycle-machine" hidden>
+ <p class="cycle-machine-title">Same six numbers, then it starts again</p>
+ <ol class="shor-grid" aria-label="First cycle"><li>1</li><li>2</li><li>4</li><li>8</li><li>16</li><li>11</li></ol>
+ <ol class="shor-grid" aria-label="Second cycle"><li>1</li><li>2</li><li>4</li><li>8</li><li>16</li><li>11</li></ol><p class="period-bracket">Period = 6 steps</p>
+ </div>
+ <div class="shor-explain" id="shor-explain" hidden>
+ <div class="quantum-path" aria-label="From repeating pattern to a factor check">
+ <div><svg aria-hidden="true" viewBox="0 0 82 33"><g fill="#6752b0"><circle cx="10" cy="16" r="4"/><circle cx="25" cy="16" r="3"/><circle cx="39" cy="16" r="3"/><circle cx="54" cy="16" r="4"/><circle cx="69" cy="16" r="3"/></g><path d="M10 25v4h44v-4" fill="none" stroke="#6752b0" stroke-width="2"/></svg>Repeating pattern</div>
+ <div><svg aria-hidden="true" viewBox="0 0 82 33"><path d="M4 17q9-20 18 0t18 0t18 0t18 0M4 17q9-12 18 0t18 0t18 0t18 0" stroke="#6752b0" stroke-width="2" fill="none"/></svg>Quantum period finding</div>
+ <div><svg aria-hidden="true" viewBox="0 0 82 33"><path d="M41 7v9m0 0-15 8m15-8 15 8" stroke="#6752b0" stroke-width="2" fill="none"/><circle cx="41" cy="6" r="4" fill="#6752b0"/><rect x="18" y="22" width="15" height="9" rx="2" fill="#6752b0"/><rect x="50" y="22" width="15" height="9" rx="2" fill="#6752b0"/></svg>Ordinary factor check</div>
+ </div><p><strong>Find the repeat:</strong> Our dial counts one step at a time. Shor uses a quantum procedure to find the period. It uses interference to make clues about the repeat more likely to appear when measured.</p>
+ <p><strong>Use the repeat:</strong> Ordinary arithmetic then checks whether that period gives useful factors, just like the halfway clue in the lockbox.</p>
+ <p class="caution">These are the lockbox’s tiny numbers, not a quantum simulation. Breaking real-world RSA this way would require a sufficiently powerful, error-corrected quantum computer. <a href="https://www.nist.gov/quantum-information-science/quantum-computing-explained">NIST: Quantum computing explained</a>.</p></div>
+ </div>
+ </section>
+ <noscript><p>This interactive tool needs JavaScript enabled. The explanation above still works without it.</p></noscript>
+<div class="artifact-return"><a href="artifacts.html#prime-lock">Back to Interactive Tools</a><p>Designed for exploration and learning.</p></div>
+</main>
+
+
+<script>
+"use strict";
+const levels=[
+ {n:21,bases:[2,4],name:"Discover",intro:"Start at 1. Repeatedly multiply by the base and keep only the remainder after dividing by 21. The first return to 1 closes the cycle."},
+ {n:35,bases:[2],name:"Apply",intro:"Try the same idea with 35. Can you spot the return to 1 and explain why the halfway remainder matters?"},
+ {n:77,bases:[2,10],name:"Investigate",intro:"Both bases give even cycles. Predict which one reveals the factors, and use the halfway remainder to explain the difference."}
+];
+function gcd(a,b){a=Math.abs(a);while(b){[a,b]=[b,a%b]}return a}
+function calculate(n,a){
+ const remainders=[1]; for(let k=1;k<=n;k++){const x=(remainders[k-1]*a)%n;remainders.push(x);if(x===1)break}
+ const r=remainders.length-1;
+ if(r%2)return {remainders,r,kind:"odd"};
+ const half=remainders[r/2], pair=[gcd(half-1,n),gcd(half+1,n)];
+ if(half===n-1)return {remainders,r,half,pair,kind:"minus"};
+ if(pair.every(f=>f>1&&f<n)&&pair[0]*pair[1]===n)return {remainders,r,half,pair,kind:"success",factors:pair.slice().sort((x,y)=>x-y)};
+ return {remainders,r,half,pair,kind:"trivial"};
+}
+const $=id=>document.getElementById(id), levelButtons=[...document.querySelectorAll("[data-level]")], predButtons=[...document.querySelectorAll("[data-pred]")];
+let levelIndex=0,baseIndex=0,pred="",progress=0;
+function setup(){
+ const l=levels[levelIndex];$("edition").textContent="Level "+(levelIndex+1)+" · "+l.name;$("question").textContent="Unlock "+l.n;$("intro").textContent=l.intro;
+ levelButtons.forEach((b,i)=>b.setAttribute("aria-pressed",i===levelIndex));
+ const baseButtons=l.bases.map((a,i)=>{const b=document.createElement("button");b.type="button";b.textContent="Base "+a;b.setAttribute("aria-pressed",i===baseIndex);b.onclick=()=>{if(baseIndex===i)return;baseIndex=i;reset();Array.from($("bases").children)[i].focus()};return b});
+ $("bases").replaceChildren(...baseButtons); render();
+}
+function reset(){pred="";progress=0;$("math").open=false;$("ledger").open=false;setup()}
+function render(){
+ const l=levels[levelIndex],a=l.bases[baseIndex],n=l.n,c=calculate(n,a),done=progress===c.r,ok=c.kind==="success";
+ $("rule").textContent="Each step: multiply by "+a+", divide by "+n+", and carry the remainder forward.";
+ $("mod-example").textContent="For example, "+(n+2)+" = "+n+" × 1 + 2. The remainder is 2. We write that as "+(n+2)+" mod "+n+" = 2.";
+ predButtons.forEach(b=>{b.setAttribute("aria-pressed",b.dataset.pred===pred);b.disabled=progress>0});
+ $("pred-status").textContent=done?(pred===(ok?"yes":"no")?"Your prediction was right.":"The outcome was different from your prediction. See why."):(pred?"Prediction saved. Now step through the cycle or reveal all the steps.":"Pick a prediction, then test it.");
+ $("step").disabled=!pred||done;$("run").disabled=!pred||done;$("reset").disabled=!pred;
+ $("sequence").replaceChildren(...c.remainders.slice(0,progress+1).map((x,k)=>{const t=document.createElement("li"),s=document.createElement("span"),v=document.createElement("strong");t.className="chip"+(k===progress?" current":"")+(done&&k===c.r?" closed":"");s.textContent="Step "+k;v.textContent=x;t.append(s,v);if(done&&((c.r%2===0&&k===c.r/2)||k===c.r)){const tag=document.createElement("span");tag.className="tag";tag.textContent=k===c.r?"Return":"Halfway";if(k!==c.r)t.className+=" halfway";t.append(tag)}return t}));
+ $("status").textContent=done?"Returned to 1 at step "+c.r+". Period = "+c.r+".":progress?"Step "+progress+": remainder "+c.remainders[progress]+". The cycle hasn’t closed.":"Start at remainder 1.";
+ function stepEquation(k){
+   const before=c.remainders[k-1], product=a*before, rem=c.remainders[k], quotient=Math.floor(product/n);
+   return before+" × "+a+" = "+product+" = "+n+" × "+quotient+" + "+rem;
+ }
+ $("step-title").textContent=progress?"Step "+progress+" calculation":"Step 0 · Start at 1";
+
+ $("step-flow").hidden=!progress;
+ if(progress){$("flow-start").textContent=c.remainders[progress-1];$("flow-product").textContent=c.remainders[progress-1]*a;$("flow-keep").textContent=c.remainders[progress];$("flow-base").textContent="Multiply by "+a;$("flow-mod").textContent="Remainder after ÷ "+n;}
+
+ $("step-meaning").textContent=progress?(done?"Back at 1. The same pattern would start again.":"Carry the highlighted remainder into the next step."):"Take one step to see what gets carried forward.";
+ $("ledger").hidden=progress<2;
+ $("step-list").replaceChildren(...Array.from({length:progress},(_,i)=>{const li=document.createElement("li");li.textContent="Step "+(i+1)+": "+stepEquation(i+1);return li}));
+ $("result").hidden=!done;if(!done)return;
+ $("result").classList.toggle("stop",!ok);
+ $("result-title").textContent=ok?"Unlocked: "+c.factors.join(" × ")+" = "+n:c.kind==="odd"?"This cycle is odd.":c.kind==="minus"?"Even cycle, but still locked.":"This attempt gives no useful factors.";
+ $("result-summary").textContent=ok?"The same multiplication happens in both halves, so the halfway remainder is used twice. This gives two proper factors.":c.kind==="odd"?"There is no whole-number halfway step. Try another base.":"Repeating the second half gets back to 1, but the halfway remainder represents −1. The factor check returns only 1 and "+n+".";
+ $("reveal-path").hidden=c.kind==="odd";
+ if(c.kind!=="odd"){$("reveal-half").textContent=c.half;$("reveal-square").textContent=c.half+" × "+c.half;$("reveal-return").textContent="1";}
+ $("factor-strip").hidden=!ok;$("factor-strip").replaceChildren(...(ok?c.factors.map(f=>{const p=document.createElement("span");p.textContent="Factor "+f;return p}):[]));
+ $("proof").replaceChildren();
+ function explain(title, ...lines){
+   const section=document.createElement("section");section.className="proof-step";const h=document.createElement("h4");h.textContent=title;section.append(h);
+   for(const [txt,eq] of lines){const p=document.createElement("p");if(eq)p.className="equation";p.textContent=txt;section.append(p)}
+   $("proof").append(section);
+ }
+ explain("1. Read the period",["The first return to 1 is at step "+c.r+", so the period r is "+c.r+". Each step counts one multiplication by "+a+"."]);
+ if(c.kind==="odd"){explain("2. Check for a whole halfway step",["This shortcut needs a whole-number step at r/2. The period "+c.r+" is odd, so there is no such step. The cycle is valid; this base just doesn’t work for this shortcut."]);return}
+ const mid=c.r/2,x=c.half, exp=k=>String(k).replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]);
+ explain("2. Find the halfway remainder",["Half of "+c.r+" is "+mid+". Look for the Halfway marker at step "+mid+". Its remainder is "+x+". That’s where "+x+" comes from."],[stepEquation(mid),true]);
+ explain("3. Why square "+x+"?",["The full cycle is two equal halves: "+mid+" + "+mid+" = "+c.r+". Multiplying by the base "+mid+" more times multiplies by the same power again. That power has remainder "+x+", so the full cycle has the same remainder as "+x+" × "+x+"."],[a+exp(mid)+" × "+a+exp(mid)+" = "+a+exp(c.r)+"; replace each half-power by its remainder "+x+".",true],[x+"² = "+(x*x)+" = "+n+" × "+Math.floor(x*x/n)+" + 1",true],["That final +1 matches the return to remainder 1."]);
+ explain("4. Turn the square into a factor check",["Because "+x+"² leaves remainder 1, subtracting 1 gives a multiple of "+n+". Use the difference of squares to split that multiple into two numbers."],[x+"² − 1 = ("+x+" − 1)("+x+" + 1) = "+(x-1)+" × "+(x+1),true],["GCD means greatest common divisor. Compare each of those two numbers with "+n+" to see whether either one shares a useful factor."],["gcd("+ (x-1)+", "+n+") = "+c.pair[0]+"; gcd("+(x+1)+", "+n+") = "+c.pair[1]+".",true], [ok?"Both are proper factors: "+c.factors.join(" × ")+" = "+n+".":"These checks give only 1 and "+n+" itself. The halfway remainder is −1 modulo "+n+", so this even cycle does not unlock the number."]);
+
+}
+levelButtons.forEach((b,i)=>b.onclick=()=>{if(levelIndex===i)return;levelIndex=i;baseIndex=0;reset()});
+predButtons.forEach(b=>b.onclick=()=>{pred=b.dataset.pred;render()});
+function advance(all){if(!pred)return;const l=levels[levelIndex],r=calculate(l.n,l.bases[baseIndex]).r;progress=all?r:Math.min(progress+1,r);render();if(progress===r)$("result-title").focus()}
+$("step").onclick=()=>advance(false);$("run").onclick=()=>advance(true);$("reset").onclick=()=>{reset();predButtons[0].focus()};
+setup();
+const dial=[1,2,4,8,16,11,1], dialNotes=[
+ "Start at 1. Turn the dial to double it.",
+ "Double 1 to get 2. No wrap yet.",
+ "Double 2 to get 4. No wrap yet.",
+ "Double 4 to get 8. Keep an eye on this number.",
+ "Double 8 to get 16. Still below 21.",
+ "Double 16 to get 32. One full lap takes away 21, leaving 11.",
+ "Double 11 to get 22. Take away 21 and you are back at 1. The six-turn cycle will repeat."
+];
+const keyButtons=[...document.querySelectorAll("[data-key]")];let storyTurn=0;
+function paintStory(){
+ const current=dial[storyTurn], ns="http://www.w3.org/2000/svg";
+ const point=(num,rad)=>{const angle=(num/21)*Math.PI*2;return [110+rad*Math.sin(angle),110-rad*Math.cos(angle)]};
+ const create=(name,attrs)=>{const n=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
+ const ticks=Array.from({length:21},(_,i)=>{const [x,y]=point(i,88),t=create("text",{x,y,class:i===current?"tick active":"tick"});t.textContent=i;return t});
+ const [x,y]=point(current,88),[hx,hy]=point(current,71);
+ $("story-ticks").replaceChildren(create("circle",{cx:x,cy:y,r:11,class:"active-bg"}),...ticks);
+ $("story-hand").setAttribute("x2",hx);$("story-hand").setAttribute("y2",hy);
+ $("story-wheel").setAttribute("aria-label","Number dial showing "+current+" after "+storyTurn+" turns");
+ $("story-number").textContent=current;$("story-turn-label").textContent=storyTurn?"TURN "+storyTurn:"START";
+ $("story-cells").replaceChildren(...dial.slice(0,storyTurn+1).map((num,i)=>{
+  const li=document.createElement("li"), tag=document.createElement("span"), val=document.createElement("strong");
+  tag.textContent=i===0?"Start":i===3&&storyTurn===6?"Halfway":"Turn "+i;
+  val.textContent=num;li.className=i===storyTurn?"latest":i===3&&storyTurn===6?"half":"";li.append(tag,val);return li;
+ }));
+ $("story-beat").textContent=dialNotes[storyTurn];$("story-turn").hidden=storyTurn===6;$("story-why-button").hidden=storyTurn!==6;
+}
+function mission(n){["mission-primes","mission-dial","mission-open"].forEach((id,i)=>$(id).setAttribute("aria-current",i===n?"step":"false"))}
+ $("story-outcome-art").append($("story-box-art").querySelector("svg").cloneNode(true));
+ $("story-start").onclick=()=>{mission(1);$("story-dial").hidden=false;$("story-start").hidden=true;$("story-reset").hidden=false;paintStory();$("dial-title").focus()};
+$("story-turn").onclick=()=>{if(storyTurn>=6)return;storyTurn++;paintStory();if(storyTurn===6)$("story-why-button").focus()};
+$("story-why-button").onclick=()=>{mission(2);$("story-why").hidden=false;$("why-title").focus()};
+keyButtons.forEach(b=>b.onclick=()=>{const correct=b.dataset.key==="7";
+ keyButtons.forEach(k=>k.setAttribute("aria-pressed",k===b));
+ $("story-box-art").dataset.open=String(correct);$("story-outcome-art").dataset.open=String(correct);
+ $("story-box-state").textContent=correct?"UNLOCKED · 3 AND 7":"LOCKED · CODE 21";
+ $("story-feedback").classList.toggle("success-feedback",correct);$("story-finale-link").hidden=!correct;
+ $("story-feedback").textContent=correct?"Unlocked. 21 ÷ 7 = 3, so the two prime cards are 3 and 7.":"9 does not divide 21 evenly. Try the other clue.";
+});
+$("story-reset").onclick=()=>{
+ storyTurn=0;$("story-dial").hidden=true;$("story-why").hidden=true;$("story-reset").hidden=true;$("story-start").hidden=false;
+ mission(0);$("story-box-art").dataset.open="false";$("story-outcome-art").dataset.open="false";$("story-feedback").classList.toggle("success-feedback",false);$("story-finale-link").hidden=true;$("story-box-state").textContent="LOCKED · CODE 21";$("story-feedback").textContent="Choose a clue to test the lock.";
+ keyButtons.forEach(b=>b.setAttribute("aria-pressed",false));$("story-math").open=false;paintStory();$("story-start").focus();
+};
+
+ const rsaScenes=[
+  ["The message is still readable","The judge has shared a public key. Anyone can use it to lock a message for the judge.", "Seal with the public key","Sana holds an open message."],
+  ["Sealed on Sana’s device","Sana used the judge’s public key to turn her message into unreadable data, called ciphertext.","Send across the network","Sana holds a sealed message."],
+  ["Visible on the network, but unreadable","Someone watching can see the sealed data. The public key doesn’t give them the private key needed to open it.","Open with the private key","The sealed message is crossing the network."],
+  ["Only the judge opens it","The judge uses the private key, which was never sent across the network. The words ‘Meet at Booth 21’ are readable again.","","The judge has opened the message."]
+ ];let rsaStage=0,repeatShown=false;
+ function renderRsa(){
+  const [title,copy,button,alt]=rsaScenes[rsaStage];
+  $("rsa-graphic").dataset.stage=String(rsaStage);$("rsa-graphic").setAttribute("aria-label",alt);
+  $("rsa-status-title").textContent=title;$("rsa-status-copy").textContent=copy;$("watcher-view").hidden=rsaStage!==2;
+  $("rsa-next").textContent=button||"Message delivered";$("rsa-next").disabled=rsaStage===3;$("rsa-reset").disabled=rsaStage===0;
+  $("shor-stage").hidden=rsaStage!==3;$("repeat-machine").hidden=!repeatShown;$("shor-explain").hidden=!repeatShown;
+  $("show-repeat").setAttribute("aria-expanded",repeatShown);
+  $("show-repeat").textContent=repeatShown?"Hide the repeating beat":"Spot the repeating beat";
+  $("repeat-machine").classList.toggle("found",repeatShown);
+ }
+ $("rsa-next").onclick=()=>{if(rsaStage>=3)return;rsaStage++;renderRsa();if(rsaStage===3)$("show-repeat").focus()};
+ $("rsa-reset").onclick=()=>{rsaStage=0;repeatShown=false;renderRsa();$("rsa-next").focus()};
+ $("show-repeat").onclick=()=>{repeatShown=!repeatShown;renderRsa()};
+ renderRsa();
+ </script>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Tools</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>
