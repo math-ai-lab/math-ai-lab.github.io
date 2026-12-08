@@ -9,7 +9,7 @@
 .course-card h3 {font-size:1.2rem;letter-spacing:normal;line-height:1.3;}
 .course-card p {flex:1;}
 .course-card span {margin-bottom:1rem;color:#185769;text-decoration:underline;}
-.course-card:hover,.course-card:focus-visible {outline:2px solid #327d86;outline-offset:2px;}
+a.course-card:hover,a.course-card:focus-visible {outline:2px solid #327d86;outline-offset:2px;}
 .learning-catalog details + details {margin-top:.5rem;}
 
 /* Keep the illustrations moving while learners browse. The toggle also works without JS. */
@@ -50,3 +50,5 @@
 }
 .learning-catalog .course-card .course-details strong,
 .learning-catalog .course-card .course-external strong { color:#293e63; }
+
+.learning-catalog .course-upcoming .course-details { padding-bottom:1rem; }

@@ -30,7 +30,7 @@ def page(file,title,body):
     links=['index.html','about.html','artifacts.html','research.html','collaborations.html','courses.html','blogs.html','youtube.html','contact.html']
     nav=''.join(f'<a href="{url}">{label}</a>' for label,url in zip(labels,links))
     nav=nav.replace(f'href="{file}"',f'aria-current="page" href="{file}"')
-    contact_note = '<p><strong>Lab email:</strong> <span class="contact-todo">TODO: Add the official lab email address.</span></p>'
+    contact_note = '<p><strong>Lab email:</strong> <a href="mailto:hirabenish71@gmail.com">hirabenish71@gmail.com</a></p>'
     if file == 'contact.html':
         body = body.replace('<a href="https://drhirabenish.github.io/contact.html">',contact_note+'<a href="https://drhirabenish.github.io/contact.html">',1)
     course_link = '<p><a class="button" href="courses.html" style="color:white">Browse courses →</a></p>'
