@@ -1,1 +1,4 @@
 .course-news{display:block;background:#16334c;color:white;text-align:center;overflow:hidden;padding:.35rem .5rem;font:600 clamp(.75rem,2vw,1rem)/1.5 system-ui}.course-news span{display:inline-block;white-space:nowrap;animation:course-news-slide 4s ease-in-out alternate infinite}.course-news:hover span,.course-news:focus span{animation-play-state:paused}@keyframes course-news-slide{from{transform:translateX(-.5rem)}to{transform:translateX(.5rem)}}@media(prefers-reduced-motion:reduce){.course-news span{animation:none}}
+
+/* A listed resource without a verified file is text, not a disabled link. */
+.resource-unavailable{display:inline-block;flex:none;align-self:center;padding:.35rem .6rem;border:1px solid #d2dae5;border-radius:6px;background:#edf2f7;color:#364963;font:600 .82rem/1.35 system-ui}
