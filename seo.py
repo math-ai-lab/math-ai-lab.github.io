@@ -17,7 +17,7 @@ PAGES = {
     "what-does-gpt-learn": ("What Does GPT Actually Learn? | Math & AI Lab", "Adjust a weight in a five-point prediction experiment and explore how learning model parameters relates to training a language model."),
     "collaborations": ("Research Collaborations | Math & AI Lab", "Explore opportunities to collaborate with Math & AI Lab on mathematical research, computational tools and teaching projects."),
     "contact": ("Contact Math & AI Lab", "Get in touch with Math & AI Lab about a research question, educational project or collaboration."),
-    "youtube": ("Mathematics and AI Videos | Math & AI Lab", "Explore mathematics and AI videos from Dr. Hira Benish and find the lab’s latest video lessons.")
+    "youtube": ("Mathematics and AI Videos | Math & AI Lab", "Browse Dr. Hira Benish’s YouTube playlists on mathematics behind AI, discrete mathematics, and hands-on workshops, or watch the latest uploads.")
 }
 
 def add_metadata(file, html):

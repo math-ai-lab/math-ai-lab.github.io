@@ -73,7 +73,7 @@ catalog = catalog.replace('<!-- SHEAR -->', scanner(True))
 catalog = catalog.replace('<!-- ROTATION -->', learning())
 page('courses.html', 'Courses & Learning', catalog)
 
-page('youtube.html','YouTube','<article class="inner"><h1>Mathematics Behind AI</h1><p>Watch Dr. Hira Benish’s lessons and Shorts.</p><a href="https://www.youtube.com/@DrHiraBenish">Visit the YouTube channel ↗</a>'+feed('videos','Latest three uploads')+'</article>')
+page('youtube.html','YouTube','<article class="inner video-hub">'+(root / 'youtube-playlists.html').read_text()+feed('videos','Latest three uploads')+'</article>')
 page('blogs.html','Blogs',(root/'blogs-index.html').read_text())
 page('what-does-gpt-learn.html','What Does GPT Actually Learn?',(root/'reader.html').read_text())
 (root/'learning.html').write_text((root/'courses.html').read_text())
