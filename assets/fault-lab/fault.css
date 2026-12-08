@@ -45,3 +45,12 @@ footer{padding:1rem 0 2rem;border-top:1px solid var(--line);display:flex;justify
 .verdict[data-state=extra]{background:#edf3ff;color:#233d80;border-color:#94ace0}
 .example ul{margin-bottom:0;padding-left:1.35rem;color:var(--muted)}.example li+li{margin-top:.38rem}
 @media(max-width:640px){.lab-steps{grid-template-columns:1fr;gap:.35rem}}
+
+/* The demo links out; the hands-on experiment remains available on this page. */
+.fault-demo{max-width:30rem}
+.fault-demo-link{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;color:#b9f1ea;text-decoration:underline;text-underline-offset:.2em;font-size:.98rem;font-weight:750}
+.fault-demo-link:hover{color:#fff}
+.fault-demo :is(.fault-demo-link,.hero-button):focus-visible{outline:2px solid #c7fff8;outline-offset:4px}
+.artifact-main .artifact-hero .fault-prediction{margin:.3rem 0 .85rem;padding-left:.7rem;border-left:2px solid #83d8d1}
+.fault-prediction strong{color:#fff}
+.fault-demo .hero-button{gap:.45rem}

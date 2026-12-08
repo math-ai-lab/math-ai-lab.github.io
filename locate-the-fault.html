@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Locate the Fault | Math &amp; AI Lab</title><meta name="description" content="Place sensors on three networks and use graph distances to find the minimum needed to locate any fault.">
-<link rel="stylesheet" href="assets/fault-lab/fault.css?v=verdict-2">
+<link rel="stylesheet" href="assets/fault-lab/fault.css?v=watch-predict-1">
 <script type="module" src="assets/fault-lab/fault.js?v=verdict-2"></script><link rel="stylesheet" href="assets/artifact-shell.css?v=1"><link rel="stylesheet" href="menu.css"><script defer src="menu.js"></script>
 <link rel="canonical" href="https://mathailab.pk/locate-the-fault.html">
 <meta property="og:type" content="website">
@@ -24,7 +24,11 @@
 <main id="main" class="artifact-main">
 <nav class="artifact-crumb" aria-label="Breadcrumb"><a href="artifacts.html#incident">Interactive Tools</a><span aria-hidden="true">/</span><span aria-current="page">Locate the Fault</span></nav>
 
-<section class="hero artifact-hero" aria-labelledby="title"><span class="eyebrow">Graph theory / Sensor placement</span><h1 id="title">Locate the Fault</h1><p>Place sensors so you can identify a fault at any station. Your goal is to make every station distinguishable using the fewest sensors possible.</p><a class="hero-button" href="#experiment">Start the experiment</a>
+<section class="hero artifact-hero" aria-labelledby="title"><span class="eyebrow">Graph theory / Sensor placement</span><h1 id="title">Locate the Fault</h1><p>Place sensors so you can identify a fault at any station. Your goal is to make every station distinguishable using the fewest sensors possible.</p><div class="fault-demo">
+<a class="fault-demo-link" href="https://www.youtube.com/shorts/l17Af4cd9bg"><span aria-hidden="true">▶</span> Watch the 40-second demo <span aria-hidden="true">↗</span></a>
+<p class="fault-prediction"><strong>Make a prediction:</strong> Can one sensor find every fault on a line? What changes on a loop?</p>
+<a class="hero-button" href="#experiment">Test your prediction <span aria-hidden="true">↓</span></a>
+</div>
 <svg class="hero-art" viewBox="0 0 324 190" fill="none" aria-hidden="true"><g stroke="#8f9dd0"><path d="M19 106 83 40 162 92 234 35 302 89 235 153 162 92 84 150 19 106M83 40l1 110m150-115 1 118"/><circle cx="162" cy="92" r="43" stroke-dasharray="3 5"/><circle cx="162" cy="92" r="67" stroke-dasharray="3 7" opacity=".55"/></g><g fill="#9da9d7"><circle cx="19" cy="106" r="4"/><circle cx="83" cy="40" r="6"/><circle cx="84" cy="150" r="6"/><circle cx="234" cy="35" r="6"/><circle cx="235" cy="153" r="6"/><circle cx="302" cy="89" r="5"/><circle cx="162" cy="92" r="10" fill="#88e7d7"/></g></svg></section>
 <section id="experiment" aria-labelledby="exp-title">
 <div class="intro"><div><span class="eyebrow">Interactive experiment</span><h2 id="exp-title">Design your sensor network</h2></div><p>Each sensor reports the shortest distance to the fault, measured in hops. If two stations would produce the same readings, the sensors cannot tell those stations apart.</p></div>
