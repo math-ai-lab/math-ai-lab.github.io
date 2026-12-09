@@ -271,6 +271,7 @@
       <!-- Euclidean Algorithm -->
       <section class="chapter" id="euclid">
         <h2>06 · Find a GCD Without Listing Every Divisor</h2>
+        <div class="callout"><strong>Try it:</strong> <a href="/number-theory-arcade.html#pack">Pack It Fairly</a> turns the GCD into a packing decision. Predict the most kits you can make with no leftovers.</div>
         <p>For larger numbers, divide and keep the remainder. Replacing the larger number by its remainder with the smaller number does not change the common divisors. For example, a number dividing both 84 and 30 also divides <span class="formula">84−2(30)=24</span>; the reasoning works in reverse as well. Thus <span class="formula">gcd(84,30)=gcd(30,24)</span>.</p>
         <div class="table-wrap"><table><thead><tr><th>Division step</th><th>Quotient</th><th>Remainder</th></tr></thead><tbody>
           <tr><td>84=30×2+24</td><td>2</td><td>24</td></tr>
@@ -354,6 +355,7 @@
       <!-- Toy Check Code -->
       <section class="chapter" id="check-code">
         <h2>11 · A Small Check-Code Illustration</h2>
+        <div class="callout"><strong>Try it:</strong> <a href="/number-theory-arcade.html#scan">Catch the Typo</a> uses a different toy rule, with modulus 10. Try a changed digit and a swap to see which one the scanner misses.</div>
         <p><span class="core extension">Self-study</span> A toy form stores three digits followed by a check digit. Its stated rule is: add the first three digits and take the remainder on division by 5. For <span class="formula">3,4,2</span>, the sum is <span class="formula">9</span>, and <span class="formula">9 mod 5=4</span>, so the valid toy code is <span class="formula">342-4</span>.</p>
         <p>If a form receives <span class="formula">342-3</span>, the check fails under this rule. But a matching check digit does not guarantee a correct or authentic message: <span class="formula">347-4</span> also passes because <span class="formula">3+4+7=14</span> and <span class="formula">14 mod 5=4</span>. This small rule demonstrates remainders; it is not a secure authentication method.</p>
       </section>
