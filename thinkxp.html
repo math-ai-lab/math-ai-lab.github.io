@@ -15,7 +15,69 @@
 <meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
-</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="https://mathailab.pk/">Home</a><a href="about.html">About</a><a href="artifacts.html">Interactive Tools</a><a href="research.html">Research</a><a href="collaborations.html">Collaborations</a><a href="courses.html">Learning</a><a href="blogs.html">Blogs</a><a href="youtube.html">YouTube</a><a href="contact.html">Contact</a></nav></header><main id="main"><p><a href="artifacts.html">← Interactive Tools</a></p><span class="eyebrow">Learning game pilot · Access code required</span><h1>ThinkXP</h1><p>An interactive learning and assessment application that brings questions, gameplay, and learner progress into one experience.</p><section class="sample" id="pilot-access" aria-labelledby="pilot-access-title"><div class="sample-top">Play ThinkXP <span>Code required</span></div><h2 id="pilot-access-title">Join the pilot</h2><p>The full game requires a pilot code. If you already have one, open ThinkXP and enter the code with a nickname.</p><p><strong><a href="https://thinkxp-staging.hira-benish.workers.dev/">Open ThinkXP (code required) →</a></strong></p><p>Need a code? <a href="mailto:hirabenish71@gmail.com?subject=ThinkXP%20pilot%20access%20request">Email Dr. Hira Benish to request access</a> at <strong>hirabenish71@gmail.com</strong>. Tell her briefly why you’d like to try ThinkXP. She reviews requests and sends codes to approved participants.</p></section><img src="assets/thinkxp-thumbnail.svg" width="900" height="600" loading="lazy" alt="ThinkXP with illustrated mathematics and progress tiles" style="display:block;width:100%;height:auto"><div class="sample"><div class="sample-top">Discrete mathematics <span>Worked example</span></div><h3>Decode the network</h3><p>How many edges does a cycle on five vertices have?</p><svg viewBox="0 0 240 125" aria-label="Five vertices connected in a cycle" role="img"><path d="M120 13 176 51 154 108 86 108 64 51Z" fill="#2167e822" stroke="#70e3de" stroke-width="3"/><circle cx="120" cy="13" r="6" fill="#b9c9ff"/><circle cx="176" cy="51" r="6" fill="#b9c9ff"/><circle cx="154" cy="108" r="6" fill="#b9c9ff"/><circle cx="86" cy="108" r="6" fill="#b9c9ff"/><circle cx="64" cy="51" r="6" fill="#b9c9ff"/></svg><div class="answers" aria-label="Choose an edge count"><button type="button">4</button><button type="button">5</button><button type="button">10</button></div><output aria-live="polite">Choose an answer to check your reasoning.</output></div><section class="row" id="problem"><h2>The learning problem</h2><div><p>A single score gives learners little sense of the questions they have worked through. ThinkXP brings assessment activities and progress into the same learning experience.</p></div></section><section class="row" id="workflow"><h2>How it works</h2><div><p>Work through a question, submit a response, and continue through the activity. Learner progress provides a record across the experience.</p></div></section><section class="row" id="foundations"><h2>Educational foundations</h2><div><p>Question-based practice gives learners repeated opportunities to retrieve and apply knowledge. An evaluation of ThinkXP’s learning outcomes remains future work.</p></div></section><section class="row" id="status"><h2>Development &amp; credits</h2><div><p>Developed by <a href="about.html#founder">Dr. Hira Benish</a>. ThinkXP is available as a code-gated pilot.</p></div></section></main>
+<style>
+#main.tx-page{max-width:1180px;padding-top:clamp(16px,3vw,36px);padding-bottom:clamp(40px,6vw,72px)}
+.tx-back{display:inline-block;margin:0 0 14px;color:#234e83;font-size:.875rem;font-weight:650}
+.tx-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,254px);align-items:center;gap:clamp(20px,4vw,54px);padding:clamp(22px,4.2vw,52px);background:linear-gradient(125deg,#102441,#1c3255 68%,#302d5b);color:#f4f8ff;border-radius:24px;box-shadow:0 18px 40px #1e305019}
+.tx-hero .tx-status{display:inline-flex;gap:7px;align-items:center;padding:4px 11px;border:1px solid #7edbd56b;border-radius:99px;font-size:.79rem;font-weight:650;color:#b6f5ef;background:#173b50}
+.tx-hero h1{margin:10px 0 8px;color:#fff;font-size:clamp(2.5rem,6vw,4.4rem);line-height:.98;letter-spacing:-.045em}
+.tx-lead{margin:0 0 18px;max-width:49ch;color:#dce8f9;font-size:clamp(.98rem,2vw,1.15rem)}
+.tx-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 9px}
+.tx-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:9px;padding:8px 15px;font-weight:700;text-decoration:none;font-size:.92rem}
+.tx-actions .tx-play{background:#b2f2eb;color:#0e2a3a;border:1px solid #b2f2eb}
+.tx-actions .tx-email{color:#fff;border:1px solid #aabce0;background:#ffffff13}
+.tx-actions .tx-play:hover{background:#fff}.tx-actions .tx-email:hover{background:#ffffff2b}
+.tx-actions a:focus-visible,.tx-back:focus-visible{outline:3px solid #35d4df;outline-offset:3px}
+.tx-access-note{margin:0;color:#dce8f9;font-size:.86rem;max-width:58ch}
+.tx-thumb{margin:0;width:100%;max-width:254px;justify-self:end}
+.tx-thumb img{display:block;width:100%;height:auto;border:1px solid #97bff45c;border-radius:14px;box-shadow:0 12px 22px #091a355b}
+.tx-thumb figcaption{color:#c4d5ee;text-align:center;font-size:.78rem;margin-top:7px}
+.tx-content{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start;gap:clamp(14px,3vw,28px);margin-top:clamp(18px,3vw,30px)}
+.tx-content .tx-demo{padding:clamp(18px,3vw,30px);max-width:none;min-width:0}
+.tx-demo h2{font-size:clamp(1.3rem,3vw,1.85rem);line-height:1.2;margin:10px 0 4px;color:#fff}
+.tx-demo svg{height:126px}.tx-demo .answers button{min-height:44px}.tx-demo output{margin-top:9px;min-height:36px;font-size:.9rem}
+.tx-notes{display:grid;gap:9px}
+.tx-note{background:#fff;border:1px solid #dbe4f2;border-radius:13px;padding:12px 15px}
+.tx-note h2{font-size:1rem;line-height:1.25;margin:0 0 4px}.tx-note p{font-size:.9rem;margin:0;color:#344963}
+.tx-credit{margin:11px 0 0;color:#435771;font-size:.84rem}
+@media(max-width:670px){.tx-hero,.tx-content{grid-template-columns:1fr}.tx-hero{gap:17px;border-radius:16px}.tx-thumb{max-width:180px;justify-self:start}.tx-thumb figcaption{text-align:left}.tx-lead{margin-bottom:13px}}
+@media(prefers-reduced-motion:reduce){html:has(.tx-page){scroll-behavior:auto}}
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="https://mathailab.pk/">Home</a><a href="about.html">About</a><a href="artifacts.html">Interactive Tools</a><a href="research.html">Research</a><a href="collaborations.html">Collaborations</a><a href="courses.html">Learning</a><a href="blogs.html">Blogs</a><a href="youtube.html">YouTube</a><a href="contact.html">Contact</a></nav></header><main id="main" class="tx-page">
+<a class="tx-back" href="artifacts.html#thinkxp">← Interactive Tools</a>
+<section class="tx-hero" id="pilot-access" aria-labelledby="thinkxp-title">
+  <div>
+    <span class="tx-status">Learning game pilot · Code required</span>
+    <h1 id="thinkxp-title">ThinkXP</h1>
+    <p class="tx-lead">Play illustrated challenges in maths, logic, AI and more. See why each answer works and pick up where you left off.</p>
+    <div class="tx-actions">
+      <a class="tx-play" href="https://thinkxp-staging.hira-benish.workers.dev/">Play with a code →</a>
+      <a class="tx-email" href="mailto:hirabenish71@gmail.com?subject=ThinkXP%20pilot%20access%20request">Request a code by email</a>
+    </div>
+    <p class="tx-access-note">Already invited? Use your code and a nickname. Need access? Tell Dr. Hira Benish why you’d like to try ThinkXP at <strong>hirabenish71@gmail.com</strong>. She reviews requests and sends codes herself.</p>
+  </div>
+  <figure class="tx-thumb">
+    <img src="assets/thinkxp-thumbnail.svg" width="900" height="600" alt="ThinkXP artwork with illustrated maths and progress tiles">
+    <figcaption>Think. Experience. Progress.</figcaption>
+  </figure>
+</section>
+<div class="tx-content">
+  <section class="sample tx-demo" aria-labelledby="tx-demo-title">
+    <div class="sample-top">Discrete mathematics <span>No code needed</span></div>
+    <h2 id="tx-demo-title">Decode the network</h2>
+    <p>How many edges does a cycle on five vertices have?</p>
+    <svg viewBox="0 0 240 125" aria-label="Five vertices connected in a cycle" role="img"><path d="M120 13 176 51 154 108 86 108 64 51Z" fill="#2167e822" stroke="#70e3de" stroke-width="3"/><circle cx="120" cy="13" r="6" fill="#b9c9ff"/><circle cx="176" cy="51" r="6" fill="#b9c9ff"/><circle cx="154" cy="108" r="6" fill="#b9c9ff"/><circle cx="86" cy="108" r="6" fill="#b9c9ff"/><circle cx="64" cy="51" r="6" fill="#b9c9ff"/></svg>
+    <div class="answers" aria-label="Choose an edge count"><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">10</button></div>
+    <output aria-live="polite">Choose an answer to check your reasoning.</output>
+  </section>
+  <div class="tx-notes">
+    <section class="tx-note" id="problem"><h2>More than a score</h2><p>See which questions you’ve worked through and what each answer tells you about your reasoning.</p></section>
+    <section class="tx-note" id="workflow"><h2>Choose a world and play</h2><p>Try a short round, read the feedback, and return later with your progress saved.</p></section>
+    <section class="tx-note" id="foundations"><h2>What the pilot tests</h2><p>The game is designed for repeated practice. Its effect on learning outcomes hasn’t yet been evaluated.</p></section>
+    <p class="tx-credit" id="status">Developed by <a href="about.html#founder">Dr. Hira Benish</a> at Math &amp; AI Lab.</p>
+  </div>
+</div>
+</main>
 
 <script defer src="locator.js"></script><script defer src="studio.js"></script><script defer src="lab-feed.js?v=static-1"></script>
 <p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
