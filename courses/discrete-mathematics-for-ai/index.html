@@ -62,267 +62,368 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "@id": "https://mathailab.pk/courses/discrete-mathematics-for-ai/#course", "url": "https://mathailab.pk/courses/discrete-mathematics-for-ai/", "name": "Discrete Mathematics for AI", "description": "A first-semester course for BS Artificial Intelligence students covering logic, proofs, sets, relations and graphs, with AI scenarios and selected Python examples.", "provider": {"@type": "Organization", "@id": "https://mathailab.pk/#organization", "name": "Math & AI Lab", "url": "https://mathailab.pk/"}}</script>
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
 <style>
-  .current-lesson { box-sizing: border-box; margin: 1.25rem 0 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #a7ced0; border-left: 4px solid #087479; border-radius: .85rem; background: #eef8f8; color: #10263f; }
-  .current-lesson p { margin: .35rem 0 .65rem; color: #203349; }
-  .current-lesson h2 { margin: .25rem 0; color: #10263f; font: inherit; font-size: clamp(1.25rem, 3vw, 1.55rem); font-weight: 750; }
-  .current-lesson .lesson-kicker { font-size: .82rem; color: #075f63; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
-  .current-lesson a { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; max-width: 100%; padding: .5rem .85rem; border-radius: .5rem; background: #075f63; color: #fff; font-weight: 700; }
-  .course-jump-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .75rem 0 1.15rem; }
-  .course-jump-links a { display: inline-flex; align-items: center; min-height: 44px; color: #075f63; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
-  .current-lesson a:focus-visible, .course-jump-links a:focus-visible { outline: 3px solid #9c4700; outline-offset: 3px; }
-  /* Keep long resource filenames inside their cards on narrow displays. */
-  .resource-information { overflow-wrap: anywhere; }
+  .study-page { --studio-ink: #10263f; --studio-steel: #40566d; --studio-teal: #075f63; --studio-line: #cfdee6; --studio-paper: #f5f8fa; color: var(--studio-ink); background: var(--studio-paper); }
+  .study-width { width: min(calc(100% - 3rem), 1040px); margin-inline: auto; }
+  .study-page a:focus-visible { outline: 3px solid #a84c00; outline-offset: 3px; }
+  .course-skip { position: absolute; z-index: 1; left: 1rem; top: 1rem; transform: translateY(-160%); padding: .5rem .75rem; border-radius: .35rem; background: #fff; color: var(--studio-ink); }
+  .course-skip:focus { transform: none; }
+  .course-topbar { background: #fff; border-bottom: 1px solid #dbe6ec; }
+  .course-topbar-inner { display: flex; min-height: 65px; align-items: center; justify-content: space-between; gap: .65rem; }
+  .course-topbar .navbar-logo { color: var(--studio-ink); font: 700 1rem/1.2 system-ui, sans-serif; display: inline-flex; align-items: center; gap: .5rem; }
+  .course-topbar .navbar-logo svg { flex: none; }
+  .course-topbar .all-courses { display: inline-flex; gap: .25rem; align-items: center; min-height: 44px; color: var(--studio-teal); font-size: .85rem; font-weight: 750; text-decoration: underline; text-underline-offset: .18em; }
+
+  .study-hero { background: radial-gradient(ellipse at 78% 43%, #203f64 0%, #122c48 46%, #10263f 80%); color: #f4f9ff; }
+  .study-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 29%); gap: clamp(2rem, 6vw, 4.25rem); align-items: center; padding-block: clamp(1.75rem, 4.4vw, 3.4rem); }
+  .study-eyebrow { color: #a6eee5; margin: 0 0 .75rem; font-size: .78rem; font-weight: 750; letter-spacing: .10em; text-transform: uppercase; }
+  .study-hero h1 { margin: 0; color: #fff; font: 700 clamp(2.4rem, 5.4vw, 4.5rem)/1.01 Georgia, serif; letter-spacing: -.035em; text-wrap: balance; }
+  .study-lede { margin: 1.25rem 0 0; max-width: 59ch; color: #d9e7f3; font-size: clamp(1rem, 1.8vw, 1.16rem); line-height: 1.58; }
+  .study-meta { display: flex; flex-wrap: wrap; gap: .7rem 1.35rem; margin: 1.4rem 0 0; }
+  .study-meta div { border-left: 2px solid #62c9c7; padding-left: .65rem; }
+  .study-meta dt { color: #c3dfec; font-size: .75rem; }
+  .study-meta dd { margin: .1rem 0 0; font-weight: 750; }
+  .study-meta a { color: #fff; text-decoration: underline; text-underline-offset: .16em; }
+  .study-hero a:focus-visible { outline-color: #a6eee5; }
+  .study-hero-mark { min-width: 0; text-align: center; }
+  .study-hero-mark svg { width: 100%; max-width: 266px; height: auto; }
+  .study-hero-mark span { display: block; margin-top: .3rem; color: #c3dfec; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .15em; }
+
+  .study-flow { padding-block: 1.35rem 3.5rem; }
+  .course-jump-links { display: flex; flex-wrap: wrap; gap: .35rem .5rem; margin: 0 0 1.4rem; }
+  .course-jump-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--studio-teal); background: #fff; border: 1px solid #ccdee2; border-radius: .43rem; padding: .45rem .72rem; font-size: .86rem; font-weight: 750; text-decoration: underline; text-underline-offset: .17em; }
+  .course-jump-links a:hover { background: #e1f0ee; }
+  .current-lesson { box-sizing: border-box; margin: 0 0 2.75rem; padding: clamp(1rem, 3vw, 1.65rem); border: 1px solid #b5d9d7; border-left: 4px solid #087479; border-radius: .85rem; background: #eaf6f4; color: var(--studio-ink); }
+  .current-lesson p { margin: .4rem 0 .7rem; color: #234252; }
+  .current-lesson h2 { margin: .35rem 0; font: 700 clamp(1.35rem, 3vw, 1.9rem)/1.2 Georgia, serif; }
+  .current-lesson .lesson-kicker { font-size: .74rem; color: var(--studio-teal); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .current-lesson a, .study-resource-link { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding: .48rem .85rem; border-radius: .45rem; background: var(--studio-teal); color: #fff; font-size: .9rem; font-weight: 750; }
+  .current-lesson a:hover, .study-resource-link:hover { background: #104347; }
+  .study-page .course-section { scroll-margin-top: 1.5rem; margin: 0 0 clamp(2rem, 6vw, 4rem); }
+  .study-page .course-section h2 { color: var(--studio-ink); font: 700 clamp(1.7rem, 3.5vw, 2.45rem)/1.1 Georgia, serif; margin: .35rem 0 .8rem; letter-spacing: -.022em; }
+  .study-page .section-label { color: var(--studio-teal); letter-spacing: .09em; font-size: .74rem; font-weight: 800; }
+  .learning-section-intro { color: var(--studio-steel); margin: 0 0 1.15rem; max-width: 70ch; }
+  .learning-unit + .learning-unit { margin-top: 1.12rem; }
+  .learning-unit { min-width: 0; background: #fff; border: 1px solid var(--studio-line); border-radius: .7rem; overflow: hidden; }
+  .learning-unit > h3 { font-size: 1rem; line-height: 1.35; color: var(--studio-teal); margin: 0; padding: .65rem 1rem; background: #eef5f7; }
+  .learning-list { display: block; list-style: none; margin: 0; padding: 0; }
+  .learning-list .learning-card { display: grid; grid-template-columns: 5.15rem minmax(0, 1fr) auto; align-items: center; gap: .8rem; margin: 0; padding: .64rem .9rem; border: 0; border-top: 1px solid #e0e8ed; border-radius: 0; box-shadow: none; background: #fff; }
+  .learning-list .learning-card:hover { transform: none; box-shadow: none; }
+  .learning-list .learning-card::before { content: none; }
+  .learning-list .learning-card-current { background: #eef8f7; }
+  .learning-badge { color: var(--studio-teal); background: #e5f1ef; border-radius: .35rem; padding: .29rem .35rem; font-size: .73rem; font-weight: 800; line-height: 1.3; text-align: center; }
+  .learning-card .resource-information { width: auto; overflow-wrap: anywhere; }
+  .learning-card h3, .learning-card h4 { color: var(--studio-ink); font-size: 1rem; line-height: 1.34; margin: 0; }
+  .learning-card p { margin: .18rem 0 0; color: var(--studio-steel); font-size: .85rem; line-height: 1.4; }
+  .learning-card .resource-button { min-height: 44px; display: inline-flex; justify-content: center; align-items: center; margin: 0; padding: .42rem .65rem; text-align: center; background: #edf4f7; color: #18405e; border: 1px solid #c5dbe4; border-radius: .48rem; }
+  .learning-card .resource-button:hover { color: #fff; background: var(--studio-teal); border-color: var(--studio-teal); transform: none; }
+  .learning-compact { border: 1px solid var(--studio-line); border-radius: .68rem; overflow: hidden; background: #fff; }
+  .learning-compact .learning-card:first-child { border-top: 0; }
+  .learning-status { display: inline-block; margin: 0; padding: .72rem .9rem; background: #e9f1f6; color: #27465d; border-radius: .45rem; }
+  .learning-links { scroll-margin-top: 1.5rem; }
+  .learning-links .learning-external strong { display: block; color: #143a5a; }
+  .learning-links .learning-external small { display: block; color: #36536d; font-size: .83rem; }
+  .study-instructor { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; background: #fff; border: 1px solid var(--studio-line); border-radius: .75rem; padding: 1rem; }
+  .study-instructor img { object-fit: cover; border-radius: .5rem; }
+  .study-instructor h3 { font-size: 1.13rem; margin: 0; }
+  .study-instructor p { margin: .25rem 0 0; color: var(--studio-steel); }
+  .study-instructor-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  .study-instructor-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; color: var(--studio-teal); }
+  .course-note { margin: 0 auto 1.25rem; text-align: center; }
+  @media (max-width: 700px) {
+    .study-width { width: min(calc(100% - 2rem), 1040px); }
+    .study-hero-inner { display: block; }
+    .study-hero-mark { display: none; }
+    .learning-list .learning-card { gap: .36rem .65rem; grid-template-columns: 4.4rem minmax(0, 1fr); }
+    .learning-card .resource-button { grid-column: 2; justify-self: start; width: auto; }
+  }
 </style>
 </head>
-
-
-<body>
-
-
-    <!-- =====================================================
-                         NAVIGATION
-    ====================================================== -->
-
-    <header class="course-header">
-
-        <nav class="course-navbar">
-
-            <div class="course-nav-container">
-
-
-                <!-- =================================================
-                             Math &amp; AI Lab BRAND
-                ================================================== -->
-    <a class="navbar-logo" href="https://mathailab.pk/"><svg aria-hidden="true" width="30" height="32" viewBox="0 0 32 34"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
-
-                <!-- =================================================
-                             MOBILE MENU
-                ================================================== -->
-
-                <button
-                    class="course-menu-toggle"
-                    id="course-menu-toggle"
-                    type="button"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false">
-
-                    ☰
-
-                </button>
-
-
-                <!-- =================================================
-                             NAVIGATION LINKS
-                ================================================== -->
-
-                <ul class="course-nav-menu"
-                    id="course-nav-menu">
-
-                    <li>
-    <a href="https://mathailab.pk/"
-       
-       target="_blank"
-       rel="noopener noreferrer"
-        class="cta-secondary">
-        Math &amp; AI Lab
-    </a>
-</li>
-
-                    <li>
-                        <a href="#overview">
-                            Overview
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#faculty">
-                            Faculty
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#lectures">
-                            Lectures
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#assignments">
-                            Assignments
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#resources">
-                            Resources
-                        </a>
-                    </li>
-
-                </ul>
-
+<body class="study-page">
+<a class="course-skip" href="#main-content">Skip to course content</a>
+<header class="course-topbar">
+    <nav class="study-width course-topbar-inner" aria-label="Math &amp; AI Lab">
+        <a class="navbar-logo" href="https://mathailab.pk/"><svg aria-hidden="true" width="30" height="32" viewBox="0 0 32 34"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <a class="all-courses" href="https://mathailab.pk/courses.html">All courses <span aria-hidden="true">↗</span></a>
+    </nav>
+</header>
+<main id="main-content" tabindex="-1">
+    <section class="study-hero" aria-labelledby="course-title">
+        <div class="study-width study-hero-inner">
+            <div class="study-hero-copy">
+                <p class="study-eyebrow">BS Artificial Intelligence · Semester 1</p>
+                <h1 id="course-title">Discrete Mathematics for AI</h1>
+                <p class="study-lede">Use logic, proofs, sets, counting and graphs to reason about intelligent systems through scenarios and selected Python activities.</p>
+                <dl class="study-meta">
+                    <div><dt>Academic year</dt><dd>2026</dd></div>
+                    <div><dt>Credit hours</dt><dd>3 (3–0)</dd></div>
+                    <div><dt>Instructor</dt><dd><a href="#faculty">Dr. Hira Benish</a></dd></div>
+                </dl>
             </div>
-
+            <div class="study-hero-mark" aria-hidden="true">
+                <svg viewBox="0 0 266 242" fill="none">
+                    <path d="M17 120H249M133 8V231M45 42L221 198M45 198L221 42" stroke="#9bb6d1" stroke-opacity=".27" stroke-dasharray="4 7"/>
+                    <path d="M133 26 229 82v94l-96 55-96-55V82z" stroke="#8eb5d1" stroke-opacity=".45"/>
+                    <path d="M133 49 205 91l-72 42-72-42z" fill="#27b8be"/>
+                    <path d="M61 91l72 42v76l-72-42z" fill="#235dc0"/>
+                    <path d="M133 133l72-42v76l-72 42z" fill="#6951c8"/>
+                    <circle cx="37" cy="82" r="4" fill="#9fe1db"/><circle cx="229" cy="176" r="4" fill="#a9b9ff"/><circle cx="133" cy="26" r="4" fill="#9fe1db"/>
+                </svg>
+                <span>Reason · Prove · Model</span>
+            </div>
+        </div>
+    </section>
+    <div class="study-width study-flow">
+        <nav class="course-jump-links" aria-label="Quick access to course materials">
+            <a href="#lectures">Lecture Notes</a>
+            <a href="#assignments">Assignments</a>
+            <a href="#quizzes">Quizzes</a>
+            <a href="#Case-Study">Case Studies</a>
+            <a href="#resources">Resources</a>
+            <a href="#outline">Course Outline</a>
         </nav>
-
-    </header>
-
-
-
-    <!-- =====================================================
-                         MAIN CONTENT
-    ====================================================== -->
-
-    <main>
-
-
-        <!-- =================================================
-                         COURSE HERO
-        ================================================== -->
-
-        <section class="course-page-hero">
-
-            <div class="course-container">
-
-
-                <!-- BACK TO Math &amp; AI Lab -->
-
-                <a
-                    href="https://mathailab.pk/courses.html"
-                    class="Course"
-   target="_blank"
-   rel="noopener noreferrer">
-     
-
-                    ← Back to Math &amp; AI Lab Courses
-
-                </a>
-
-
-                <!-- COURSE CATEGORY -->
-
-                <span class="course-label">
-                    Artificial Intelligence
-                </span>
-
-
-                <!-- COURSE TITLE -->
-
-                <h1>
-                    Discrete Mathematics for AI
-                </h1>
-
-
-                <!-- COURSE INTRODUCTION -->
-
-                <p class="course-introduction">
-
-                    This course introduces the core ideas of discrete mathematics that support reasoning in 
-                    computing and intelligent systems. Students learn through real scenarios, mathematical representations, 
-                    proof techniques, combinatorics, graph theory, and selected Python activities. 
-                    The emphasis is on understanding, problem solving, and connecting mathematical thinking with practical system design.
-                </p>
-
-
-                <section class="current-lesson" aria-labelledby="current-lesson-title">
+        <section class="current-lesson" aria-labelledby="current-lesson-title">
                     <p class="lesson-kicker">Start here · Current lesson</p>
                     <h2 id="current-lesson-title">Number Theory: sharing fairly and spotting errors</h2>
-                    <p>Use GCD to split supplies into identical kits, then use remainders to see what a simple error check can miss.</p>
+                    <p>Use the greatest common divisor to make identical kits. Then use remainders to find out which errors a simple check can miss.</p>
                     <a class="current-lesson-button" href="lectures/lecture-07.html#lesson-path">Start the Number Theory module</a>
                 </section>
-
-                <nav class="course-jump-links" aria-label="Quick access to course materials">
-                    <a href="#lectures">Lecture Notes</a>
-                    <a href="#assignments">Assignments</a>
-                    <a href="#quizzes">Quizzes</a>
-                </nav>
-
-                <!-- =================================================
-                             COURSE META
-                ================================================== -->
-
-                <div class="course-meta-grid">
-
-
-                    <div class="meta-card">
-
-                        <span>
-                            Academic Year 
-                        </span>
-
-                        <strong>
-                            2026
-                        </strong>
-
-                    </div>
-
-
-                    <div class="meta-card">
-
-                        <span>
-                            Semester 
-                        </span>
-
-                        <strong>
-                            1st
-                        </strong>
-
-                    </div>
-
-
-                    <div class="meta-card">
-
-                        <span>
-                            Credit Hours
-                        </span>
-
-                        <strong>
-                            3(3-0)
-                        </strong>
-
-                    </div>
-
-
-
-                </div>
-
-            </div>
-
+                        <section id="lectures" class="course-section learning-section">
+                            <span class="section-label">LEARNING MATERIALS</span>
+                            <h2>Lecture Notes</h2>
+                            <p class="learning-section-intro">Fourteen sets of notes, grouped by topic. The week numbers match the notes.</p>
+                            <div class="learning-unit">
+                                <h3>Logic &amp; Proofs</h3>
+                                <ol role="list" class="resource-list learning-list">
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 01</span>
+                                    <div class="resource-information">
+                                        <h4>Mathematical Reasoning &amp; Propositional Logic</h4>
+                                        <p>Statements, truth values and propositional logic.</p>
+                                    </div>
+                                    <a href="lectures/lecture-01.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Mathematical Reasoning &amp; Propositional Logic (opens in a new tab)">Read notes</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 02</span>
+                                    <div class="resource-information">
+                                        <h4>Predicate Logic &amp; System Reasoning</h4>
+                                        <p>Predicates, quantifiers and reasoning about systems.</p>
+                                    </div>
+                                    <a href="lectures/lecture-02.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Predicate Logic &amp; System Reasoning (opens in a new tab)">Read notes</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 03</span>
+                                    <div class="resource-information">
+                                        <h4>Logical Equivalence &amp; Introductory Proofs</h4>
+                                        <p>Equivalent statements, inference and proof reasoning.</p>
+                                    </div>
+                                    <a href="lectures/lecture-03.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Logical Equivalence &amp; Introductory Proofs (opens in a new tab)">Read notes</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 04</span>
+                                    <div class="resource-information">
+                                        <h4>Mathematical Induction</h4>
+                                        <p>Base cases, inductive steps and proof by induction.</p>
+                                    </div>
+                                    <a href="lectures/lecture-04.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Mathematical Induction (opens in a new tab)">Read notes</a>
+                                </li>
+                                </ol>
+                            </div>
+                            <div class="learning-unit">
+                                <h3>Sets, Relations &amp; Numbers</h3>
+                                <ol role="list" class="resource-list learning-list">
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 05</span>
+                                    <div class="resource-information">
+                                        <h4>Sets, Functions &amp; Mappings</h4>
+                                        <p>Set notation and operations, functions and mappings.</p>
+                                    </div>
+                                    <a href="lectures/lecture-05.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Sets, Functions &amp; Mappings (opens in a new tab)">Read notes</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 06</span>
+                                    <div class="resource-information">
+                                        <h4>Relations: Grouping &amp; Ordering</h4>
+                                        <p>Properties of relations, equivalence classes and partial orders.</p>
+                                    </div>
+                                    <a href="lectures/lecture-06.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Relations: Grouping &amp; Ordering (opens in a new tab)">Read notes</a>
+                                </li>
+                                <li class="resource-card learning-card learning-card-current">
+                                    <span class="learning-badge">Week 07</span>
+                                    <div class="resource-information">
+                                        <h4>Number Theory &amp; Midterm Review</h4>
+                                        <p>Divisibility, primes, GCD, remainders and congruence.</p>
+                                    </div>
+                                    <a href="lectures/lecture-07.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Number Theory &amp; Midterm Review (opens in a new tab)">Read notes</a>
+                                </li>
+                                </ol>
+                            </div>
+                            <div class="learning-unit">
+                                <h3>Sequences, Recursion &amp; Counting</h3>
+                                <ol role="list" class="resource-list learning-list">
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 09</span>
+                                    <div class="resource-information">
+                                        <h4>Discrete Sequences &amp; Finite Series</h4>
+                                        <p>Arithmetic and geometric patterns.</p>
+                                    </div>
+                                    <a href="lectures/lecture-08.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Discrete Sequences &amp; Finite Series (opens in a new tab)">Read notes</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 10</span>
+                                    <div class="resource-information">
+                                        <h4>Recurrence Relations &amp; Recursive Functions</h4>
+                                        <p>Recursive definitions, iteration and simple growth models.</p>
+                                    </div>
+                                    <a href="lectures/lecture-09.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Recurrence Relations &amp; Recursive Functions (opens in a new tab)">Read notes</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 11</span>
+                                    <div class="resource-information">
+                                        <h4>Counting Foundations &amp; Permutations I</h4>
+                                        <p>Counting rules, inclusion–exclusion and the pigeonhole principle.</p>
+                                    </div>
+                                    <a href="lectures/lecture-10.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Counting Foundations &amp; Permutations I (opens in a new tab)">Read notes</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 12</span>
+                                    <div class="resource-information">
+                                        <h4>Permutations, Combinations &amp; Feature Sets</h4>
+                                        <p>Decide when order matters and count possible selections.</p>
+                                    </div>
+                                    <a href="lectures/lecture-11.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Permutations, Combinations &amp; Feature Sets (opens in a new tab)">Read notes</a>
+                                </li>
+                                </ol>
+                            </div>
+                            <div class="learning-unit">
+                                <h3>Graphs &amp; Trees</h3>
+                                <ol role="list" class="resource-list learning-list">
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 13</span>
+                                    <div class="resource-information">
+                                        <h4>Graphs &amp; Euler Routes</h4>
+                                        <p>Vertices and edges, degrees, walks, and Euler trails and circuits.</p>
+                                    </div>
+                                    <a href="lectures/lecture-12.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Graphs &amp; Euler Routes (opens in a new tab)">Read notes</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 14</span>
+                                    <div class="resource-information">
+                                        <h4>Planar Graphs, Coloring &amp; Hamiltonian Routes</h4>
+                                        <p>Planarity, vertex coloring, and Hamiltonian paths and cycles.</p>
+                                    </div>
+                                    <a href="lectures/lecture-13.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Planar Graphs, Coloring &amp; Hamiltonian Routes (opens in a new tab)">Read notes</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Week 15</span>
+                                    <div class="resource-information">
+                                        <h4>Rooted Trees &amp; Traversals</h4>
+                                        <p>Roots, parents and children, and traversal routines.</p>
+                                    </div>
+                                    <a href="lectures/lecture-14.html" class="resource-button" target="_blank" rel="noopener" aria-label="Read notes: Rooted Trees &amp; Traversals (opens in a new tab)">Read notes</a>
+                                </li>
+                                </ol>
+                            </div>
+                        </section>
+                        <section id="assignments" class="course-section learning-section">
+                            <span class="section-label">PRACTICE</span>
+                            <h2>Assignments</h2>
+                            <p class="learning-section-intro">Work through the assignments after the corresponding weeks of notes.</p>
+                            <ol role="list" class="resource-list learning-list learning-compact">
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Assignment 01</span>
+                                    <div class="resource-information">
+                                        <h3>Rules, Conclusions &amp; Proofs</h3>
+                                        <p>Weeks 1–4</p>
+                                    </div>
+                                    <a href="assignments/assignment-01.html" class="resource-button" target="_blank" rel="noopener" aria-label="Open assignment: Rules, Conclusions &amp; Proofs (opens in a new tab)">Open assignment</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Assignment 02</span>
+                                    <div class="resource-information">
+                                        <h3>Sets, Mappings &amp; Relations</h3>
+                                        <p>Weeks 5–7</p>
+                                    </div>
+                                    <a href="assignments/assignment-02.html" class="resource-button" target="_blank" rel="noopener" aria-label="Open assignment: Sets, Mappings &amp; Relations (opens in a new tab)">Open assignment</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Assignment 03</span>
+                                    <div class="resource-information">
+                                        <h3>Sequences, Recurrences &amp; Counting Choices</h3>
+                                        <p>Weeks 9–12</p>
+                                    </div>
+                                    <a href="assignments/assignment-03.html" class="resource-button" target="_blank" rel="noopener" aria-label="Open assignment: Sequences, Recurrences &amp; Counting Choices (opens in a new tab)">Open assignment</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Assignment 04</span>
+                                    <div class="resource-information">
+                                        <h3>Graph Routes &amp; Tree Traversals</h3>
+                                        <p>Weeks 13–15</p>
+                                    </div>
+                                    <a href="assignments/assignment-04.html" class="resource-button" target="_blank" rel="noopener" aria-label="Open assignment: Graph Routes &amp; Tree Traversals (opens in a new tab)">Open assignment</a>
+                                </li>
+                            </ol>
+                        </section>
+                        <section id="quizzes" class="course-section learning-section">
+                            <span class="section-label">ASSESSMENT</span>
+                            <h2>Quizzes</h2>
+                            <p class="learning-status">Quiz files aren’t linked on this page yet.</p>
+                        </section>
+                        <section id="Case-Study" class="course-section learning-section">
+                            <span class="section-label">APPLY WHAT YOU LEARN</span>
+                            <h2>Case Studies</h2>
+                            <ol role="list" class="resource-list learning-list learning-compact">
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Case study 01</span>
+                                    <div class="resource-information">
+                                        <h3>Can the System Conclude This?</h3>
+                                        <p>Reason about student support decisions.</p>
+                                    </div>
+                                    <a href="case-study/case-study-01.html" class="resource-button" target="_blank" rel="noopener" aria-label="Open case study: Can the System Conclude This? (opens in a new tab)">Open case study</a>
+                                </li>
+                                <li class="resource-card learning-card">
+                                    <span class="learning-badge">Case study 02</span>
+                                    <div class="resource-information">
+                                        <h3>Campus Inspection &amp; Delivery Robot</h3>
+                                        <p>Use a campus route problem to explore graph-based reasoning.</p>
+                                    </div>
+                                    <a href="case-study/case-study-02.html" class="resource-button" target="_blank" rel="noopener" aria-label="Open case study: Campus Inspection &amp; Delivery Robot (opens in a new tab)">Open case study</a>
+                                </li>
+                            </ol>
+                        </section>
+        <section id="outline" class="course-section learning-section">
+            <span class="section-label">COURSE DOCUMENT</span>
+            <h2>Course Outline</h2>
+            <p class="learning-section-intro">Read the official syllabus for the full course structure.</p>
+            <a class="study-resource-link" href="course-outline.pdf" target="_blank" rel="noopener">Open course outline (PDF)</a>
         </section>
-
-
-
-        <!-- =================================================
-                         COURSE BODY
-        ================================================== -->
-
-        <section class="course-information">
-
-            <div class="course-container">
-
-                <div class="course-layout">
-
-
-                    <!-- =================================================
-                             MAIN CONTENT
-                    ================================================== -->
-
-                    <div class="course-main">
-
-
-                        <!-- =================================================
-                             OVERVIEW
-                        ================================================== -->
-
+                        <section id="resources" class="course-section learning-section">
+                            <span class="section-label">FURTHER LEARNING</span>
+                            <h2>Additional Resources</h2>
+                            <div id="links" class="external-links learning-links">
+                                <a href="https://www.youtube.com/watch?v=p6wCPHDl4h8" class="learning-external" target="_blank" rel="noopener">
+                                    <span><strong>Partial Orders &amp; Hasse Diagrams</strong><small>Video on YouTube</small></span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <a href="https://github.com/math-ai-lab/math-ai-lab.github.io/tree/main/courses/discrete-mathematics-for-ai" class="learning-external" target="_blank" rel="noopener">
+                                    <span><strong>Course files on GitHub</strong><small>Browse the source materials</small></span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <a href="https://mathailab.pk/courses.html" class="learning-external" target="_blank" rel="noopener">
+                                    <span><strong>Browse lab courses</strong><small>Courses &amp; Learning</small></span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </section>
                         <section
                             id="overview"
-                            class="course-section">
+                            class="course-section learning-section">
 
                             <span class="section-label">
                                 COURSE OVERVIEW
                             </span>
 
                             <h2>
-                                Course Description
+                                Course Overview
                             </h2>
 
                             <p>
@@ -335,16 +436,9 @@
                             </p>
 
                         </section>
-
-
-
-                        <!-- =================================================
-                             LEARNING OUTCOMES
-                        ================================================== -->
-
                         <section
                             id="outcomes"
-                            class="course-section">
+                            class="course-section learning-section">
 
                             <span class="section-label">
                                 LEARNING OUTCOMES
@@ -417,1384 +511,21 @@
                             </div>
 
                         </section>
-
-
-
-                        <!-- =================================================
-                             FACULTY
-                        ================================================== -->
-
-                        <section
-                            id="faculty"
-                            class="course-section">
-
-                            <span class="section-label">
-                                COURSE INSTRUCTOR
-                            </span>
-
-                            <h2>
-                                Faculty
-                            </h2>
-
-
-                            <div class="faculty-card">
-
-
-                                <div class="faculty-avatar">
-    <img src="hira.png"
-         alt="Dr. Hira Benish">
-</div>
-
-
-                                <div class="faculty-information">
-
-                                    <h3>
-                                        Dr. Hira Benish
-                                    </h3>
-
-                                    <p>
-                                        Associate Professor, Head of Mathematics Department
-                                    </p>
-
-                                    <span>
-                                        Riphah International University Sahiwal
-                                    </span>
-
-
-                                    <!-- =================================================
-                                         OPTIONAL FACULTY PROFILE
-                                    ================================================== -->
-
-                                    <div class="faculty-links">
-
-    <a href="https://drhirabenish.github.io/"
-       target="_blank"
-       rel="noopener">
-        Faculty Profile
-    </a>
-
-    <a href="https://github.com/DrHiraBenish"
-       target="_blank"
-       rel="noopener">
-        GitHub Profile
-    </a>
-
-</div>
-
-                                </div>
-
-                            </div>
-
-                        </section>
-
-
-
-                        <!-- =================================================
-                             COURSE OUTLINE
-                        ================================================== -->
-
-                        <section
-                            id="outline"
-                            class="course-section">
-
-                            <span class="section-label">
-                                COURSE DOCUMENT
-                            </span>
-
-                            <h2>
-                                Course Outline
-                            </h2>
-
-
-                            <div class="resource-card">
-
-
-                                <div class="resource-icon">
-                                    PDF
-                                </div>
-
-
-                                <div class="resource-information">
-
-                                    <h3>
-                                        Course Outline
-                                    </h3>
-
-                                    <p>
-                                        Official course outline
-                                        and syllabus.
-                                    </p>
-
-                                </div>
-
-
-                                <a
-                                    href="course-outline.pdf"
-                                    class="resource-button"
-                                    target="_blank"
-                                    rel="noopener">
-
-                                    View PDF
-
-                                </a>
-
-                            </div>
-
-                        </section>
-
-
-
-                        <!-- =================================================
-                             LECTURES
-                        ================================================== -->
-
-                        <section
-                            id="lectures"
-                            class="course-section">
-
-                            <span class="section-label">
-                                LEARNING MATERIALS
-                            </span>
-
-                            <h2>
-                                Lecture Notes
-                            </h2>
-
-
-                            <div class="resource-list">
-
-
-                                <!-- LECTURE 01 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        01
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Introduction
-                                        </h3>
-
-                                        <p>
-                                            Mathematical reasoning and propositional logic.
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-01.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-
-
-                                <!-- LECTURE 02 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        02
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            logic and rules of inference: 
-                                        </h3>
-
-                                        <p>
-                                            Logics, statements, operators
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-02.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-
-
-                                <!-- LECTURE 03 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        03
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Mathematical reasoning 
-                                        </h3>
-
-                                        <p>
-                                            Methods and proof techniques
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-03.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-
-                            
-                             <!-- LECTURE 04 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        04
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Mathematical induction
-                                        </h3>
-
-                                        <p>
-                                            Method of reasoning
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-04.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-
-
-                                <!-- LECTURE 05 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        05
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Set Theory
-                                        </h3>
-
-                                        <p>
-                                            Set theory; functions and mappings.
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-05.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                       HTML
-
-                                    </a>
-
-                                </div>
-
-
-
-                                <!-- LECTURE 06 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        06
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Relations
-                                        </h3>
-
-                                        <p>
-                                            This lecture includes relations , types and its excercise with python.
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-06.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-
-                            
-                                    <!-- LECTURE 07 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        07
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Number Theory
-                                        </h3>
-
-                                        <p>
-                                            Divisibility, primes, greatest common divisor, Euclidean algorithm
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-07.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-
-                        
-                                    <!-- LECTURE 08 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        08
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Sequences and series
-                                        </h3>
-
-                                        <p>
-                                            Arithmetic and geometric patterns
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-08.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                       HTML
-
-                                    </a>
-
-                                </div>
-                                      <!-- LECTURE 09 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        09
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Recurrence relations and recursive functions
-                                        </h3>
-
-                                        <p>
-                                           Recursion versus iteration; simple growth models
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-09.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-                                   <!-- LECTURE 10 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        10
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Counting foundations and permutations
-                                        </h3>
-
-                                        <p>
-                                            Addition/product rules; inclusion–exclusion for two sets; Pigeonhole principle
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-10.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-                                <!-- LECTURE 11 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        11
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Counting foundations
-                                        </h3>
-
-                                        <p>
-                                            Permutations II and combinations 
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-11.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                       HTML
-
-                                    </a>
-
-                                </div><!-- LECTURE 12 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        12
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Graph Theory
-                                        </h3>
-
-                                        <p>
-                                            Elements of graph theory and Euler graphs: vertices/edges, degree, walk/trail/path/cycle, adjacency representations.
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-12.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div><!-- LECTURE 13 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        13
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Graph Coloring
-                                        </h3>
-
-                                        <p>
-                                            Elementary planar graphs, graph coloring, and Hamiltonian paths/cycles
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-13.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div><!-- LECTURE 14 -->
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        14
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Trees and Traversals
-                                        </h3>
-
-                                        <p>
-                                            Rooted trees and traversals: root, parent/child
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="lectures/lecture-14.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-
-                            </div>
-                               
-
-                        </section>
-
-
-  <!-- =================================================
-                             ASSIGNMENTS
-                        ================================================== -->
-
-                        <section
-                            id="assignments"
-                            class="course-section">
-
-                            <span class="section-label">
-                                PRACTICE
-                            </span>
-
-                            <h2>
-                                Assignments
-                            </h2>
-
-
-                            <div class="resource-list">
-
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        A1
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Assignment 01
-                                        </h3>
-
-                                        <p>
-                                            Rules, Conclusions and Proofs
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="assignments/assignment-01.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        A2
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Assignment 02
-                                        </h3>
-
-                                        <p>
-                                            Sets, Mappings and Relations
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="assignments/assignment-02.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-                                
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        A3
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Assignment 03
-                                        </h3>
-
-                                        <p>
-                                           Sequences, Recurrences and Counting Choices
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="assignments/assignment-03.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-                                
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        A4
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Assignment 04
-                                        </h3>
-
-                                        <p>
-                                            Graph Routes and Tree Traversals
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="assignments/assignment-04.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </section>
-
-
-
-                        <!-- =================================================
-                             QUIZZES
-                        ================================================== -->
-
-                        <section
-                            id="quizzes"
-                            class="course-section">
-
-                            <span class="section-label">
-                                ASSESSMENT
-                            </span>
-
-                            <h2>
-                                Quizzes
-                            </h2>
-
-
-                            <div class="resource-list">
-
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        Q1
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Quiz 01
-                                        </h3>
-
-                                        <p>
-                                            Quiz will be shared soon.
-                                        </p>
-
-                                    </div>
-
-                                    
-
-                                </div>
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        Q2
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Quiz 02
-                                        </h3>
-
-                                        <p>
-                                            Quiz will be shared soon.
-                                        </p>
-
-                                    </div>
-
-                                    
-
-                                </div>
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        Q3
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Quiz 03
-                                        </h3>
-
-                                        <p>
-                                            Quiz will be shared soon.
-                                        </p>
-
-                                    </div>
-
-                                    
-
-                                </div>
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        Q4
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Quiz 04
-                                        </h3>
-
-                                        <p>
-                                            Quiz will be shared soon.
-                                        </p>
-
-                                    </div>
-
-                                    
-
-                                </div>
-
-                            </div>
-
-                        </section>
-
-
-
-
-
-                        <!-- =================================================
-                             Case Studies
-                        ================================================== -->
-
-                        <section
-                            id="Case-Study"
-                            class="course-section">
-
-                            <span class="section-label">
-                                EXAMINATION RESOURCES
-                            </span>
-
-                            <h2>
-                                Case Studies
-                            </h2>
-
-
-                            <div class="resource-list">
-
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        CS
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Case Study-1
-                                        </h3>
-
-                                        <p>
-                                            Discrete_Mathematics_Case_Study_01_Student_Support_Reasoning
-                                            
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="case-study/case-study-01.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        CS
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Case Study-02
-                                        </h3>
-
-                                        <p>
-                                            Discrete_Mathematics_Case_Study_02_Campus_Graph_Routes
-                                            
-                                        </p>
-
-                                    </div>
-
-                                    <a
-                                        href="case-study/case-study-02.html"
-                                        class="resource-button"
-                                        target="_blank"
-                                        rel="noopener">
-
-                                        HTML
-
-                                    </a>
-
-                                </div>
-
-
-                            </div>
-
-                        </section>
-
-
-
-                        <!-- =================================================
-                             ADDITIONAL RESOURCES
-                        ================================================== -->
-
-                        <section
-                            id="resources"
-                            class="course-section">
-
-                            <span class="section-label">
-                                FURTHER LEARNING
-                            </span>
-
-                            <h2>
-                                Additional Resources
-                            </h2>
-
-
-                            <div class="resource-list">
-
-
-                                <div class="resource-card">
-
-                                    <div class="resource-icon">
-                                        R1
-                                    </div>
-
-                                    <div class="resource-information">
-
-                                        <h3>
-                                            Reference Material
-                                        </h3>
-
-                                        <p>
-                                            Supplementary mathematical
-                                            learning material.
-                                        </p>
-
-                                    </div>
-
-                                    
-
-                                </div>
-
-
-                            </div>
-
-                        </section>
-
-
-
-                        <!-- =================================================
-                             EXTERNAL LINKS
-                        ================================================== -->
-
-                        <section
-                            id="links"
-                            class="course-section">
-
-                            <span class="section-label">
-                                ONLINE RESOURCES
-                            </span>
-
-                            <h2>
-                                Useful Links
-                            </h2>
-
-
-                            <div class="external-links">
-
-
-                                <a
-                                    href="https://github.com/math-ai-lab/math-ai-lab.github.io/tree/main/courses/discrete-mathematics-for-ai"
-                                    target="_blank"
-                                    rel="noopener">
-
-                                    <span>
-                                        GitHub Repository
-                                    </span>
-
-                                    <strong>
-                                        →
-                                    </strong>
-
-                                </a>
-
-
-                                <a
-                                    href="https://www.youtube.com/watch?v=p6wCPHDl4h8"
-                                    target="_blank"
-                                    rel="noopener">
-
-                                    <span>
-                                        Watch Partial Orders &amp; Hasse Diagrams
-                                    </span>
-
-                                    <strong>
-                                        →
-                                    </strong>
-
-                                </a>
-
-
-                                <a
-                                    href="https://mathailab.pk/courses.html"
-                                    target="_blank"
-                                    rel="noopener">
-
-                                    <span>
-                                        Browse lab courses
-                                    </span>
-
-                                    <strong>
-                                        →
-                                    </strong>
-
-                                </a>
-
-
-                            </div>
-
-                        </section>
-
-
-                    </div>
-
-
-
-                    <!-- =================================================
-                             SIDEBAR
-                    ================================================== -->
-
-                    <aside class="course-sidebar">
-
-
-                        <!-- NAVIGATION -->
-
-                        <div class="sidebar-card">
-
-                            <h3>
-                                Course Navigation
-                            </h3>
-
-
-                            <a href="#overview">
-                                Overview
-                            </a>
-
-                            <a href="#outcomes">
-                                Learning Outcomes
-                            </a>
-
-                            <a href="#faculty">
-                                Faculty
-                            </a>
-
-                            <a href="#outline">
-                                Course Outline
-                            </a>
-
-                            <a href="#lectures">
-                                Lecture Notes
-                            </a>
-
-                            <a href="#assignments">
-                                Assignments
-                            </a>
-
-                            <a href="#quizzes">
-                                Quizzes
-                            </a>
-
-
-                            <a href="#resources">
-                                Additional Resources
-                            </a>
-
-                            <a href="#links">
-                                Useful Links
-                            </a>
-
-                        </div>
-
-
-
-                        <!-- COURSE SUMMARY -->
-
-                        <div class="sidebar-card sidebar-highlight">
-
-                            <span>
-                                
-                            </span>
-
-                            <h3>
-                                Discrete Mathematics for AI
-                            </h3>
-
-                            <p>
-                                
-                            </p>
-
-                            <p>
-                                
-                            </p>
-
-
-                            <a
-                                href="https://mathailab.pk/courses.html"
-                                 target="_blank"
-                                rel="noopener">
-
-                                ← All Courses
-
-                           </a>
-
-                        </div>
-
-
-                    </aside>
-
-
+        <section id="faculty" class="course-section learning-section">
+            <span class="section-label">COURSE INSTRUCTOR</span>
+            <h2>Meet the Instructor</h2>
+            <div class="study-instructor">
+                <img src="hira.png" width="80" height="80" loading="lazy" alt="">
+                <div>
+                    <h3>Dr. Hira Benish</h3>
+                    <p>Associate Professor, Head of Mathematics Department<br>Riphah International University Sahiwal</p>
+                    <div class="study-instructor-links"><a href="https://drhirabenish.github.io/" target="_blank" rel="noopener">Faculty profile</a> <a href="https://github.com/DrHiraBenish" target="_blank" rel="noopener">GitHub profile</a></div>
                 </div>
-
             </div>
-
         </section>
-
-
-
-        <!-- =================================================
-                             COLLABORATION CTA
-        ================================================== -->
-
-        <section class="course-cta">
-
-            <div class="course-container">
-
-
-                <span class="section-label">
-                    Math &amp; AI Lab
-                </span>
-
-
-                <h2>
-                    Want to Collaborate or Share Resources?
-                </h2>
-
-
-                <p>
-                    Faculty members can contribute course
-                    materials, research resources, lectures,
-                    assignments and academic content to the
-                    Math &amp; AI Lab network.
-                </p>
-
-
-                <div class="cta-actions">
-
-
-                    <a
-                        href="https://mathailab.pk/contact.html"
-                        target="_blank"
-                        rel="noopener"
-                        class="cta-secondary">
-
-                        Contact Math &amp; AI Lab
-
-                    </a>
-
-
-                    <a
-                        href="https://github.com/math-ai-lab"
-                        target="_blank"
-                        rel="noopener"
-                        class="cta-secondary">
-
-                        GitHub
-
-                    </a>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-    </main>
-
-
-
-    <!-- =====================================================
-                         FOOTER
-    ====================================================== -->
-
-    <p class="course-note">Independent Faculty Course Resource</p>
-
-
-
-    <!-- =====================================================
-                         JAVASCRIPT
-         Portable — no external JS dependency.
-    ====================================================== -->
-
-    <script>
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            function () {
-
-                const menuToggle =
-                    document.getElementById(
-                        "course-menu-toggle"
-                    );
-
-                const navMenu =
-                    document.getElementById(
-                        "course-nav-menu"
-                    );
-
-
-                if (menuToggle && navMenu) {
-
-                    menuToggle.addEventListener(
-                        "click",
-                        function () {
-
-                            const isOpen =
-                                navMenu.classList.toggle(
-                                    "is-open"
-                                );
-
-                            menuToggle.setAttribute(
-                                "aria-expanded",
-                                isOpen
-                            );
-
-                        }
-                    );
-
-
-                    navMenu
-                        .querySelectorAll("a")
-                        .forEach(function (link) {
-
-                            link.addEventListener(
-                                "click",
-                                function () {
-
-                                    navMenu.classList.remove(
-                                        "is-open"
-                                    );
-
-                                    menuToggle.setAttribute(
-                                        "aria-expanded",
-                                        "false"
-                                    );
-
-                                }
-                            );
-
-                        });
-
-                }
-
-
-                /* =================================================
-                   SMOOTH SCROLL
-                ================================================== */
-
-                document
-                    .querySelectorAll(
-                        'a[href^="#"]:not(.course-jump-links a)'
-                    )
-                    .forEach(function (link) {
-
-                        link.addEventListener(
-                            "click",
-                            function (event) {
-
-                                const targetId =
-                                    this.getAttribute(
-                                        "href"
-                                    );
-
-                                if (
-                                    targetId &&
-                                    targetId !== "#"
-                                ) {
-
-                                    const target =
-                                        document.querySelector(
-                                            targetId
-                                        );
-
-                                    if (target) {
-
-                                        event.preventDefault();
-
-                                        target.scrollIntoView({
-                                            behavior: "smooth",
-                                            block: "start"
-                                        });
-
-                                    }
-
-                                }
-
-                            }
-                        );
-
-                    });
-
-            }
-        );
-
-    </script>
-<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+    </div>
+</main>
+<p class="course-note">Independent Faculty Course Resource</p>
 <footer class="lab-colophon" id="contact">
   <div class="colophon-inner">
     <section class="colophon-invite" aria-labelledby="collab-invitation">
