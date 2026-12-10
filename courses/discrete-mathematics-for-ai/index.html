@@ -70,6 +70,8 @@
   .course-jump-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .75rem 0 1.15rem; }
   .course-jump-links a { display: inline-flex; align-items: center; min-height: 44px; color: #075f63; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
   .current-lesson a:focus-visible, .course-jump-links a:focus-visible { outline: 3px solid #9c4700; outline-offset: 3px; }
+  /* Keep long resource filenames inside their cards on narrow displays. */
+  .resource-information { overflow-wrap: anywhere; }
 </style>
 </head>
 
@@ -441,7 +443,7 @@
                                 <div class="faculty-avatar">
     <img src="hira.png"
          alt="Dr. Hira Benish">
-</div>>
+</div>
 
 
                                 <div class="faculty-information">
@@ -1568,7 +1570,7 @@
                             </span>
 
                             <h3>
-                                Discrete-Structures
+                                Discrete Mathematics for AI
                             </h3>
 
                             <p>
@@ -1747,7 +1749,7 @@
 
                 document
                     .querySelectorAll(
-                        'a[href^="#"]'
+                        'a[href^="#"]:not(.course-jump-links a)'
                     )
                     .forEach(function (link) {
 
