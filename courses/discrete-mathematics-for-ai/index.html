@@ -23,7 +23,7 @@
 
     <meta name="description"
           content="A reasoning-focused course that builds the discrete mathematics foundations needed for algorithms,
-            computing, and intelligent systems through scenarios, proofs, problem solving, and selective Python exploration."
+            computing, and intelligent systems through scenarios, proofs, problem solving, and selective Python exploration.">
     <meta name="keywords"
           content="Discrete structure, Logical Reasoning, Proof Techniques, Combinatorics, Graph Theory, Python">
 
@@ -61,6 +61,16 @@
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "@id": "https://mathailab.pk/courses/discrete-mathematics-for-ai/#course", "url": "https://mathailab.pk/courses/discrete-mathematics-for-ai/", "name": "Discrete Mathematics for AI", "description": "A first-semester course for BS Artificial Intelligence students covering logic, proofs, sets, relations and graphs, with AI scenarios and selected Python examples.", "provider": {"@type": "Organization", "@id": "https://mathailab.pk/#organization", "name": "Math & AI Lab", "url": "https://mathailab.pk/"}}</script>
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+<style>
+  .current-lesson { box-sizing: border-box; margin: 1.25rem 0 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #a7ced0; border-left: 4px solid #087479; border-radius: .85rem; background: #eef8f8; color: #10263f; }
+  .current-lesson p { margin: .35rem 0 .65rem; color: #203349; }
+  .current-lesson h2 { margin: .25rem 0; color: #10263f; font: inherit; font-size: clamp(1.25rem, 3vw, 1.55rem); font-weight: 750; }
+  .current-lesson .lesson-kicker { font-size: .82rem; color: #075f63; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+  .current-lesson a { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; max-width: 100%; padding: .5rem .85rem; border-radius: .5rem; background: #075f63; color: #fff; font-weight: 700; }
+  .course-jump-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .75rem 0 1.15rem; }
+  .course-jump-links a { display: inline-flex; align-items: center; min-height: 44px; color: #075f63; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .current-lesson a:focus-visible, .course-jump-links a:focus-visible { outline: 3px solid #9c4700; outline-offset: 3px; }
+</style>
 </head>
 
 
@@ -196,15 +206,8 @@
                 <!-- COURSE TITLE -->
 
                 <h1>
-                    Discrete Structures for AI
+                    Discrete Mathematics for AI
                 </h1>
-
-
-                <!-- COURSE CODE -->
-
-                <p class="course-code">
-                    
-                </p>
 
 
                 <!-- COURSE INTRODUCTION -->
@@ -217,6 +220,19 @@
                     The emphasis is on understanding, problem solving, and connecting mathematical thinking with practical system design.
                 </p>
 
+
+                <section class="current-lesson" aria-labelledby="current-lesson-title">
+                    <p class="lesson-kicker">Start here · Current lesson</p>
+                    <h2 id="current-lesson-title">Number Theory: sharing fairly and spotting errors</h2>
+                    <p>Use GCD to split supplies into identical kits, then use remainders to see what a simple error check can miss.</p>
+                    <a class="current-lesson-button" href="lectures/lecture-07.html#lesson-path">Start the Number Theory module</a>
+                </section>
+
+                <nav class="course-jump-links" aria-label="Quick access to course materials">
+                    <a href="#lectures">Lecture Notes</a>
+                    <a href="#assignments">Assignments</a>
+                    <a href="#quizzes">Quizzes</a>
+                </nav>
 
                 <!-- =================================================
                              COURSE META
@@ -263,18 +279,6 @@
 
                     </div>
 
-
-                    <div class="meta-card">
-
-                        <span>
-                            Course Code
-                        </span>
-
-                        <strong>
-                            
-                        </strong>
-
-                    </div>
 
 
                 </div>

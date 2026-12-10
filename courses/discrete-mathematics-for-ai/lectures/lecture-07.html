@@ -160,6 +160,27 @@
     .weekday.active { color: white; background: var(--violet); border-color: var(--violet); }
     .euclid-steps { min-height: 2rem; padding-left: 1.5rem; font-family: "DejaVu Sans", Georgia, serif; font-weight: 700; }
     @media (max-width: 650px) { .weekday-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    /* Week 7 guided lesson path */
+    .lesson-path { box-sizing: border-box; max-width: 1220px; margin: 1.5rem auto 0; padding: 0 1.25rem; }
+    .lesson-path .chapter { background: linear-gradient(130deg, #eef8f8, #fff 52%, #f3f1fa); margin: 0; }
+    .lesson-path h2 { margin-bottom: .5rem; }
+    .lesson-path .lesson-step-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .85rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+    .lesson-path .lesson-step { min-width: 0; padding: 1rem; border: 1px solid #c4dce0; border-radius: .75rem; background: #fff; }
+    .lesson-path h3 { color: var(--navy); margin: 0 0 .35rem; font-size: 1.1rem; }
+    .lesson-step .step-number { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; margin-right: .35rem; border-radius: 50%; background: #075f63; color: #fff; font-size: .84em; }
+    .lesson-step p { margin: .35rem 0; }
+    .lesson-step ul { padding-left: 1.15rem; margin: .3rem 0; }
+    .lesson-step li + li { margin-top: .4rem; }
+    .lesson-step a, .lesson-skip { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; max-width: 100%; color: #075f63; font-weight: 700; }
+    .lesson-step [hidden] { display: none; }
+    .video-activity { display: block; font-size: .84rem; color: var(--muted); }
+    .lesson-step time { display: block; color: var(--muted); font-size: .86rem; }
+    .lesson-skip { justify-self: start; color: #fff; background: #ffffff14; padding: .45rem .8rem; border: 1px solid #8be1d9; border-radius: .5rem; font-size: .94rem; }
+    .lesson-check summary { box-sizing: border-box; min-height: 44px; align-content: center; }
+    .lesson-check summary:focus-visible { outline: 3px solid #9c4700; outline-offset: 3px; }
+    .lesson-check details { margin-top: .5rem; }
+    @media screen { .cover { min-height: auto; padding-block: clamp(2.25rem, 6vw, 4.5rem); } }
+    @media (max-width: 650px) { .lesson-path .lesson-step-list { grid-template-columns: minmax(0, 1fr); } }
   </style>
 <link rel="canonical" href="https://mathailab.pk/courses/discrete-mathematics-for-ai/lectures/lecture-07.html">
 <meta property="og:type" content="website">
@@ -184,9 +205,59 @@
     <h1>Discrete Mathematics for BSAI</h1>
     <h2>Introductory Number Theory and Midterm Synthesis</h2>
     <p class="meta"><strong>Dr. Hira Benish</strong><br>Associate Professor &amp; HoD, Mathematics<br>Math &amp; AI Lab, <strong>Mathematics Behind AI</strong></p>
+    <a class="lesson-skip screen-only" href="#lesson-path">Go to Watch → Read → Try → Check</a>
   </header>
   <div class="toolbar">
     <div class="toolbar-inner"><strong>Week 7 · Dr. Hira Benish</strong><span><a href="#opening">Begin reading</a> &nbsp; <button type="button" id="print-button">Print / save as PDF</button></span></div>
+  </div>
+  <div class="lesson-path screen-only">
+    <section class="chapter" id="lesson-path" aria-labelledby="lesson-path-title">
+      <span class="core">Start here · Week 7</span>
+      <h2 id="lesson-path-title">Number Theory: from fair shares to error checks</h2>
+      <p>First use the greatest common divisor (GCD) to make identical kits. Then use remainders to follow a repeating cycle and see which mistakes a simple check can miss. The notes and activities are available now.</p>
+      <ol class="lesson-step-list">
+        <li class="lesson-step">
+          <h3><span class="step-number">1</span>Watch</h3>
+          <ul>
+            <li><strong>GCD and fair sharing</strong>
+              <time datetime="2026-12-11T12:00:00+05:00">Dec 11, 2026 · 12 noon PKT (scheduled)</time>
+              <a hidden data-video-release="2026-12-11T12:00:00+05:00" href="https://www.youtube.com/watch?v=p5tUxzJ8t14">Open the GCD video on YouTube</a>
+              <span class="video-activity">Pair with <strong>Pack It Fairly</strong>.</span>
+            </li>
+            <li><strong>Remainders and error checks</strong>
+              <time datetime="2026-12-11T18:00:00+05:00">Dec 11, 2026 · 6 pm PKT (scheduled)</time>
+              <a hidden data-video-release="2026-12-11T18:00:00+05:00" href="https://www.youtube.com/watch?v=ZH5PY-dMhAc">Open the remainders video on YouTube</a>
+              <span class="video-activity">Pair with <strong>Catch the Typo</strong>.</span>
+            </li>
+          </ul>
+          <noscript><p>Direct video links are shown here after their scheduled times when JavaScript is enabled. You can still open the <a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a>.</p></noscript>
+        </li>
+        <li class="lesson-step">
+          <h3><span class="step-number">2</span>Read</h3>
+          <p>See why the number of identical kits must divide both totals, and why whole cycles leave only a remainder.</p>
+          <ul>
+            <li><a href="#gcd">GCD and the Euclidean algorithm</a></li>
+            <li><a href="#remainders">Remainders and the seven-day cycle</a></li>
+          </ul>
+        </li>
+        <li class="lesson-step">
+          <h3><span class="step-number">3</span>Try</h3>
+          <p>Make a prediction in each mini lab before checking the result.</p>
+          <ul>
+            <li><a href="/number-theory-arcade.html#pack">Pack It Fairly</a>: change the totals and compare the number of kits.</li>
+            <li><a href="/number-theory-arcade.html#scan">Catch the Typo</a>: change one digit, then swap two digits and compare.</li>
+          </ul>
+        </li>
+        <li class="lesson-step">
+          <h3><span class="step-number">4</span>Check</h3>
+          <p>Explain the reason behind each result, then reveal the answers.</p>
+          <ul>
+            <li><a href="#lesson-self-check">Try the three-question self-check</a></li>
+            <li><a href="#opening">Read the full Week 7 notes</a></li>
+          </ul>
+        </li>
+      </ol>
+    </section>
   </div>
   <div class="layout">
     <nav class="toc" aria-label="Chapter contents">
@@ -202,6 +273,7 @@
       <a href="#congruence">09 Congruence</a>
       <a href="#activity">10 Number Detective</a>
       <a href="#check-code">11 Toy check code</a>
+      <a href="#lesson-self-check">Quick self-check</a>
       <a href="#python">12 Optional Colab</a>
       <a href="#synthesis">13 Midterm synthesis</a>
       <a href="#diagnostic">14 Diagnostic</a>
@@ -360,6 +432,26 @@
         <p>If a form receives <span class="formula">342-3</span>, the check fails under this rule. But a matching check digit does not guarantee a correct or authentic message: <span class="formula">347-4</span> also passes because <span class="formula">3+4+7=14</span> and <span class="formula">14 mod 5=4</span>. This small rule demonstrates remainders; it is not a secure authentication method.</p>
       </section>
 
+      <!-- Quick self-check -->
+      <section class="chapter lesson-check screen-only" id="lesson-self-check" aria-labelledby="lesson-self-check-title">
+        <h2 id="lesson-self-check-title">Quick self-check</h2>
+        <p>Try all three before opening the answers. A short explanation matters more than a number on its own.</p>
+        <ol>
+          <li>
+            <p>You have 42 pencils and 30 erasers. What is the greatest number of identical kits you can make with no leftovers? What goes in each kit?</p>
+            <details><summary>Reveal answer 1: fair sharing</summary><p><strong>6 kits, each with 7 pencils and 5 erasers.</strong> The number of kits must divide both 42 and 30. Since <span class="formula">gcd(42, 30) = 6</span>, six is the largest number that works. Divide each total by six to find what goes in one kit.</p></details>
+          </li>
+          <li>
+            <p>Let Monday be day 0. What day is it 29 days later?</p>
+            <details><summary>Reveal answer 2: the weekly cycle</summary><p><strong>Tuesday.</strong> Since <span class="formula">29 = 4 × 7 + 1</span>, <span class="formula">29 mod 7 = 1</span>. Four full weeks bring you back to Monday; the one extra day takes you to Tuesday.</p></details>
+          </li>
+          <li>
+            <p>A toy checker adds a code's digits and takes the sum mod 10. Will it notice if you swap the 2 and the 7 in 274?</p>
+            <details><summary>Reveal answer 3: the missed swap</summary><p><strong>No.</strong> Both 274 and 724 have digit sum 13 and remainder 3. Swapping digits changes their positions, not their sum. A plain digit-sum check therefore cannot detect a swap.</p></details>
+          </li>
+        </ol>
+      </section>
+
       <!-- Python Exploration -->
       <section class="chapter" id="python">
         <h2>12 · Optional Colab Verification</h2>
@@ -476,6 +568,14 @@ print(gcd(84, 30))</code></pre>
     </main>
   </div>
 
+  <script>
+    (() => {
+      const now = Date.now();
+      for (const link of document.querySelectorAll("[data-video-release]")) {
+        link.hidden = now < Date.parse(link.dataset.videoRelease);
+      }
+    })();
+  </script>
   <script>
     "use strict";
 
