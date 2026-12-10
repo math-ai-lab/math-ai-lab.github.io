@@ -158,6 +158,7 @@
 <meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+<link rel="stylesheet" href="lesson-guide.css?v=1">
 </head>
 <body><nav aria-label="Course navigation" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="../">← Discrete Mathematics for AI</a></nav>
   <header class="cover">
@@ -165,9 +166,22 @@
     <h1>Discrete Mathematics for BSAI</h1>
     <h2>Recurrence Relations and Recursive Functions</h2>
     <p class="meta"><strong>Dr. Hira Benish</strong><br>Associate Professor &amp; HoD, Mathematics<br>Math &amp; AI Lab, <strong>Mathematics Behind AI</strong></p>
+  <a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a>
   </header>
   <div class="toolbar">
     <div class="toolbar-inner"><strong>Week 10 · Dr. Hira Benish</strong><span><a href="#opening">Begin reading</a> &nbsp; <button type="button" id="print-button">Print / save as PDF</button></span></div>
+  </div>
+  <div class="lesson-guide">
+    <section class="chapter lesson-start-panel" id="lesson-guide" aria-labelledby="lesson-guide-title">
+      <span class="lesson-guide-eyebrow">Start here · Week 10</span>
+      <h2 id="lesson-guide-title">Read → Try → Check</h2>
+      <p class="lesson-guide-scenario">A help desk starts with a backlog. A fixed update tells you tomorrow’s backlog from today’s, but you still need a starting point.</p>
+      <ol role="list" class="lesson-guide-steps lesson-guide-three">
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Read</h3><ul><li><a href="#initial">Identify what the initial condition fixes</a></li><li><a href="#explicit">Compare next-step rules and direct formulas</a></li></ul></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Try</h3><p>Change the starting value while leaving the recurrence rule unchanged. Watch what happens to later terms.</p><a href="#activity">Step through Pass the Value</a></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Check</h3><p>Answer two quick questions, then open the explanations.</p><ul><li><a href="#lesson-quick-check">Open the quick self-check</a></li><li><a href="#opening">Read the full notes</a></li></ul></li>
+      </ol>
+    </section>
   </div>
   <div class="layout">
     <nav class="toc" aria-label="Chapter contents">
@@ -189,6 +203,8 @@
       <a href="#map">15 Concept map</a>
       <a href="#next">16 Looking ahead</a>
       <a href="#solutions">Selected solutions</a>
+    
+      <a class="lesson-guide-toc" href="#lesson-quick-check">Quick self-check</a>
     </nav>
     <main>
       <!-- Opening Scenario -->
@@ -375,6 +391,15 @@ print(backlog(3))</code></pre>
       </section>
 
       <!-- Practice -->
+      <section class="chapter lesson-guide-check" id="lesson-quick-check" aria-labelledby="lesson-quick-check-title">
+        <h2 id="lesson-quick-check-title">Quick self-check</h2>
+        <p>Make a prediction, then reveal the answer and compare the reasons.</p>
+        <ol>
+          <li><p class="lesson-check-prompt">Suppose a₀ = 4 and aₙ₊₁ = aₙ + 3. What is a₃, and how many updates did you use?</p><details><summary>Reveal answer 1</summary><p>a₃ = 13. Starting at a₀, apply the update three times: 4 → 7 → 10 → 13.</p></details></li>
+          <li><p class="lesson-check-prompt">Two sequences follow bₙ₊₁ = 2bₙ. One starts at 1 and the other at 3. Must their second updates give the same value?</p><details><summary>Reveal answer 2</summary><p>No. After two updates the values are 4 and 12. The recurrence supplies the step, not the initial condition.</p></details></li>
+        </ol>
+      </section>
+
       <section class="chapter" id="practice">
         <h2>12 · Practice</h2>
         <p>Show the starting value and at least two intermediate terms. Selected solutions follow at the end.</p>

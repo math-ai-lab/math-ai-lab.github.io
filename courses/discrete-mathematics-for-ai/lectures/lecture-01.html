@@ -30,6 +30,7 @@
 <meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+<link rel="stylesheet" href="lesson-guide.css?v=1">
 </head>
 <body><nav aria-label="Course navigation" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="../">← Discrete Mathematics for AI</a></nav>
 <header class="cover">
@@ -38,11 +39,27 @@
  <h2>Mathematical Reasoning and Propositional Logic</h2>
  <p class="meta"><strong>Dr. Hira Benish</strong><br>Associate Professor &amp; HoD, Mathematics<br>Mathematics Behind AI</p>
  <p class="lab">Math &amp; AI Lab</p>
-</header>
+<a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a>
+  </header>
 <div class="toolbar"><div class="toolbar-inner"><strong>Week 1 · Dr. Hira Benish</strong><span><a href="#opening">Begin reading</a> &nbsp; <button type="button" onclick="window.print()">Print / save as PDF</button></span></div></div>
-<div class="layout">
+<div class="lesson-guide">
+    <section class="chapter lesson-start-panel" id="lesson-guide" aria-labelledby="lesson-guide-title">
+      <span class="lesson-guide-eyebrow">Start here · Week 1</span>
+      <h2 id="lesson-guide-title">Watch → Read → Try → Check</h2>
+      <p class="lesson-guide-scenario">An access gate opens only when a badge is valid and the room is available. Can you turn that rule into a statement a computer can test?</p>
+      <ol role="list" class="lesson-guide-steps">
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Watch</h3><ul><li><a href="https://www.youtube.com/watch?v=2JASBUCw1qE">Propositional Logic: NOT, AND &amp; OR on YouTube</a></li><li><a href="https://www.youtube.com/watch?v=Ss31hhlRKMk">Implication &amp; Truth Tables on YouTube</a></li></ul></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><ul><li><a href="#definitions">Review propositions and connectives</a></li><li><a href="#worked">Follow the worked truth-table examples</a></li></ul></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><p>Change one input at a time. Predict the result before you test it.</p><a href="#activity">Use the Logic Playground</a></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><p>Answer two quick questions, then open the explanations.</p><ul><li><a href="#lesson-quick-check">Open the quick self-check</a></li><li><a href="#opening">Read the full notes</a></li></ul></li>
+      </ol>
+    </section>
+  </div>
+  <div class="layout">
 <nav class="toc" aria-label="Chapter contents"><h2>Contents</h2>
-<a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Concepts</a><a href="#definitions">06 Definitions</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real systems</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python exploration</a><a href="#activity">12 Logic Playground</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistakes</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav>
+<a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Concepts</a><a href="#definitions">06 Definitions</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real systems</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python exploration</a><a href="#activity">12 Logic Playground</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistakes</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a>
+      <a class="lesson-guide-toc" href="#lesson-quick-check">Quick self-check</a>
+    </nav>
 <main>
 <section class="chapter" id="opening"><h2>01 · Opening Scenario</h2>
 <p class="lead">You enter a campus study room. A lamp is controlled by a motion sensor. The posted rule says: <strong>“If motion is detected, the lamp turns on.”</strong> You walk in and see the lamp on. Can you conclude that motion was detected?</p>
@@ -143,7 +160,16 @@ print((not p) or q)</code></pre><p><strong>After running — explain:</strong> T
 <section class="chapter" id="mistakes"><h2>14 · Common Mistakes</h2>
 <div class="table-wrap"><table><thead><tr><th>Misstep</th><th>Correction</th></tr></thead><tbody><tr><td>“I do not know whether it is true, so it is not a proposition.”</td><td>Unknown to you is different from having no truth value.</td></tr><tr><td>Reading <span class="formula">P ∨ Q</span> as “one but not both.”</td><td>Logical <span class="formula">∨</span> is true if both are true.</td></tr><tr><td>Reading <span class="formula">P → Q</span> as <span class="formula">Q → P</span>.</td><td>Write the premise first, then the conclusion; test the converse separately.</td></tr><tr><td>Calling the false-premise rows violations.</td><td>The conditional puts a requirement on Q only when P is true.</td></tr><tr><td>Equating a working truth table with a working real sensor.</td><td>A logical model assumes the stated input values; hardware observations can be inaccurate.</td></tr></tbody></table></div>
 </section>
-<section class="chapter" id="practice"><h2>15 · Practice Problems</h2>
+<section class="chapter lesson-guide-check" id="lesson-quick-check" aria-labelledby="lesson-quick-check-title">
+        <h2 id="lesson-quick-check-title">Quick self-check</h2>
+        <p>Make a prediction, then reveal the answer and compare the reasons.</p>
+        <ol>
+          <li><p class="lesson-check-prompt">Let P mean “the badge is valid,” and let Q mean “the room is available.” If P is true and Q is false, does P ∧ Q open the gate?</p><details><summary>Reveal answer 1</summary><p>No. A conjunction is true only when both statements are true. The unavailable room makes P ∧ Q false.</p></details></li>
+          <li><p class="lesson-check-prompt">Rewrite “It is not the case that both P and Q are true.” Does your rewrite say at least one fails, or that both fail?</p><details><summary>Reveal answer 2</summary><p>The rewrite is ¬P ∨ ¬Q. At least one condition fails. Both may fail, but that is not required.</p></details></li>
+        </ol>
+      </section>
+
+      <section class="chapter" id="practice"><h2>15 · Practice Problems</h2>
 <p>Do Problems 1–5 by hand. Problems 6–8 extend the ideas. Use Colab only <em>after</em> you can explain an answer.</p>
 <ol><li>Classify: “12 is divisible by 3”; “Find the nearest room”; “Is the server on?”; “The campus bus departed at 8:00 today.”</li><li>Let <span class="formula">P</span> mean “it is raining.” Write <span class="formula">¬P</span> in words. Does <span class="formula">¬P</span> mean “it will never rain”?</li><li>If <span class="formula">P=T, Q=F</span>, determine <span class="formula">¬P</span>, <span class="formula">P ∧ Q</span>, <span class="formula">P ∨ Q</span>, and <span class="formula">P → Q</span>.</li><li>A notification is sent when an assignment is submitted <em>and</em> notifications are enabled. Choose two propositions and write the condition symbolically.</li><li>Write the complete truth table for <span class="formula">¬P ∧ Q</span>. Show the intermediate <span class="formula">¬P</span> column.</li><li>An entry gate rule says: “If an authorized card is scanned, the green light appears.” The green light appears. What can you conclude from this rule alone? Give a possible alternative cause.</li><li>Let <span class="formula">P</span> mean “a route exists,” <span class="formula">Q</span> mean “the device has power.” Translate “a route exists and the device has power” and “a route exists or the device has power.” Compare their truth values when <span class="formula">P=F, Q=T</span>.</li><li>Write one compound proposition about a classroom rule and explain what each letter represents. Identify one observation that would make your rule false.</li></ol>
 <details><summary>Check selected solutions</summary><p>1. Propositions: first and fourth; command and question are not. 2. “It is not raining” at the stated time; no claim about all future times. 3. F, F, T, F. 4. If S=submitted and N=enabled, S ∧ N. 5. For (T,T),(T,F),(F,T),(F,F), the column ¬P∧Q is F,F,T,F. 6. The green light alone does not establish that a card was scanned; a maintenance test could also activate it. 7. P∧Q and P∨Q; values F and T.</p></details>

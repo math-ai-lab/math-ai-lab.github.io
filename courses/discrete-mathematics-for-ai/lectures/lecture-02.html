@@ -133,6 +133,7 @@
 <meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+<link rel="stylesheet" href="lesson-guide.css?v=1">
 </head>
 <body><nav aria-label="Course navigation" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="../">← Discrete Mathematics for AI</a></nav>
   <header class="cover">
@@ -140,8 +141,22 @@
     <h1>Discrete Mathematics for BSAI</h1>
     <h2>Predicate Logic and System Reasoning</h2>
     <p class="meta"><strong>Dr. Hira Benish</strong><br>Associate Professor &amp; HoD, Mathematics<br>Math &amp; AI Lab, <strong>Mathematics Behind AI</strong></p>
+  <a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a>
   </header>
   <div class="toolbar"><div class="toolbar-inner"><strong>Week 2 · Dr. Hira Benish</strong><span><a href="#opening">Begin reading</a> &nbsp; <button type="button" id="print-button">Print / save as PDF</button></span></div></div>
+  <div class="lesson-guide">
+    <section class="chapter lesson-start-panel" id="lesson-guide" aria-labelledby="lesson-guide-title">
+      <span class="lesson-guide-eyebrow">Start here · Week 2</span>
+      <h2 id="lesson-guide-title">Watch → Read → Try → Check</h2>
+      <p class="lesson-guide-scenario">A teacher wants to know whether every student submitted a file. One missing submission can settle the question, even in a class of a hundred.</p>
+      <ol role="list" class="lesson-guide-steps">
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Watch</h3><ul><li><a href="https://www.youtube.com/watch?v=yu5OH6Gz5YU">Predicates &amp; Quantifiers on YouTube</a></li><li><a href="https://www.youtube.com/watch?v=GNcveUTuTm4">Rules of Inference on YouTube</a></li></ul></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><ul><li><a href="#quantifiers">Compare “every” with “at least one”</a></li><li><a href="#negation">Read how quantifiers change under negation</a></li></ul></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><p>Decide whether a conclusion follows from the stated facts, rather than whether it seems plausible.</p><a href="#detective">Run the Inference Detective</a></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><p>Answer two quick questions, then open the explanations.</p><ul><li><a href="#lesson-quick-check">Open the quick self-check</a></li><li><a href="#opening">Read the full notes</a></li></ul></li>
+      </ol>
+    </section>
+  </div>
   <div class="layout">
     <nav class="toc" aria-label="Chapter contents">
       <h2>Contents</h2>
@@ -151,6 +166,8 @@
       <a href="#case-study">10 Major case study</a><a href="#python">11 Python exploration</a><a href="#practice">12 Practice</a>
       <a href="#mistakes">13 Common mistakes</a><a href="#summary">14 Summary</a><a href="#map">15 Concept map</a>
       <a href="#terms">16 Key terms</a><a href="#next">17 What comes next</a><a href="#solutions">Selected solutions</a>
+    
+      <a class="lesson-guide-toc" href="#lesson-quick-check">Quick self-check</a>
     </nav>
     <main>
       <!-- Opening Scenario -->
@@ -299,6 +316,15 @@ else:
       </section>
 
       <!-- Practice -->
+      <section class="chapter lesson-guide-check" id="lesson-quick-check" aria-labelledby="lesson-quick-check-title">
+        <h2 id="lesson-quick-check-title">Quick self-check</h2>
+        <p>Make a prediction, then reveal the answer and compare the reasons.</p>
+        <ol>
+          <li><p class="lesson-check-prompt">How would you deny “Every enrolled student submitted a file” without claiming that nobody submitted?</p><details><summary>Reveal answer 1</summary><p>At least one enrolled student did not submit a file. One counterexample is enough to make a claim about everyone false.</p></details></li>
+          <li><p class="lesson-check-prompt">Every submitted file was scanned. A particular file was scanned. Must it have been submitted?</p><details><summary>Reveal answer 2</summary><p>No. The rule goes from submitted to scanned, not the other way. A draft could also have been scanned.</p></details></li>
+        </ol>
+      </section>
+
       <section class="chapter" id="practice">
         <h2>12 · Check Your Understanding and Practice</h2>
         <p>Try 1–5 independently. Questions 6–7 extend the reasoning. Use the selected solutions at the end only after recording a prediction and an explanation.</p>

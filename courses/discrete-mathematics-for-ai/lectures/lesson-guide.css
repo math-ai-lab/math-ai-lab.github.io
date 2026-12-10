@@ -1,0 +1,31 @@
+/* Guided entry and quick checks for the Discrete Mathematics for AI lecture notes. */
+.lesson-guide { box-sizing: border-box; max-width: 1220px; margin: 1.4rem auto 0; padding-inline: 1.25rem; }
+.lesson-guide .lesson-start-panel { background: linear-gradient(135deg,#edf8f7,#fff 55%,#f3f0fb); margin: 0; }
+.lesson-guide .lesson-guide-eyebrow { display: inline-block; margin: 0 0 .6rem; color: #075f63; font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; }
+.lesson-guide .lesson-start-panel h2 { margin-bottom: .6rem; }
+.lesson-guide-scenario { max-width: 70ch; }
+.lesson-guide-steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.lesson-guide-steps.lesson-guide-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.lesson-guide-steps .lesson-guide-step { min-width: 0; padding: .85rem .95rem; border: 1px solid #c4dce0; border-radius: .7rem; background: #fff; }
+.lesson-guide-step h3 { color: #10263f; font-size: 1.1rem; margin: 0 0 .35rem; }
+.lesson-guide-step-number { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; margin-right: .35rem; border-radius: 50%; background: #075f63; color: #fff; font-size: .85em; }
+.lesson-guide-step p { margin: .25rem 0 .45rem; }
+.lesson-guide-step ul { margin: 0; padding-left: 1.1rem; }
+.lesson-guide-step a { display: inline-flex; min-height: 44px; align-items: center; color: #075f63; font-weight: 700; overflow-wrap: anywhere; }
+.lesson-guide-cover-link { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; padding: .4rem .75rem; margin-top: .4rem; background: #ffffff14; color: #fff; border: 1px solid #8be1d9; border-radius: .5rem; font-size: .95rem; font-weight: 700; }
+.lesson-guide-cover-link:focus-visible, .lesson-guide-step a:focus-visible, .lesson-guide-check summary:focus-visible { outline: 3px solid #a55300; outline-offset: 3px; }
+.lesson-guide-cover-link:focus-visible { outline-color: #a6eee5; }
+.lesson-guide-check .lesson-check-prompt { font-weight: 650; margin-bottom: .35rem; }
+.lesson-guide-check details { margin-top: .4rem; }
+.lesson-guide-check summary { box-sizing: border-box; min-height: 44px; align-content: center; }
+#lesson-guide, #lesson-quick-check { scroll-margin-top: 5.8rem; }
+@media screen { .cover { min-height: auto; padding-block: clamp(2.25rem,6vw,4.5rem); } }
+@media screen and (max-width:700px) {
+  .layout main { overflow-wrap: anywhere; }
+  .layout main .formula { white-space: normal; overflow-wrap: anywhere; }
+  .layout main .mathline .formula { white-space: nowrap; overflow-wrap: normal; }
+  .lesson-guide-steps, .lesson-guide-steps.lesson-guide-three { grid-template-columns: minmax(0,1fr); }
+}
+@media print {
+  .lesson-guide, .lesson-guide-cover-link, .lesson-guide-check { display: none !important; }
+}

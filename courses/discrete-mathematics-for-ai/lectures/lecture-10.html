@@ -154,6 +154,7 @@
 <meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+<link rel="stylesheet" href="lesson-guide.css?v=1">
 </head>
 <body><nav aria-label="Course navigation" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="../">← Discrete Mathematics for AI</a></nav>
   <header class="cover">
@@ -161,9 +162,22 @@
     <h1>Discrete Mathematics for BSAI</h1>
     <h2>Counting Foundations and Permutations I</h2>
     <p class="meta"><strong>Dr. Hira Benish</strong><br>Associate Professor &amp; HoD, Mathematics<br>Math &amp; AI Lab, <strong>Mathematics Behind AI</strong></p>
+  <a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a>
   </header>
   <div class="toolbar">
     <div class="toolbar-inner"><strong>Week 11 · Dr. Hira Benish</strong><span><a href="#opening">Begin reading</a> &nbsp; <button type="button" id="print-button">Print / save as PDF</button></span></div>
+  </div>
+  <div class="lesson-guide">
+    <section class="chapter lesson-start-panel" id="lesson-guide" aria-labelledby="lesson-guide-title">
+      <span class="lesson-guide-eyebrow">Start here · Week 11</span>
+      <h2 id="lesson-guide-title">Read → Try → Check</h2>
+      <p class="lesson-guide-scenario">A club offers several application routes. Some people qualify through both routes, so adding the two route counts can overstate the number of applicants.</p>
+      <ol role="list" class="lesson-guide-steps lesson-guide-three">
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Read</h3><ul><li><a href="#stages">Count choices made in stages</a></li><li><a href="#overlap">Correct double-counting for two groups</a></li></ul></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Try</h3><p>Name the structure first: separate cases, successive stages, or overlapping groups.</p><a href="#activity">Use Counting Detective</a></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Check</h3><p>Answer two quick questions, then open the explanations.</p><ul><li><a href="#lesson-quick-check">Open the quick self-check</a></li><li><a href="#opening">Read the full notes</a></li></ul></li>
+      </ol>
+    </section>
   </div>
   <div class="layout">
     <nav class="toc" aria-label="Chapter contents">
@@ -186,6 +200,8 @@
       <a href="#map">16 Concept map</a>
       <a href="#next">17 Looking ahead</a>
       <a href="#solutions">Selected solutions</a>
+    
+      <a class="lesson-guide-toc" href="#lesson-quick-check">Quick self-check</a>
     </nav>
     <main>
       <!-- Opening Scenario -->
@@ -374,6 +390,15 @@ for first in cards:
       </section>
 
       <!-- Practice and Assessment -->
+      <section class="chapter lesson-guide-check" id="lesson-quick-check" aria-labelledby="lesson-quick-check-title">
+        <h2 id="lesson-quick-check-title">Quick self-check</h2>
+        <p>Make a prediction, then reveal the answer and compare the reasons.</p>
+        <ol>
+          <li><p class="lesson-check-prompt">A workshop offers 3 topics and 4 time slots. Every topic can run in every slot. How many topic-and-slot choices are there?</p><details><summary>Reveal answer 1</summary><p>12. Each of the 3 topic choices can pair with each of the 4 slots, so multiply 3 × 4.</p></details></li>
+          <li><p class="lesson-check-prompt">There are 12 students on one interest list and 9 on another. Four are on both. How many distinct students are listed?</p><details><summary>Reveal answer 2</summary><p>17. Adding 12 + 9 counts four people twice. Subtract the overlap once: 12 + 9 − 4 = 17.</p></details></li>
+        </ol>
+      </section>
+
       <section class="chapter" id="practice">
         <h2>13 · Practice and Short Counting-Method Quiz</h2>
         <p>For each problem, state what one complete outcome is. Show a short reason, not only an arithmetic expression.</p>

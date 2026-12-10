@@ -150,6 +150,7 @@
 <meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+<link rel="stylesheet" href="lesson-guide.css?v=1">
 </head>
 <body><nav aria-label="Course navigation" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="../">← Discrete Mathematics for AI</a></nav>
 <header class="cover">
@@ -157,11 +158,27 @@
   <h1>Discrete Mathematics for BSAI</h1>
   <h2>Mathematical Induction</h2>
   <p class="meta"><strong>Dr. Hira Benish</strong><br>Associate Professor &amp; HoD, Mathematics<br>Math &amp; AI Lab, <strong>Mathematics Behind AI</strong></p>
-</header>
+<a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a>
+  </header>
 <div class="toolbar"><div class="toolbar-inner"><strong>Week 4 · Dr. Hira Benish</strong><span><a href="#opening">Begin reading</a> &nbsp; <button id="print-button" type="button">Print / save as PDF</button></span></div></div>
-<div class="layout">
+<div class="lesson-guide">
+    <section class="chapter lesson-start-panel" id="lesson-guide" aria-labelledby="lesson-guide-title">
+      <span class="lesson-guide-eyebrow">Start here · Week 4</span>
+      <h2 id="lesson-guide-title">Watch → Read → Try → Check</h2>
+      <p class="lesson-guide-scenario">A display adds 2n − 1 tiles in its nth round. Testing a few rounds suggests a square. What would prove the rule keeps working?</p>
+      <ol role="list" class="lesson-guide-steps">
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Watch</h3><ul><li><a href="https://www.youtube.com/watch?v=fxS4w6RbAhk">Mathematical Induction on YouTube</a></li></ul></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><ul><li><a href="#structure">Review the base case, hypothesis and step</a></li><li><a href="#proof">Follow the complete odd-tile proof</a></li></ul></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><p>Identify exactly where the hypothesis is used. Do not use the n = k + 1 conclusion as an assumption.</p><a href="#activity">Work through the Induction Builder</a></li>
+        <li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><p>Answer two quick questions, then open the explanations.</p><ul><li><a href="#lesson-quick-check">Open the quick self-check</a></li><li><a href="#opening">Read the full notes</a></li></ul></li>
+      </ol>
+    </section>
+  </div>
+  <div class="layout">
 <nav class="toc" aria-label="Chapter contents"><h2>Contents</h2>
-<a href="#opening">01 Opening scenario</a><a href="#objectives">02 Objectives</a><a href="#pattern">03 Growing pattern</a><a href="#domino">04 Domino idea</a><a href="#structure">05 Formal structure</a><a href="#proof">06 Guided proof</a><a href="#second">07 A second sum</a><a href="#flawed">08 Flawed proof</a><a href="#activity">09 Induction Builder</a><a href="#systems">10 Real system</a><a href="#python">11 Optional Colab</a><a href="#practice">12 Practice</a><a href="#mistakes">13 Mistakes</a><a href="#summary">14 Summary</a><a href="#map">15 Concept map</a><a href="#terms">16 Terms</a><a href="#next">17 Next week</a><a href="#solutions">Solutions</a></nav>
+<a href="#opening">01 Opening scenario</a><a href="#objectives">02 Objectives</a><a href="#pattern">03 Growing pattern</a><a href="#domino">04 Domino idea</a><a href="#structure">05 Formal structure</a><a href="#proof">06 Guided proof</a><a href="#second">07 A second sum</a><a href="#flawed">08 Flawed proof</a><a href="#activity">09 Induction Builder</a><a href="#systems">10 Real system</a><a href="#python">11 Optional Colab</a><a href="#practice">12 Practice</a><a href="#mistakes">13 Mistakes</a><a href="#summary">14 Summary</a><a href="#map">15 Concept map</a><a href="#terms">16 Terms</a><a href="#next">17 Next week</a><a href="#solutions">Solutions</a>
+      <a class="lesson-guide-toc" href="#lesson-quick-check">Quick self-check</a>
+    </nav>
 <main>
 <!-- Opening Scenario -->
 <section class="chapter" id="opening"><h2>01 · Opening Scenario: A Growing Digital Mosaic</h2>
@@ -234,7 +251,16 @@ print(3, 1+3+5, 3*3)
 print(4, 1+3+5+7, 4*4)</code></pre>
 <p>The table checks four cases. It helps catch an arithmetic mistake, but it cannot replace the proof of the step for arbitrary <span class="formula">k</span>. No code is required for the induction proof.</p></section>
 <!-- Practice -->
-<section class="chapter" id="practice"><h2>12 · Practice</h2><p>Try these before reading the selected solutions.</p>
+<section class="chapter lesson-guide-check" id="lesson-quick-check" aria-labelledby="lesson-quick-check-title">
+        <h2 id="lesson-quick-check-title">Quick self-check</h2>
+        <p>Make a prediction, then reveal the answer and compare the reasons.</p>
+        <ol>
+          <li><p class="lesson-check-prompt">The first four rounds add 1, 3, 5 and 7 tiles. Do 16 tiles by round four prove that the total is n² for all positive integers n?</p><details><summary>Reveal answer 1</summary><p>No. It checks one case. For induction, prove the starting case and show that the result at k gives the result at k + 1.</p></details></li>
+          <li><p class="lesson-check-prompt">Assume the first k odd numbers sum to k². What must you add next, and why does the result equal (k + 1)²?</p><details><summary>Reveal answer 2</summary><p>Add the next odd number, 2k + 1. Then k² + 2k + 1 = (k + 1)², which proves the next step under the induction hypothesis.</p></details></li>
+        </ol>
+      </section>
+
+      <section class="chapter" id="practice"><h2>12 · Practice</h2><p>Try these before reading the selected solutions.</p>
 <ol><li>For a Stage 6 square, how many tiles must be added to make Stage 7? Explain why the answer is not 14.</li>
 <li>For <span class="formula">P(n): 1+3+···+(2n−1)=n²</span>, write the base statement, the inductive hypothesis, and the target at <span class="formula">k+1</span>.</li>
 <li>Complete the algebra: <span class="formula">k(k+1)/2+(k+1)=__________=(k+1)(k+2)/2</span>. State where the first term comes from.</li>
