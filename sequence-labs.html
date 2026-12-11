@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Two interactive labs for sequences and running totals."><link rel="canonical" href="https://mathailab.pk/sequence-labs.html">
+<meta property="og:title" content="Sequences &amp; Series Mini Labs | Math &amp; AI Lab">
+<meta property="og:description" content="Predict, test, and compare camera storage in two Sequences and Series Mini Labs.">
+<meta property="og:url" content="https://mathailab.pk/sequence-labs.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1"><title>Sequences &amp; Series Mini Labs · Math &amp; AI Lab</title><style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#eef3f8;color:#182841;font:16px/1.55 system-ui,sans-serif}[hidden]{display:none!important}a{color:#234595}button,select,input{font:inherit}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b44505;outline-offset:3px}.wrap{width:min(100%,1040px);margin:auto;padding-inline:clamp(16px,4vw,36px)}.jump:not(:focus){position:absolute;clip-path:inset(50%)}.site-head{background:#13223b;color:white}.site-head .wrap,.lab-brand,.lab-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.site-head .wrap{justify-content:space-between;padding-block:14px}.site-head a{color:white;text-decoration:none}.lab-brand{font-weight:800}.lab-nav{font-size:.92rem}.hero{padding-block:2.4rem 1rem}.kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:.3em 0;color:#13223b}.hero p{max-width:62ch}.jump-links,.choices,.control-buttons{display:flex;gap:.55rem;flex-wrap:wrap}.jump-links a,button{min-height:44px;padding:.5rem .8rem;border:1px solid #234595;border-radius:.65rem;background:white;color:#193671;font-weight:750;display:inline-flex;align-items:center;cursor:pointer}.primary,.choices button[aria-pressed="true"]{background:#234595;color:white}.card{background:white;border:1px solid #c5d2e1;border-radius:1.15rem;padding:clamp(16px,4vw,32px);margin:1rem 0;scroll-margin-top:1rem}.card h2{margin:.3rem 0;line-height:1.15;font-size:clamp(1.5rem,4vw,2.3rem)}.card p{max-width:65ch}.options,.visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:1rem}.box{padding:1rem;background:#f5f8fc;border:1px solid #d1dbe8;border-radius:.8rem;min-width:0}.options label{display:block;font-weight:750;margin-bottom:.3rem}.options select{max-width:100%;width:100%;min-height:44px;padding:.35rem;color:#182841;background:white;border:1px solid #7f91ad;border-radius:.55rem}.options input{width:100%;accent-color:#234595}.camera-name{margin:0;font-size:1.1rem}.meter{position:relative;height:12px;border-radius:8px;background:#d7e1ec;overflow:hidden}.meter>span{display:block;height:100%;background:#2755a3;transition:width .25s ease}.total-track>span{background:#087467}.total-track.over>span{background:#a3303d}.total-track i{position:absolute;inset-block:0;width:2px;background:#182841}.metric{margin:.65rem 0 .25rem}.visuals{margin-bottom:.5rem}.feedback:not(:empty){border-left:4px solid #087467;background:#e9f6f1;padding:.7rem .9rem;font-weight:650}.lesson-link{padding-block:0 1.2rem}.card table{border-collapse:collapse;max-width:420px;width:100%;margin:.85rem 0}.card th,.card td{border-bottom:1px solid #d1dbe8;text-align:center;padding:.35rem .18rem}.card th[scope=row]{text-align:left}.subtle{color:#4a5c75}.control-buttons button:disabled{opacity:.65;cursor:default}@media(max-width:540px){.options,.visuals{grid-template-columns:1fr}.site-head .wrap{gap:8px}.lab-nav{gap:9px}}@media(prefers-reduced-motion:reduce){.meter>span{transition:none}}
+</style></head><body>
+<a class="jump" href="#sequence-main">Skip to content</a><header class="site-head"><div class="wrap"><a class="lab-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg>Math &amp; AI Lab</a><nav class="lab-nav" aria-label="Math &amp; AI Lab"><a href="https://mathailab.pk/artifacts.html">Interactive Tools</a><a href="https://mathailab.pk/courses.html">Learning</a><a href="https://mathailab.pk/math-mini-labs.html">Mini Labs</a></nav></div></header>
+<main class="wrap" id="sequence-main">
+<section class="hero"><div class="kicker">Discrete Mathematics for AI · Mini Labs</div><h1>Sequences &amp; Series</h1><p>Both cameras send the same number of batches on Day 4. Will they use the same amount of storage?</p><nav class="jump-links" aria-label="Choose an activity"><a href="#simulator">Storage Simulator</a><a href="#quick-puzzle">One-minute puzzle</a></nav></section>
+<section class="card" id="simulator" aria-labelledby="sim-title">
+<div class="kicker">Interactive lab</div><h2 id="sim-title">Will the AI Lab Run Out of Storage?</h2>
+<p>Camera A starts at 4 image batches and adds 4 each day. Camera B starts at 2 and doubles each day. Test them separately: each one starts with an empty drive and keeps every batch.</p>
+<noscript><p>The simulator needs JavaScript. You can still solve the one-minute puzzle below and reveal the answer.</p></noscript>
+<div id="simulation-ui" hidden>
+<div class="options"><div class="box"><label for="capacity">Storage limit: <output for="capacity" id="capacity-value">32</output> batches</label><input id="capacity" type="range" min="20" max="70" value="32"></div><div class="box"><label for="trial">Trial length</label><select id="trial"><option value="4">4 days</option><option value="5">5 days</option></select></div></div>
+<div class="options"><div><label for="prediction">Predict which camera can finish</label><select id="prediction"><option value="">Choose your prediction</option><option value="a">A only</option><option value="b">B only</option><option value="both">Both</option><option value="none">Neither</option></select></div></div>
+<div class="control-buttons"><button class="primary" type="button" id="run">Run</button><button type="button" id="next" disabled>Next day</button><button type="button" id="reset">Reset</button></div>
+<section id="results" aria-labelledby="day" hidden><h3 id="day">Day 1</h3><p class="subtle">Daily bars share a 32-batch scale. The dark mark on each storage bar shows the capacity. Past that mark, the bar shows required storage, not batches actually saved.</p>
+<div class="visuals">
+<section class="box" aria-label="Camera A"><h4 class="camera-name">Camera A</h4><p class="metric" id="a-daily"></p><div class="meter" aria-hidden="true"><span id="a-daily-bar"></span></div><p class="metric" id="a-total"></p><div class="meter total-track" id="a-track" aria-hidden="true"><span id="a-total-bar"></span><i id="a-line"></i></div></section>
+<section class="box" aria-label="Camera B"><h4 class="camera-name">Camera B</h4><p class="metric" id="b-daily"></p><div class="meter" aria-hidden="true"><span id="b-daily-bar"></span></div><p class="metric" id="b-total"></p><div class="meter total-track" id="b-track" aria-hidden="true"><span id="b-total-bar"></span><i id="b-line"></i></div></section>
+</div></section>
+<p class="feedback" role="status" id="sim-feedback"></p>
+</div>
+<details><summary>How the two bars differ</summary><p>The daily bar shows the current term. The storage bar adds all terms through that day. Equal daily counts don’t guarantee equal running totals.</p></details>
+</section>
+<section class="card" id="quick-puzzle" aria-labelledby="puzzle-title">
+<div class="kicker">60-second challenge</div><h2 id="puzzle-title">Which Camera Fits?</h2>
+<p>You have space for <strong>32 batches</strong> and keep everything. If you can connect just one camera, which finishes all four days without running out of space?</p>
+<table aria-label="New image batches sent each day"><thead><tr><th scope="col">Camera</th><th scope="col">Day 1</th><th scope="col">Day 2</th><th scope="col">Day 3</th><th scope="col">Day 4</th></tr></thead><tbody><tr><th scope="row">A</th><td>4</td><td>8</td><td>12</td><td>16</td></tr><tr><th scope="row">B</th><td>2</td><td>4</td><td>8</td><td>16</td></tr></tbody></table>
+<div role="group" aria-label="Predict which camera fits" class="choices" id="choices" hidden><button type="button" data-pick="a" aria-pressed="false">A only</button><button type="button" data-pick="b" aria-pressed="false">B only</button><button type="button" data-pick="both" aria-pressed="false">Both</button><button type="button" data-pick="none" aria-pressed="false">Neither</button></div>
+<p class="feedback" id="quick-feedback" role="status"></p><details id="quick-answer"><summary>Reveal the storage totals</summary><p>Camera A needs <strong>40</strong> batches of space (8 over). Camera B needs <strong>30</strong> (2 spaces left). Compare the sums, not the final terms.</p></details>
+</section>
+<p class="lesson-link"><a href="courses/discrete-mathematics-for-ai/lectures/lecture-08.html#dashboard-challenge">Back to the lesson and its Reading Dashboard activity</a></p>
+</main><footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Tools</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+const el=id=>document.getElementById(id);
+const series={a:[4,8,12,16,20],b:[2,4,8,16,32]};
+const needed=(key,day)=>series[key].slice(0,day).reduce((s,n)=>s+n,0);
+const fits=(days,capacity)=>{const a=needed("a",days)<=capacity,b=needed("b",days)<=capacity;return a?(b?"both":"a"):(b?"b":"none");};
+const labels={a:"only Camera A fits",b:"only Camera B fits",both:"both cameras fit",none:"neither camera fits"};
+let day=0, lockedPrediction="";
+const options=()=>[Number(el("trial").value),Number(el("capacity").value)];
+const w=(id,fraction)=>el(id).style.width=(fraction*100)+"%";
+function prepare(message=""){
+ day=0;lockedPrediction="";el("capacity-value").textContent=el("capacity").value;el("results").hidden=true;
+ el("next").disabled=true;el("prediction").value="";el("sim-feedback").textContent=message;
+}
+function render(){
+ const [days,capacity]=options();const scale=Math.max(capacity,needed("a",days),needed("b",days));
+ el("results").hidden=false;el("day").textContent="Day "+day+" of "+days;
+ for(const key of ["a","b"]){
+  const daily=series[key][day-1],total=needed(key,day),left=capacity-total;
+  el(key+"-daily").textContent="New today: "+daily+" batches";w(key+"-daily-bar",daily/32);
+  el(key+"-total").textContent="Storage required: "+total+" of "+capacity+" batches ("+(left>=0?left+" spaces left":(-left)+" over limit")+")";
+  w(key+"-total-bar",total/scale); el(key+"-line").style.left="min(calc(100% - 2px), "+(100*capacity/scale)+"%)";
+  el(key+"-track").classList.toggle("over",left<0);
+ }
+ el("next").disabled=day>=days;
+ const actual=fits(days,capacity);
+ el("sim-feedback").textContent=day===days
+ ? (actual===lockedPrediction?"Correct: ":"Not quite: ")+labels[actual]+". Compare the totals after Day "+days+". Change the limit or trial length and predict again."
+ : "Day "+day+": A needs "+needed("a",day)+" batches of space; B needs "+needed("b",day)+". Select Next day to continue.";
+}
+el("capacity").addEventListener("input",()=>prepare("New storage limit. Predict again."));
+el("trial").addEventListener("change",()=>prepare("New trial length. Predict again."));
+el("run").addEventListener("click",()=>{
+ if(!el("prediction").value){el("sim-feedback").textContent="Pick a prediction before running the trial.";el("prediction").focus();return;}
+ lockedPrediction=el("prediction").value;day=1;render();
+});
+el("next").addEventListener("click",()=>{if(day>0&&day<options()[0]){day+=1;render();}});
+el("reset").addEventListener("click",()=>{el("capacity").value="32";el("trial").value="4";prepare("Reset to 32 batches and four days.");});
+const buttons=[...el("choices").querySelectorAll("button")];
+buttons.forEach(button=>button.addEventListener("click",()=>{
+ buttons.forEach(choice=>choice.setAttribute("aria-pressed",String(button===choice)));
+ el("quick-feedback").textContent=button.dataset.pick==="b"?"Correct: only Camera B fits.":"Not quite. Only Camera B fits. Check the sums below.";
+ el("quick-answer").open=true;
+}));
+el("choices").hidden=false;el("simulation-ui").hidden=false;prepare();
+})();
+</script></body></html>
