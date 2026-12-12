@@ -2,18 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mathailab.pk/</loc></url>
   <url><loc>https://mathailab.pk/about.html</loc></url>
-  <url><loc>https://mathailab.pk/artifacts.html</loc></url>
-  <url><loc>https://mathailab.pk/locate-the-fault.html</loc></url>
-  <url><loc>https://mathailab.pk/mathematical-workbench.html</loc></url>
-  <url><loc>https://mathailab.pk/math-mini-labs.html</loc></url>
+  <url><loc>https://mathailab.pk/artifacts.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mathailab.pk/locate-the-fault.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mathailab.pk/mathematical-workbench.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mathailab.pk/math-mini-labs.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mathailab.pk/research.html</loc></url>
-  <url><loc>https://mathailab.pk/collaborations.html</loc></url>
-  <url><loc>https://mathailab.pk/courses.html</loc></url>
-  <url><loc>https://mathailab.pk/contact.html</loc></url>
+  <url><loc>https://mathailab.pk/collaborations.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mathailab.pk/courses.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mathailab.pk/contact.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mathailab.pk/blogs.html</loc></url>
-  <url><loc>https://mathailab.pk/youtube.html</loc></url>
-  <url><loc>https://mathailab.pk/thinkxp.html</loc></url>
-  <url><loc>https://mathailab.pk/what-does-gpt-learn.html</loc></url>
+  <url><loc>https://mathailab.pk/youtube.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mathailab.pk/thinkxp.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mathailab.pk/what-does-gpt-learn.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mathailab.pk/ai-voice-scam-test.html</loc></url>
   <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/assignments/assignment-01.html</loc></url>
   <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/assignments/assignment-02.html</loc></url>
@@ -41,7 +41,7 @@
   <url><loc>https://mathailab.pk/courses/linear-algebra-for-ml/</loc></url>
   <url><loc>https://mathailab.pk/courses/linear-algebra/</loc></url>
   <url><loc>https://mathailab.pk/courses/multivariable-calculus/</loc></url>
-  <url><loc>https://mathailab.pk/prime-lock.html</loc></url>
-  <url><loc>https://mathailab.pk/number-theory-arcade.html</loc></url>
-  <url><loc>https://mathailab.pk/sequence-labs.html</loc></url>
+  <url><loc>https://mathailab.pk/prime-lock.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mathailab.pk/number-theory-arcade.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mathailab.pk/sequence-labs.html</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
