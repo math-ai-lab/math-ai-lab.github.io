@@ -25,3 +25,8 @@ html:has(#cl-dialog[open]){overflow:hidden}
 #cl-dialog #cl-close,#course-labs #cl-clear{background:#e1ebf9;color:#183864;border:1px solid #9fbbd3}
 #cl-dialog h3{font-size:1.65rem;margin-top:.5rem}
 #cl-player iframe{display:block;width:100%;border:0;min-height:210px}
+#course-labs .cl-links{margin-top:auto;display:grid}
+#course-labs .cl-links a{display:flex;align-items:center;min-height:44px;padding:.55rem 0;border-top:1px solid #dbe5ed;color:#1e529c;font-weight:650;line-height:1.4;text-decoration:none}
+#course-labs .cl-links a:hover,#course-labs .cl-links a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+#course-labs .cl-filters label{flex-basis:210px}
+#course-labs .cl-links a::after{content:"→";margin-left:auto;padding-left:.4rem}

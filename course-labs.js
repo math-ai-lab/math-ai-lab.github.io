@@ -1,6 +1,7 @@
 (()=>{
  const get=id=>document.getElementById('cl-'+id);
  const cards=[...document.querySelectorAll('.cl-tile')],course=get('course'),search=get('search'),more=get('more'),dialog=get('dialog');
+ const kind=get('kind');
  let limit=6;
  function display(){
   const terms=search.value.toLowerCase().trim().split(/\s+/);
@@ -8,7 +9,7 @@
   for(const card of cards){
    const group=card.dataset.group;
    const words=([card.textContent,card.dataset.label,card.dataset.task,card.dataset.tags].join(" ")+' '+course.options[+group+1].text).toLowerCase();
-   const match=(!course.value||group===course.value)&&terms.every(term=>words.includes(term));
+   const match=(!kind.value||kind.value===card.dataset.kind)&&(!course.value||group===course.value)&&terms.every(term=>words.includes(term));
    card.hidden=!match||++count>limit;
   }
   get('count').textContent=count?'Showing '+Math.min(limit,count)+' of '+count+' activities':'No matches. Try another topic or reset the filters.';
@@ -16,9 +17,9 @@
   more.textContent='Show '+Math.min(6,Math.max(0,count-limit))+' more';
  }
  function resetPage(){limit=6;display()}
- search.oninput=course.onchange=resetPage;
- get('clear').onclick=()=>{course.value=search.value='';resetPage();search.focus()};
- more.onclick=()=>{const old=limit;limit+=6;display();cards.filter(x=>!x.hidden)[old]?.focus()};
+ search.oninput=course.onchange=kind.onchange=resetPage;
+ get('clear').onclick=()=>{kind.value=course.value=search.value='';resetPage();search.focus()};
+ more.onclick=()=>{const old=limit;limit+=6;display();const next=cards.filter(x=>!x.hidden)[old];(next?.querySelector('a')||next)?.focus()};
  display();
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  for(const card of cards.filter(c=>c.dataset.n)){
