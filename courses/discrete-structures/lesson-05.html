@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sets and membership | Discrete Structures | Math &amp; AI Lab</title>
+<meta name="description" content="Which students can attend both workshops?">
+<link rel="stylesheet" href="../discrete-mathematics-for-ai/course-page.css">
+<link rel="stylesheet" href="structure.css">
+<link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css">
+<script defer src="progress.js" data-lesson="5"></script>
+<link rel="canonical" href="https://mathailab.pk/courses/discrete-structures/lesson-05.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/courses/discrete-structures/lesson-05.html">
+<meta property="og:title" content="Sets and membership | Discrete Structures | Math &amp; AI Lab">
+<meta property="og:description" content="Which students can attend both workshops?">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sets and membership | Discrete Structures | Math &amp; AI Lab">
+<meta name="twitter:description" content="Which students can attend both workshops?">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head><body class="study-page">
+<a class="course-skip" href="#main-content">Skip to course content</a>
+<header class="course-topbar">
+    <nav class="study-width course-topbar-inner" aria-label="Math &amp; AI Lab">
+        <a class="navbar-logo" href="https://mathailab.pk/"><svg aria-hidden="true" width="30" height="32" viewBox="0 0 32 34"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <a class="all-courses" href="./">Discrete Structures <span aria-hidden="true">↗</span></a>
+    </nav>
+</header>
+<main id="main-content" tabindex="-1">
+    <section class="study-hero" aria-labelledby="course-title">
+        <div class="study-width study-hero-inner">
+            <div class="study-hero-copy">
+                <p class="study-eyebrow">Discrete Structures · Lesson 05 of 10</p>
+                <h1 id="course-title">Sets and membership</h1>
+                <p class="study-lede">Which students can attend both workshops?</p>
+                <dl class="study-meta"><div><dt>Study sequence</dt><dd>Predict · Test · Explain</dd></div></dl>
+            </div>
+            <div class="study-hero-mark" aria-hidden="true">
+                <svg viewBox="0 0 266 242" fill="none">
+                    <path d="M17 120H249M133 8V231M45 42L221 198M45 198L221 42" stroke="#9bb6d1" stroke-opacity=".27" stroke-dasharray="4 7"/>
+                    <path d="M133 26 229 82v94l-96 55-96-55V82z" stroke="#8eb5d1" stroke-opacity=".45"/>
+                    <path d="M133 49 205 91l-72 42-72-42z" fill="#27b8be"/>
+                    <path d="M61 91l72 42v76l-72-42z" fill="#235dc0"/>
+                    <path d="M133 133l72-42v76l-72 42z" fill="#6951c8"/>
+                    <circle cx="37" cy="82" r="4" fill="#9fe1db"/><circle cx="229" cy="176" r="4" fill="#a9b9ff"/><circle cx="133" cy="26" r="4" fill="#9fe1db"/>
+                </svg>
+                <span>Reason · Prove · Model</span>
+            </div>
+        </div>
+    </section>
+    <div class="study-width study-flow">
+        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Discrete_Structures/lectures/lecture-05.pdf">Original lecture PDF ↗</a></nav>
+ <section class="ds-box"><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>A set records distinct members. Intersection keeps shared members, union collects all members and difference removes members of another set.</p>
+ <h3 id="worked">Worked example</h3><pre>Python only    Both    Robotics only
+     1          2,3          4</pre><p>Python has {1,2,3} and robotics has {2,3,4}. The overlap is {2,3}. Counting all registrations gives six, but only four distinct learners registered.</p></section>
+ <section class="ds-box" id="python"><h3>Try it in Python</h3><p>Predict the output, then run this in Python 3. Change one input and explain what changes.</p><pre><code>a, b = {1,2,3}, {2,3,4}
+print(a &amp; b, a.union(b), a-b)</code></pre>
+ <h3>Your turn</h3><p>Add learner 5 to both lists. Predict the change in the union and intersection sizes before running the code.</p></section>
+ <section class="study" id="checkpoint"><small>Independent practice · Lesson 5</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="1"><legend>1. Who registered only for Python?</legend><button type="button">{2,3}</button><button type="button">{1}</button><button type="button">{4}</button><p role="status" data-why="Remove everyone listed in robotics from the Python set."></p></fieldset><fieldset data-key="0"><legend>2. Two clubs have 8 and 7 members with 3 in common. How many distinct members?</legend><button type="button">12</button><button type="button">15</button><button type="button">18</button><p role="status" data-why="Subtract the overlap once because each shared member was counted twice."></p></fieldset><noscript><details><summary>Answer key</summary><p>{1}. Remove everyone listed in robotics from the Python set.</p><p>12. Subtract the overlap once because each shared member was counted twice.</p></details></noscript><a href="/tutor.html?topic=d9">Practise a related concept with hints →</a></section><div class="study"><a class="study-go" href="lesson-06.html">Next · Relations and prerequisites →</a><a href="./">My progress</a></div></div></main>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>
