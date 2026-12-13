@@ -1,5 +1,5 @@
 .menu-toggle { display: none; }
-@media (max-width: 960px) {
+@media (max-width: 1190px) {
   header:has(.menu-toggle) { display:flex; flex-flow:row nowrap; justify-content:space-between; align-items:center; position:relative; z-index:20; }
   header .menu-toggle { display:grid; place-content:center; width:44px; height:44px; padding:0; background:#163746; color:white; font-size:24px; }
   header .menu-toggle[aria-expanded="false"] + nav { display:none; }
@@ -10,9 +10,18 @@
 /* Shared primary navigation */
 header #primary-nav {align-items:center}
 header #primary-nav a {display:inline-flex;align-items:center;min-height:44px}
-header #primary-nav a[href="collaborations.html"] {background:#163d70;color:white;border-radius:8px;padding:10px 16px;font-weight:650}
-header #primary-nav a[href="collaborations.html"]:hover {background:#2255a1}
-@media(max-width:960px){
+@media(max-width:1190px){
   header #primary-nav {align-items:stretch}
   header #primary-nav a {width:100%}
 }
+@media(min-width:1191px){
+ header #primary-nav{gap:clamp(12px,1.2vw,18px)}
+ header #primary-nav a{white-space:nowrap}
+}
+.learning-catalog .learning-tutor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 24px;padding:18px;border:1px solid #bddbdc;border-radius:16px;background:#effafa}
+.learning-catalog .learning-tutor p{margin:0;color:#173947;font-size:1rem}
+.learning-catalog .learning-tutor a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#112a4d;color:white;text-decoration:none;border-radius:12px;min-height:48px;padding:12px 18px;font:bold 16px/1.35 system-ui;box-shadow:0 3px 8px #10274722}
+.learning-catalog .learning-tutor a span{color:#8df1db}
+.learning-catalog .learning-tutor a:hover{background:#145661}
+.learning-catalog .learning-tutor a:focus-visible{outline:3px solid #2266aa;outline-offset:4px}
+@media(max-width:600px){.learning-catalog .learning-tutor a{width:100%;padding-inline:6px}}

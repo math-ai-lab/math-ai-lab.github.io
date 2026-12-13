@@ -26,8 +26,8 @@ def feed(mode, heading):
     return f'<section class="lab-feed" data-feed="{mode}"><h2>{heading}</h2><div class="feed-rail" tabindex="0" aria-label="{heading}"></div></section>'
 
 def page(file,title,body):
-    links = [('Home','index.html'), ('Learn','courses.html'), ('Interactive Labs','artifacts.html'), ('Research','research.html'), ('Insights','blogs.html'), ('About','about.html'), ('Collaborate','collaborations.html')]
-    sections = {'learning.html':'courses.html','youtube.html':'courses.html','contact.html':'about.html','what-does-gpt-learn.html':'blogs.html'}
+    links = [('Home', 'index.html'), ('About', 'about.html'), ('Interactive Tools', 'artifacts.html'), ('Research', 'research.html'), ('Collaborations', 'collaborations.html'), ('Learning', 'courses.html'), ('Blogs', 'blogs.html'), ('Channel', 'youtube.html'), ('Contact', 'contact.html')]
+    sections = {'learning.html':'courses.html','what-does-gpt-learn.html':'blogs.html'}
     for tool in ['locate-the-fault','mathematical-workbench','prime-lock','thinkxp','math-mini-labs']:
         sections[tool+'.html']='artifacts.html'
     nav=''
