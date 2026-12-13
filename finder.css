@@ -1,0 +1,32 @@
+#gallery article[hidden]{display:none}
+#finder,.lab-meta,#lab-plan,.plan-open{font:15px/1.5 system-ui;color:#19324f}
+.filters,.find-status,.plan-modes{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.filters{padding:18px;background:#edf3fa;border:1px solid #d9e3ef;border-radius:16px}
+.filters label,#lab-plan label{display:grid;gap:6px;font-weight:650;flex:1 1 155px;min-width:0}
+.filters label:first-child{flex:2 1 300px}
+.filters input,.filters select,#lab-plan textarea{border:1px solid #acbed5;border-radius:9px;background:white;color:#1b3350;width:100%;min-width:0;font:400 16px/1.4 system-ui;padding:10px;min-height:46px}
+#finder button,#lab-plan button,.gallery-copy .plan-open,#launch{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:9px;font:650 15px/1.4 system-ui;min-height:46px;cursor:pointer;background:#fff;color:#164481;border:1px solid #b6c9df}
+.find-status{justify-content:space-between;margin:14px 0 20px;font-size:14px;color:#48617c}
+.find-status [role=status]{color:#114975;font-weight:700}
+.lab-meta{color:#116761;font-weight:650;font-size:13px;margin-bottom:10px}
+.gallery-copy .plan-open,#lab-plan button[aria-pressed=true],#launch{background:#174982;color:white;border-color:transparent;text-decoration:none}
+.gallery-copy .plan-open{margin-top:auto;width:100%}
+.gallery-copy .plan-open+a{margin:4px auto 0;display:flex;align-items:center;min-height:44px;text-align:center}
+.mini-symbol{display:grid;place-items:center;min-height:108px;background:radial-gradient(#ffffff25 1px,transparent 1.4px) 0 0/16px 16px,linear-gradient(120deg,#162954,#274f97);color:white;font:italic 42px Georgia,serif}
+article:nth-child(3n) .mini-symbol{background-color:#116762;background-image:linear-gradient(110deg,#133458,#13756d)}
+article:nth-child(3n+1) .mini-symbol{background-image:linear-gradient(120deg,#292e67,#6546a2)}
+#lab-plan{width:min(94vw,610px);max-height:90dvh;padding:clamp(16px,4vw,30px);border:0;border-radius:20px;background:white;box-shadow:0 20px 70px #10203c55}
+#lab-plan::backdrop{background:#0c1e3bbc}
+#lab-plan form{float:right;margin:0 0 10px 10px}
+#lab-plan h2{font:700 30px/1.15 Georgia,serif;margin:8px 0 18px}
+#lab-plan small{display:block;font-size:14px;color:#415875}
+.plan-modes{clear:both;gap:5px}
+#lab-plan .plan-modes button{flex:1;padding:9px 6px;font-size:14px}
+#task{font-size:17px;line-height:1.55;background:#edf7f6;padding:16px;border-left:4px solid #087972}
+#lab-plan label{margin:20px 0 6px}
+#lab-plan textarea{resize:vertical}
+#download{margin-top:12px}
+#gallery :focus-visible,#lab-plan :focus-visible{outline:3px solid #7243ab;outline-offset:3px}
+#gallery button:hover,#lab-plan button:hover,#launch:hover{text-decoration:underline}
+@media(min-width:651px) and (max-width:940px){#gallery .gallery-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.filters{padding:12px}.filters label{flex-basis:100%}.find-status{gap:4px}.mini-symbol{min-height:78px}}

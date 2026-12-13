@@ -118,19 +118,30 @@
 <div class="art-page">
   <section class="gallery-hero" aria-labelledby="gallery-title">
     <span class="gallery-label">MATH &amp; AI LAB / PROJECT GALLERY</span>
-    <h1 id="gallery-title">Interactive Tools</h1>
+    <h1 id="gallery-title">Interactive Mathematics Lab</h1>
     <p class="gallery-lede">Try the mathematics behind AI.</p>
-    <p>Run a graph experiment, see how moving a point changes a prediction, or explore how we’re building a learning game.</p>
+    <p>Choose a question, test a prediction and record what you find. Work independently or bring an activity into class.</p>
     <div class="gallery-actions" aria-label="Explore the lab">
-      <a class="gallery-jump" href="#gallery">Explore the tools</a>
+      <a class="gallery-jump" href="#gallery">Find an experiment</a>
       <a class="gallery-jump gallery-jump-secondary" href="math-mini-labs.html">Explore Mini Labs</a>
     </div>
     <svg class="gallery-motif" viewBox="0 0 420 200" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width="1.4"><path d="M25 121 123 63 219 110 316 43 391 91 345 159 219 110 142 165 25 121M123 63l19 102m174-122 29 116"/><circle cx="219" cy="110" r="39" stroke-dasharray="3 5"/><circle cx="219" cy="110" r="62" opacity=".5" stroke-dasharray="3 6"/></g><g fill="currentColor"><circle cx="25" cy="121" r="5"/><circle cx="123" cy="63" r="7"/><circle cx="219" cy="110" r="10" fill="#82edda"/><circle cx="316" cy="43" r="7"/><circle cx="391" cy="91" r="5"/><circle cx="345" cy="159" r="7"/><circle cx="142" cy="165" r="6"/></g></svg>
   </section>
   <section class="gallery-index" id="gallery" aria-labelledby="gallery-heading">
-    <h2 id="gallery-heading">Choose a tool</h2>
+    <h2 id="gallery-heading">Find an experiment</h2>
+    <link rel="stylesheet" href="finder.css">
+    <script defer src="finder.js"></script>
+    <div id="finder" hidden>
+      <div class="filters">
+        <label>Search experiments<input type="search" placeholder="Try graphs, GCD or gradient descent"></label>
+        <label>Topic<select id="subject"><option value="">All topics</option></select></label>
+        <label>Level<select id="level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option></select></label>
+        <button type="button" id="clearLabs">Reset filters</button>
+      </div>
+      <div class="find-status"><span role="status"></span><span>Estimated times · Choose a study mode inside each activity</span></div>
+    </div>
     <div class="gallery-cards">
-      <article id="incident"><div class="gallery-visual gv-graph fault-thumb"><svg viewBox="0 0 360 130" aria-hidden="true" focusable="false">
+      <article data-topic="Graph theory" data-level="Intermediate" data-tags="metric dimension resolving sets sensors distance network" id="incident"><div class="gallery-visual gv-graph fault-thumb"><svg viewBox="0 0 360 130" aria-hidden="true" focusable="false">
   <defs>
     <pattern id="ft-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0v16" fill="none" stroke="#b4b2fa" stroke-opacity=".16"/></pattern>
     <linearGradient id="ft-link" x1="67" x2="132" y1="24" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#65f5df"/><stop offset="1" stop-color="#a98afd"/></linearGradient>
@@ -151,8 +162,8 @@
     <text x="216" y="91" fill="#d6ccfa" font-size="11">Readings: 2, 3 hops</text>
     <text x="67" y="27" text-anchor="middle" fill="#132147" font-size="9">A</text><text x="132" y="27" text-anchor="middle" fill="#241a49" font-size="9">B</text>
   </g>
-</svg></div><div class="gallery-copy"><span class="gallery-status">Interactive experiment</span><h3>Locate the fault</h3><p>Place sensors on a line, loop, or branched network. Find the fewest that can pinpoint any single fault.</p><a href="locate-the-fault.html">Run the experiment →</a></div></article>
-      <article id="workbench"><div class="gallery-visual gv-bench workbench-thumb"><svg viewBox="0 0 360 122" aria-hidden="true" focusable="false">
+</svg></div><div class="gallery-copy"><span class="gallery-status">Interactive experiment</span><h3>Locate the fault</h3><div class="lab-meta">Graph theory · Intermediate · 15 min</div><template><p>On the line, place one sensor in the middle. Find two stations with the same reading. Move the sensor to an endpoint and explain the change.</p><p>For each network, count the successful one-sensor placements. Test pairs where necessary. Can you prove your minimum by ruling out every smaller set?</p><p>One partner picks a hidden fault. The other uses the sensor readings to identify it. Switch roles on the loop and explain any ambiguity.</p></template><p>Place sensors on a line, loop, or branched network. Find the fewest that can pinpoint any single fault.</p><a href="locate-the-fault.html">Run the experiment →</a></div></article>
+      <article data-topic="Machine learning" data-level="Intermediate" data-tags="knn nearest neighbors neighbours regression clustering least squares" id="workbench"><div class="gallery-visual gv-bench workbench-thumb"><svg viewBox="0 0 360 122" aria-hidden="true" focusable="false">
 <defs><pattern id="wb-thumb-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0v14" fill="none" stroke="#d3befa" stroke-opacity=".17"/></pattern></defs>
 <rect width="360" height="122" fill="url(#wb-thumb-grid)"/>
 <g fill="none" stroke="#c9cdf2" stroke-opacity=".6"><path d="M28 23v75h142"/><path d="M28 45h142M28 69h142M67 24v74m38-74v74m37-74v74" stroke-opacity=".19"/></g>
@@ -168,8 +179,8 @@
  <text x="196" y="43" fill="#ffd0ab" font-size="10" letter-spacing=".9">RAISE THE LOAD</text>
  <text x="196" y="68" fill="#8af1df" font-size="22">Bike<tspan fill="#ffe8dd"> → </tspan><tspan fill="#dbc2ff">Van</tspan></text>
  <text x="196" y="85" fill="#e8def8" font-size="10.5">Nearest trips vote</text>
-</g></svg></div><div class="gallery-copy"><span class="gallery-status">Interactive tool</span><h3>Mathematical Workbench</h3><p>Use the same eight delivery trips to predict a vehicle, group similar routes and estimate a load.</p><a href="mathematical-workbench.html">Open the Workbench</a></div></article>
-      <article id="prime-lock">
+</g></svg></div><div class="gallery-copy"><span class="gallery-status">Interactive tool</span><h3>Mathematical Workbench</h3><div class="lab-meta">Machine learning · Intermediate · 15 min</div><template><p>Select vehicle recommendation. Keep distance at 5 and move the load from 3 to 3.5. Compare the nearest trips and their votes.</p><p>Hold distance fixed. Sample load values around the change in prediction. Narrow the interval where the vote changes and report the precision of your estimate.</p><p>Give three teams the same trips. Ask one to classify, one to group and one to estimate a load. Compare what each output means.</p></template><p>Use the same eight delivery trips to predict a vehicle, group similar routes and estimate a load.</p><a href="mathematical-workbench.html">Open the Workbench</a></div></article>
+      <article data-topic="Number theory" data-level="Intermediate" data-tags="RSA primes factors modular arithmetic Shor cryptography" id="prime-lock">
         <div class="gallery-visual gv-bench">
           <svg viewBox="0 0 360 130" aria-hidden="true" focusable="false">
             <rect x="0" y="0" width="360" height="130" fill="#162b53"/>
@@ -182,12 +193,31 @@
             <g fill="#d4baff"><circle cx="67" cy="61" r="5"/><circle cx="87" cy="61" r="5"/><circle cx="107" cy="61" r="5"/></g>
           </svg>
         </div>
-        <div class="gallery-copy"><span class="gallery-status">Interactive experiment</span><h3>The Prime Lock</h3><p>Unlock a science-fair puzzle box, then follow a secret message to see how prime numbers connect RSA and Shor’s algorithm.</p><a href="prime-lock.html">Open The Prime Lock</a></div>
+        <div class="gallery-copy"><span class="gallery-status">Interactive experiment</span><h3>The Prime Lock</h3><div class="lab-meta">Number theory · Intermediate · 20 min</div><template><p>Start with 21. Find its two prime factors, then follow the repeating pattern. Predict the next value before advancing.</p><p>Compare the cycles shown for 21, 35 and 77. Record the base and cycle length in each case. Does a larger modulus always give a longer cycle? Explain the limits of three examples.</p><p>Assign each group one lock. Ask them to show the factor pair and explain the difference between checking a pair and finding one.</p></template><p>Unlock a science-fair puzzle box, then follow a secret message to see how prime numbers connect RSA and Shor’s algorithm.</p><a href="prime-lock.html">Open The Prime Lock</a></div>
       </article>
-      <article id="thinkxp"><div class="gallery-visual gv-think"><img src="assets/thinkxp-thumbnail.svg" alt="" width="900" height="600"></div><div class="gallery-copy"><span class="gallery-status prototype">Learning game pilot · Code required</span><h3>ThinkXP</h3><p>Practise reasoning with illustrated challenges and save your progress. Request a pilot code from Dr. Hira Benish.</p><a href="thinkxp.html#pilot-access">Open ThinkXP or request a code →</a></div></article>
+      <article data-topic="Graph theory" data-level="Beginner" data-tags="cycles edges vertices reasoning game" id="thinkxp"><div class="gallery-visual gv-think"><img src="assets/thinkxp-thumbnail.svg" alt="" width="900" height="600"></div><div class="gallery-copy"><span class="gallery-status prototype">Free puzzle · Full pilot requires a code</span><h3>ThinkXP</h3><div class="lab-meta">Graph theory · Beginner · 5 min</div><template><p>Use the free Decode the network example. Trace the five stations in order and count the return edge. Check your answer.</p><p>Draw cycles with 3, 4 and 6 vertices. Predict the edge count for n vertices. Justify it by adding the degrees and accounting for double counting.</p><p>Give pairs a path on five vertices. Ask them to close it into a cycle and explain why exactly one edge was added. The sample needs no pilot code.</p></template><p>Try the free cycle puzzle. The full learning game requires a pilot code.</p><a href="thinkxp.html#pilot-access">Open ThinkXP or request a code →</a></div></article>
+<article id="lab-sets" data-topic="Discrete maths" data-level="Beginner" data-tags="intersection union logic venn vegetarian"><div class="mini-symbol" aria-hidden="true">A ∩ B</div><div class="gallery-copy"><span class="gallery-status">Mini lab</span><h3>Dinner filters</h3><div class="lab-meta">Discrete maths · Beginner · 5 min</div><template><p>List the quick dishes. Now mark the vegetarian ones. Predict which dishes pass both filters before testing AND.</p><p>Compare the counts under AND and OR. Use the overlap to explain why simply adding the two set sizes can overcount.</p><p>Split the class into two filter teams. Combine their lists first using AND and then OR. Ask for a dish whose membership changes.</p></template><p>Which meals are both quick and vegetarian? Compare intersection and union.</p><a href="math-mini-labs.html#sets">Open mini lab →</a></div></article>
+<article id="lab-functions" data-topic="Algebra" data-level="Beginner" data-tags="linear functions fare slope intersection"><div class="mini-symbol" aria-hidden="true">f(x)</div><div class="gallery-copy"><span class="gallery-status">Mini lab</span><h3>Compare ride fares</h3><div class="lab-meta">Algebra · Beginner · 5 min</div><template><p>Compare fares at 3 km and 8 km. Move the distance slider to find a tie. Explain which fare grows faster.</p><p>Solve 80 + 28d = 140 + 16d and verify the distance. On paper, raise the second base fare by 12 PKR. Predict how the tie moves.</p><p>Each pair represents a fare plan. Quote a price for the same trip, then find where the two prices agree.</p></template><p>Find the distance at which two pricing plans cost the same.</p><a href="math-mini-labs.html#functions">Open mini lab →</a></div></article>
+<article id="lab-derivatives" data-topic="Machine learning" data-level="Intermediate" data-tags="calculus gradient descent loss optimization slope"><div class="mini-symbol" aria-hidden="true">L′(w)</div><div class="gallery-copy"><span class="gallery-status">Mini lab</span><h3>Train a tiny model</h3><div class="lab-meta">Machine learning · Intermediate · 10 min</div><template><p>Choose a weight below 3. Predict which direction reduces the error, reveal the slope and take a step. Repeat above 3.</p><p>Compare weights equally far from 3. Record their losses and slopes. Explain the symmetry using the formula for squared error.</p><p>One student chooses a weight. A partner predicts the slope sign and direction of improvement. Swap roles and test the minimum.</p></template><p>Use a derivative to reduce a model’s prediction error.</p><a href="math-mini-labs.html#derivatives">Open mini lab →</a></div></article>
+<article id="lab-pack" data-topic="Number theory" data-level="Beginner" data-tags="gcd hcf divisibility greatest common divisor"><div class="mini-symbol" aria-hidden="true">gcd</div><div class="gallery-copy"><span class="gallery-status">Mini lab</span><h3>Pack It Fairly</h3><div class="lab-meta">Number theory · Beginner · 5 min</div><template><p>Try 10 kits and inspect the leftovers. Find the largest count that leaves neither item unused. Check that it divides both totals.</p><p>Record the maximum before and after adding one eraser. Explain the change by comparing the common divisors of the two inventories.</p><p>Teams propose kit counts. Each must prove that its count works and that no larger count can work.</p></template><p>Find the greatest number of identical kits with no leftovers.</p><a href="number-theory-arcade.html#pack">Open mini lab →</a></div></article>
+<article id="lab-scan" data-topic="Number theory" data-level="Intermediate" data-tags="checksum modular arithmetic remainders error detection"><div class="mini-symbol" aria-hidden="true">mod 10</div><div class="gallery-copy"><span class="gallery-status">Mini lab</span><h3>Catch the Typo</h3><div class="lab-meta">Number theory · Intermediate · 10 min</div><template><p>Scan the original code, change one digit and scan again. Reset, swap positions 2 and 3, then compare the results.</p><p>Compare the ordinary and weighted checks on several swaps. Record a missed error or explain why a particular swap is caught. Separate your observations from a general proof.</p><p>One team creates a typo. Another predicts the scanner result and explains which part of the calculation changes.</p></template><p>Test why a check digit can miss a swap.</p><a href="number-theory-arcade.html#scan">Open mini lab →</a></div></article>
+<article id="lab-simulator" data-topic="Sequences" data-level="Intermediate" data-tags="geometric arithmetic series storage growth"><div class="mini-symbol" aria-hidden="true">2ⁿ</div><div class="gallery-copy"><span class="gallery-status">Mini lab</span><h3>Storage simulator</h3><div class="lab-meta">Sequences · Intermediate · 10 min</div><template><p>Predict which camera fits in 32 batches over four days. Step through the days and distinguish daily output from cumulative storage.</p><p>Compare four and five days. Derive cumulative totals for n days for both cameras. Find the first positive day when B’s total exceeds A’s.</p><p>Assign each camera to a team. Plot daily and cumulative totals side by side, then explain why the graphs answer different questions.</p></template><p>Compare arithmetic and geometric growth across several days.</p><a href="sequence-labs.html#simulator">Open mini lab →</a></div></article>
+<article id="lab-quick-puzzle" data-topic="Sequences" data-level="Beginner" data-tags="series cumulative sums camera"><div class="mini-symbol" aria-hidden="true">Σ</div><div class="gallery-copy"><span class="gallery-status">Mini lab</span><h3>Which Camera Fits?</h3><div class="lab-meta">Sequences · Beginner · 1 min</div><template><p>Add each camera’s first four daily outputs. Compare the two totals with 32 before revealing the answer.</p><p>Keep the four-day outputs fixed. Determine every integer storage capacity for which only camera B fits. Check both endpoints.</p><p>Vote using just the final day. Then show all four days and vote again. Ask what information changed the decision.</p></template><p>Choose a camera for a four-day trial with limited storage.</p><a href="sequence-labs.html#quick-puzzle">Open mini lab →</a></div></article>
+
     </div>
   </section>
-  <section class="mini-labs-path" id="mini-labs" aria-labelledby="mini-labs-heading">
+  <dialog id="lab-plan" aria-labelledby="plan-name">
+ <form method="dialog"><button aria-label="Close activity">Close ×</button></form>
+ <small id="plan-meta"></small><h2 id="plan-name"></h2>
+ <div class="plan-modes" role="group" aria-label="Study mode"><button>Guided</button><button>Research</button><button>Classroom</button></div>
+ <p id="task" aria-live="polite"></p>
+ <a id="launch" target="_blank" rel="noopener">Open experiment in a new tab ↗</a>
+ <label for="observations">Lab notebook</label>
+ <textarea id="observations" rows="4"></textarea>
+ <small>Notes stay here until you reload or leave this page. Download a copy to keep them.</small>
+ <button id="download">Download activity and notes</button>
+</dialog>
+<section class="mini-labs-path" id="mini-labs" aria-labelledby="mini-labs-heading">
     <div><h2 id="mini-labs-heading">Looking for Mini Labs?</h2><p>Try quick hands-on experiments with sets, functions, and derivatives on their own page.</p></div>
     <a href="math-mini-labs.html">Explore Mini Labs</a>
   </section>
