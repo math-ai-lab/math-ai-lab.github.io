@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Checkout Challenge · Python for Beginners | Math &amp; AI Lab</title><meta name="description" content="Build your first Python tool. Compare two shops, test the free-delivery threshold, and practise with a downloadable notebook.">
+<link rel="canonical" href="https://mathailab.pk/courses/python-for-beginners/lessons/lesson-01.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Math &amp; AI Lab"><meta property="og:title" content="The Checkout Challenge · Python for Beginners | Math &amp; AI Lab"><meta property="og:description" content="Build your first Python tool. Compare two shops, test the free-delivery threshold, and practise with a downloadable notebook."><meta property="og:url" content="https://mathailab.pk/courses/python-for-beginners/lessons/lesson-01.html"><meta property="og:image" content="https://mathailab.pk/assets/share-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/menu.css"><link rel="stylesheet" href="/footer.css?v=shared-1"><link rel="stylesheet" href="/courses/python-for-beginners/python.css"><script defer src="/menu.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="https://mathailab.pk/">Home</a><a href="/about.html">About</a><a aria-current="page" href="/courses.html">Learning</a><a href="/artifacts.html">Interactive Labs</a><a href="/youtube.html">Video Library</a><a href="/research.html">Research</a><a href="/blogs.html">Blogs</a><a href="/collaborations.html">Collaborations</a><a href="/contact.html">Contact</a></nav></header>
+<main id="main" class="py-page"><nav class="py-breadcrumb" aria-label="Breadcrumb"><a href="/courses.html">Courses &amp; Learning</a><span aria-hidden="true"> / </span><a href="../index.html">Python for Beginners</a><span aria-hidden="true"> / </span><span aria-current="page">Lesson 1</span></nav>
+<section class="py-hero"><p class="py-kicker">Lesson 01 · About 20 min · No experience needed</p><h1>The Checkout Challenge</h1><p>Your cart costs Rs 950. Could adding an item worth Rs 50 make the final bill <em>lower</em>?</p><div class="py-actions"><a class="py-btn" href="#try">Try it online</a><a class="py-btn py-outline" href="../workbooks/lesson-01-checkout-challenge.ipynb" download="Python_for_Beginners_Lab_01_Checkout_Challenge.ipynb">Download workbook (.ipynb)</a></div></section>
+<section id="try" class="py-panel"><h2>Predict before you code</h2><style>
+
+#checkout-lab{font:1rem/1.45 system-ui,sans-serif;color:#172641;background:#f4f8fe;border:1px solid #ccd9ec;border-radius:18px;padding:clamp(12px,3vw,24px);max-width:740px;margin:auto}
+#checkout-lab *{box-sizing:border-box}
+#checkout-lab p{margin:0 0 .8rem}
+#checkout-lab fieldset{margin:.75rem 0;border:0;padding:0;min-width:0}
+#checkout-lab legend{font-weight:750;margin-bottom:.4rem}
+#checkout-lab button{font:inherit;font-weight:650;background:#fff;color:#183461;border:1px solid #9fb4d4;border-radius:11px;padding:.5rem .65rem;min-height:44px;cursor:pointer;text-align:center}
+#checkout-lab button[aria-pressed=true]{background:#153c77;border-color:#153c77;color:#fff}
+#checkout-lab button:focus-visible{outline:3px solid #7e4ac0;outline-offset:2px}
+#checkout-lab .choices{display:flex;flex-wrap:wrap;gap:.45rem}
+#checkout-lab .result{padding:.7rem .85rem;border-radius:10px;background:#e2edff;min-height:3rem;overflow-wrap:anywhere}
+#checkout-lab .rules{font-size:.92rem;color:#34496a}
+#checkout-lab [data-mission]{background:#153c77;color:#fff;border-color:#153c77;margin-top:.45rem}
+#checkout-lab [data-delta]{margin-top:.7rem}
+#checkout-lab [hidden]{display:none!important}
+</style>
+<div id="checkout-lab">
+<p class="rules"><strong>Shop A:</strong> Rs&nbsp;150 delivery; free at Rs&nbsp;1,000 or more. <strong>Shop B:</strong> Rs&nbsp;60 delivery.</p>
+<fieldset><legend>1. Set the basket price</legend><div class="choices">
+<button type="button" data-basket="950" aria-pressed="true">Rs 950</button><button type="button" data-basket="999" aria-pressed="false">Rs 999</button><button type="button" data-basket="1000" aria-pressed="false">Rs 1,000</button><button type="button" data-basket="1001" aria-pressed="false">Rs 1,001</button>
+</div></fieldset>
+<fieldset><legend>2. Predict which shop is cheaper</legend><div class="choices"><button type="button" data-guess="A">Shop A</button><button type="button" data-guess="B">Shop B</button></div></fieldset>
+<p class="result" data-result role="status" aria-live="polite">Basket: Rs 950. Pick a shop to check your prediction.</p>
+<button type="button" data-mission>Reveal the Rs 50 challenge</button>
+<p class="result" data-delta role="status" aria-live="polite" hidden></p>
+</div>
+<script>
+(() => {
+  const root=document.getElementById("checkout-lab");
+  const result=root.querySelector("[data-result]");
+  const delta=root.querySelector("[data-delta]");
+  const controls=[...root.querySelectorAll("[data-basket]")];
+  let basket=950;
+  const fmt=(n)=>"Rs "+n.toLocaleString("en-PK");
+  const totals=(n)=>[n+(n>=1000?0:150),n+60];
+  controls.forEach(button=>button.addEventListener("click",()=>{
+    basket=Number(button.dataset.basket);
+    controls.forEach(x=>x.setAttribute("aria-pressed",String(x===button)));
+    result.textContent="Basket: "+fmt(basket)+". Pick a shop to check your prediction.";
+    delta.hidden=true;
+  }));
+  root.querySelectorAll("[data-guess]").forEach(button=>button.addEventListener("click",()=>{
+    const [a,b]=totals(basket);
+    const winner=a<b?"A":b<a?"B":"tie";
+    const lead=winner===button.dataset.guess?"Correct. ":"Not this time. ";
+    result.textContent=lead+(winner==="tie"?"It’s a tie. ":"Shop "+winner+" is cheaper. ")+"Shop A: "+fmt(a)+" · Shop B: "+fmt(b)+". "+(basket>=1000?"Shop A delivery is free.":"Shop A still charges for delivery.");
+  }));
+  root.querySelector("[data-mission]").addEventListener("click",()=>{
+    const before=Math.min(...totals(950));
+    const after=Math.min(...totals(1000));
+    delta.hidden=false;
+    delta.textContent="At Rs 950, the cheapest checkout is "+fmt(before)+". Add a Rs 50 item and it drops to "+fmt(after)+". Free delivery means you pay "+fmt(before-after)+" less overall.";
+  });
+})();
+</script><noscript><p>The online preview needs JavaScript. You can still follow all the steps and download the workbook.</p></noscript></section>
+<section class="py-panel"><h2>Build it in Python</h2><p><strong>What you’ll build:</strong> A Python program that compares two shops, picks the cheaper one, and handles a tie. About 20 minutes. No coding experience needed.</p><p>Open the notebook in Jupyter or use <strong>File → Upload notebook</strong> in <a href="https://colab.research.google.com/">Google Colab</a>. Click <strong>▶</strong> next to a code cell to run it. Its output appears underneath.</p>
+<h3>1. Start with two totals</h3><p>Same products, same prices, different delivery fees. Shop A charges 150 rupees; Shop B charges 60. Run the first workbook cell, then change the basket from 950 to 720. Which shop wins? Does changing the basket alone change the winner in this version?</p><pre><code>basket = 950
+print(&quot;Shop A:&quot;, basket + 150)
+print(&quot;Shop B:&quot;, basket + 60)</code></pre><p><code>basket</code> is a name for the price. Change it once and both totals update when you run the cell again.</p>
+<h3>2. Add one rule</h3><p>Shop A now offers free delivery when the basket reaches 1,000 rupees. Shop B still charges 60. Here is the part of the program that changes Shop A’s fee:</p><pre><code>delivery_a = 150
+
+if basket &gt;= 1000:
+    delivery_a = 0</code></pre><p>Read <code>&gt;=</code> as <strong>“at least.”</strong> The indented line runs only when that rule is true. In the workbook, run the full comparison at <strong>999</strong>, <strong>1,000</strong>, and <strong>1,001</strong>. Predict the winner each time. Where does it switch?</p>
+<h3>3. Break it on purpose</h3><p>Replace <code>&gt;=</code> with <code>&gt;</code>. Which of your three test baskets now gives the wrong recommendation? Restore the original rule and rerun. Then make the shops charge the same delivery fee below the cutoff and check that the program says <strong>“Same price.”</strong></p><h3>4. Solve the 50-rupee puzzle</h3><p>Find the cheapest checkout with the 950-rupee basket. Add the item by setting <code>basket = 950 + 50</code> and compare the <strong>cheapest total before and after</strong>, not just the delivery fees.</p><p><strong>Stretch:</strong> Make the program say how much more you’d need to add to qualify for free delivery, but only when the basket is below the cutoff.</p>
+<details class="py-check"><summary>Check your results after trying</summary><ul><li><strong>999 rupees:</strong> Shop B wins, 1,059 versus 1,149.</li><li><strong>1,000 rupees:</strong> Shop A wins, 1,000 versus 1,060. This is the case that <code>&gt;</code> gets wrong.</li><li><strong>1,001 rupees:</strong> Shop A wins, 1,001 versus 1,061.</li><li><strong>The extra item:</strong> The cheapest checkout drops from 1,010 to 1,000. You added an item and paid 10 rupees less overall.</li></ul></details></section>
+<p><a href="../index.html">← All Python lessons</a></p></main>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/youtube.html">Video lessons</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer></body></html>
