@@ -26,7 +26,7 @@ def feed(mode, heading):
     return f'<section class="lab-feed" data-feed="{mode}"><h2>{heading}</h2><div class="feed-rail" tabindex="0" aria-label="{heading}"></div></section>'
 
 def page(file,title,body):
-    links = [('Home', 'index.html'), ('About', 'about.html'), ('Interactive Tools', 'artifacts.html'), ('Research', 'research.html'), ('Collaborations', 'collaborations.html'), ('Learning', 'courses.html'), ('Blogs', 'blogs.html'), ('Channel', 'youtube.html'), ('Contact', 'contact.html')]
+    links = [('Home', 'index.html'), ('About', 'about.html'), ('Interactive Tools', 'artifacts.html'), ('Research', 'research.html'), ('Collaborations', 'collaborations.html'), ('Learning', 'courses.html'), ('Blogs', 'blogs.html'), ('Video Library', 'youtube.html'), ('Contact', 'contact.html')]
     sections = {'learning.html':'courses.html','what-does-gpt-learn.html':'blogs.html'}
     for tool in ['locate-the-fault','mathematical-workbench','prime-lock','thinkxp','math-mini-labs']:
         sections[tool+'.html']='artifacts.html'
@@ -78,7 +78,7 @@ catalog = catalog.replace('<!-- SHEAR -->', scanner(True))
 catalog = catalog.replace('<!-- ROTATION -->', learning())
 page('courses.html', 'Courses & Learning', catalog)
 
-page('youtube.html','YouTube','<article class="inner video-hub">'+(root / 'youtube-playlists.html').read_text()+feed('videos','Latest three uploads')+'</article>')
+page('youtube.html','Video Library','<article class="inner video-hub">'+(root / 'youtube-playlists.html').read_text()+feed('videos','Latest three uploads')+'</article>')
 page('blogs.html','Blogs',(root/'blogs-index.html').read_text())
 page('what-does-gpt-learn.html','What Does GPT Actually Learn?',(root/'reader.html').read_text())
 (root/'learning.html').write_text((root/'courses.html').read_text())
