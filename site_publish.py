@@ -186,11 +186,16 @@ def transform(path, html, footer):
     head.append('<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">')
     return re.sub(r'\s*</head>',lambda m:'\n'+'\n'.join(head)+'\n</head>',html,count=1,flags=re.I)
 
+def add_tutor(path,html):
+    if path==ROOT/'tutor.html' or 'src="/tutor-launch.js"' in html:
+        return html
+    return re.sub(r'</body>', '<script defer src="/tutor-launch.js"></script>\n</body>', html, count=1, flags=re.I)
+
 def sync():
     footer=(ROOT/'footer.html').read_text().strip()
     paths=page_paths()
     for path in paths:
-        path.write_text(transform(path,path.read_text(),footer))
+        path.write_text(add_tutor(path,transform(path,path.read_text(),footer)))
     urls=dict.fromkeys(canonical(path) for path in paths)
     previous=(ROOT/'sitemap.xml').read_text() if (ROOT/'sitemap.xml').exists() else ''
     order=re.findall(r'<loc>(.*?)</loc>',previous)

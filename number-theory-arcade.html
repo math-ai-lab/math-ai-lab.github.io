@@ -201,4 +201,5 @@ tabIds.forEach((t,i)=>{click(t,()=>pick(i,false));el(t).addEventListener("keydow
 function pickFromLink(){pick(location.hash==="#scan"?1:0,false);}
 window.addEventListener("hashchange",()=>{if(["#pack","#scan"].includes(location.hash))pickFromLink()});
 pickFromLink();drawPacking();drawRepair();ready();
-</script></body></html>
+</script><script defer src="/tutor-launch.js"></script>
+</body></html>
