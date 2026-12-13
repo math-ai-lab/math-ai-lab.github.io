@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Embeddings and group summaries | Linear Algebra for Data Science | Math &amp; AI Lab</title><meta name="description" content="Build species centroids and compare two weighted summaries."><link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="../discrete-mathematics-for-ai/lectures/lesson-guide.css?v=1"><script defer src="progress.js" data-lesson="9"></script><script defer src="investigate.js"></script>
+<link rel="canonical" href="https://mathailab.pk/courses/linear-algebra-for-data-science/lesson-09.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/courses/linear-algebra-for-data-science/lesson-09.html">
+<meta property="og:title" content="Embeddings and group summaries | Linear Algebra for Data Science | Math &amp; AI Lab">
+<meta property="og:description" content="Build species centroids and compare two weighted summaries.">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Embeddings and group summaries | Linear Algebra for Data Science | Math &amp; AI Lab">
+<meta name="twitter:description" content="Build species centroids and compare two weighted summaries.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Linear Algebra for Data Science</a></nav>
+<header class="cover"><div class="eyebrow">Data science · Undergraduate · Lesson 09</div><h1>Linear Algebra for Data Science</h1><h2>Embeddings and group summaries</h2>
+<p class="meta"><strong>Dr. Muhammad Asad Iqbal</strong> · Original instructor<br>Course revision in collaboration with Dr. Hira Benish</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
+<div class="toolbar"><div class="toolbar-inner"><strong>Lesson 09 · Group weights</strong><span><a href="#opening">Begin reading</a><a href="guide-09.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
+<div class="lesson-guide"><section id="lesson-guide" class="chapter lesson-start-panel"><span class="lesson-guide-eyebrow">Start here · Lesson 09</span><h2>Predict → Read → Try → Check</h2><p class="lesson-guide-scenario">Why does the equal-group mean equal the overall mean here?~The species are identical~The group sizes are equal~The units are centimetres~1~There are 50 records in each group.</p><ol class="lesson-guide-steps"><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Predict</h3><a href="#opening">Consider the scenario</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><a href="#worked">Follow both examples</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><a href="#activity">Change one input</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><a href="#checkpoint">Test your reasoning</a></li></ol></section></div>
+<div class="layout"><nav class="toc" aria-label="Chapter contents"><h2>Contents</h2><a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Learning objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Mathematical concepts</a><a href="#definitions">06 Definitions and notation</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real-world application</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python and Google Colab</a><a href="#activity">12 Interactive investigation</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistake</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge problem</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav><main><section class="chapter" id="opening"><h2>01 · Opening scenario</h2><p class="lead">A collection summary overrepresents one species after the sampling plan changes. You need to explain the shift.</p><div class="think">Why does the equal-group mean equal the overall mean here?~The species are identical~The group sizes are equal~The units are centimetres~1~There are 50 records in each group.</div></section>
+<section class="chapter" id="why"><h2>02 · Why this matters</h2>There are 50 records in each group.</section>
+<section class="chapter" id="objectives"><h2>03 · Learning objectives</h2>Build species centroids and compare two weighted summaries.</section>
+<section class="chapter" id="intuition"><h2>04 · Intuition</h2>Imagine placing masses at the three centroids. A larger mass pulls the centre toward its group.</section>
+<section class="chapter" id="concepts"><h2>05 · Mathematical concepts</h2>An embedding assigns each record a vector. A nonnegative weighted sum with weights adding to one gives a convex combination. Equal weights produce the centroid. Unequal weights change what the summary represents.</section>
+<section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">A summary vector is w₁c₁ + w₂c₂ + w₃c₃ with nonnegative weights summing to one.</div><b>Centroid</b> · The coordinatewise mean of a group.<br><b>Weight</b> · The contribution of a record or group to an aggregate.</section>
+<section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">Species          Mean length
+Setosa               1.462
+Versicolor           4.260
+Virginica            5.552</pre></section>
+<section class="chapter" id="worked"><h2>08 · Worked examples</h2><h3>01 · Group weights</h3><ol><li>Mean petal length is 1.462 cm for setosa, 4.260 for versicolor and 5.552 for virginica.</li><li>Equal group weights give 3.758 cm.</li><li>Weights (0.5,0.25,0.25) give 3.184 cm.</li><li>The observations did not change.</li></ol><h3>02 · Change the conditions</h3>Giving all the weight to virginica produces 5.552 cm. This is the upper endpoint for a convex mixture of the three means.</section>
+<section class="chapter" id="systems"><h2>09 · Real-world application</h2>A regional report may weight district averages by population.</section>
+<section class="chapter" id="computing"><h2>10 · Computing connection</h2>An attention layer also forms weighted combinations of value vectors. Its weights can depend on the query.</section>
+<section class="chapter" id="python"><h2>11 · Python and Google Colab</h2><p id="dataset">Data · R. A. Fisher, <a href="https://doi.org/10.24432/C56C76">Iris</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We use the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html">scikit-learn version</a> with corrected measurements. The CSV adds column headings and species names.</p>Predict the output before running this in a Python 3 notebook with NumPy and scikit-learn installed.<pre><code>import numpy as np
+from sklearn.datasets import load_iris
+X,y = load_iris(return_X_y=True)
+G = np.array([X[y==k].mean(0) for k in range(3)])
+print(G[:,2])
+print(np.array([.5,.25,.25]) @ G[:,2])</code></pre>Change one input. Explain the difference using the formula above.</section>
+<section class="chapter" id="activity"><h2>12 · Interactive investigation</h2><p>What happens as the setosa share grows?</p><label for="vary">Setosa share in percent with remaining weight split equally<output id="parameter"></output></label><input id="vary" type="range"><output id="result" for="vary"></output><p>Record three trials and explain the pattern in your own words.</p></section>
+<section class="chapter" id="check"><h2>13 · Check your understanding</h2><details><summary>Can a convex mixture exceed the largest component mean?</summary><p>No. Every component is bounded by that maximum and the weights sum to one.</p></details></section>
+<section class="chapter" id="mistakes"><h2>14 · Common mistake</h2><div class="think">A centroid need not be an actual observation.</div></section>
+<section class="chapter" id="practice"><h2>15 · Practice problems</h2>Give virginica half the weight and split the rest equally. Compare the new summary with 3.758. <section class="study" id="checkpoint"><small>Independent practice · Lesson 9</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="2"><legend>1. Which condition makes a weighted sum a convex combination?</legend><button type="button">All weights equal zero</button><button type="button">Only positive scores</button><button type="button">Nonnegative weights summing to one</button><p role="status" data-why="These constraints keep the point inside the convex hull."></p></fieldset><fieldset data-key="1"><legend>2. Why does the equal-group mean equal the overall mean here?</legend><button type="button">The species are identical</button><button type="button">The group sizes are equal</button><button type="button">The units are centimetres</button><p role="status" data-why="There are 50 records in each group."></p></fieldset><noscript><details><summary>Answer key</summary><p>Nonnegative weights summing to one. These constraints keep the point inside the convex hull.</p><p>The group sizes are equal. There are 50 records in each group.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-10.html">Next · Decision thresholds and error costs →</a><a href="./">My progress</a></div></section>
+<section class="chapter" id="mission"><h2>16 · Mini mission</h2>A regional report may weight district averages by population. Give two defensible weighting plans.</section>
+<section class="chapter" id="challenge"><h2>17 · Challenge problem</h2>Show that weighting group means by group sizes reproduces the pooled mean.<details><summary>Compare your solution</summary><p>Multiplying each mean by its group size recovers the group sum. Add those sums and divide by the total count.</p></details></section>
+<section class="chapter" id="summary"><h2>18 · Summary</h2>Report both the group means and the weights behind a summary.</section>
+<section class="chapter" id="map"><h2>19 · Concept map</h2><div class="lens">Centroid → Weight → Group weights</div></section>
+<section class="chapter" id="terms"><h2>20 · Key terms</h2><dl><dt><b>Centroid</b></dt><dd>The coordinatewise mean of a group.</dd><dt><b>Weight</b></dt><dd>The contribution of a record or group to an aggregate.</dd></dl></section>
+<section class="chapter" id="next"><h2>21 · What comes next</h2><a href="lesson-10.html">Decision thresholds and error costs →</a> Which flowers should be sent for a second visual review?</section>
+</main></div>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>

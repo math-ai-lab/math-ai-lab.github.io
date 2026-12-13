@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Least squares and residual plots | Linear Algebra for Data Science | Math &amp; AI Lab</title><meta name="description" content="Fit a line, calculate residuals and check the domain of interpretation."><link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="../discrete-mathematics-for-ai/lectures/lesson-guide.css?v=1"><script defer src="progress.js" data-lesson="6"></script><script defer src="investigate.js"></script>
+<link rel="canonical" href="https://mathailab.pk/courses/linear-algebra-for-data-science/lesson-06.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/courses/linear-algebra-for-data-science/lesson-06.html">
+<meta property="og:title" content="Least squares and residual plots | Linear Algebra for Data Science | Math &amp; AI Lab">
+<meta property="og:description" content="Fit a line, calculate residuals and check the domain of interpretation.">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Least squares and residual plots | Linear Algebra for Data Science | Math &amp; AI Lab">
+<meta name="twitter:description" content="Fit a line, calculate residuals and check the domain of interpretation.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Linear Algebra for Data Science</a></nav>
+<header class="cover"><div class="eyebrow">Data science · Undergraduate · Lesson 06</div><h1>Linear Algebra for Data Science</h1><h2>Least squares and residual plots</h2>
+<p class="meta"><strong>Dr. Muhammad Asad Iqbal</strong> · Original instructor<br>Course revision in collaboration with Dr. Hira Benish</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
+<div class="toolbar"><div class="toolbar-inner"><strong>Lesson 06 · Residuals</strong><span><a href="#opening">Begin reading</a><a href="guide-06.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
+<div class="lesson-guide"><section id="lesson-guide" class="chapter lesson-start-panel"><span class="lesson-guide-eyebrow">Start here · Lesson 06</span><h2>Predict → Read → Try → Check</h2><p class="lesson-guide-scenario">What is the predicted width at length 5?~5 cm~0.416 cm~About 1.716 cm~2~Multiply the slope by 5 and add the intercept.</p><ol class="lesson-guide-steps"><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Predict</h3><a href="#opening">Consider the scenario</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><a href="#worked">Follow both examples</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><a href="#explorer">Open the lab</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><a href="#checkpoint">Test your reasoning</a></li></ol></section></div>
+<div class="layout"><nav class="toc" aria-label="Chapter contents"><h2>Contents</h2><a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Learning objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Mathematical concepts</a><a href="#definitions">06 Definitions and notation</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real-world application</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python and Google Colab</a><a href="#activity">12 Interactive investigation</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistake</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge problem</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav><main><section class="chapter" id="opening"><h2>01 · Opening scenario</h2><p class="lead">A report proposes one trend line for all species. You must inspect which measurements it misses.</p><div class="think">What is the predicted width at length 5?~5 cm~0.416 cm~About 1.716 cm~2~Multiply the slope by 5 and add the intercept.</div></section>
+<section class="chapter" id="why"><h2>02 · Why this matters</h2>Multiply the slope by 5 and add the intercept.</section>
+<section class="chapter" id="objectives"><h2>03 · Learning objectives</h2>Fit a line, calculate residuals and check the domain of interpretation.</section>
+<section class="chapter" id="intuition"><h2>04 · Intuition</h2>The vertical gap compares what happened with what the line predicted at the same length.</section>
+<section class="chapter" id="concepts"><h2>05 · Mathematical concepts</h2>Predict width from length using an intercept and slope. Least squares minimises the sum of squared vertical residuals. A residual plot can reveal patterns hidden by one summary error.</section>
+<section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">With intercept and slope, the least squares residual is orthogonal to both design columns.</div><b>Residual</b> · Observation minus fitted value.<br><b>Extrapolation</b> · Using a fitted relationship beyond the range of observed inputs.</section>
+<section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">Length       Fitted width
+  3.0           0.884
+  5.0           1.716
+  6.0           2.131</pre><div id="explorer" class="lens"><h3>Iris data explorer</h3><p>Select a feature pair, then compare the pooled trend with one species.</p>
+<canvas id="plot" width="720" height="540" aria-label="Iris scatter plot. Measurements are in centimetres. Numerical results are below."></canvas>
+<p>● Setosa &nbsp; ■ Versicolor &nbsp; ▲ Virginica<br>Identical coordinates overlap.</p>
+<div id="controls"><div ><label>Feature pair <select id="pair"><option value="2">Petals</option><option value="0">Sepals</option></select></label><label>Species <select id="group"><option value="-1">All species</option><option value="0">Setosa</option><option value="1">Versicolor</option><option value="2">Virginica</option></select></label><label><input type="checkbox" id="fit"> Show regression line</label></div>
+<div hidden><label>Flag lengths at or above <output id="tv"></output><input type="range" id="threshold" min="1" max="7" step=".1"></label><label>Cost per miss <output id="cv"></output><input type="range" id="cost" min="0" max="10" step="1"></label><p>Each false positive costs one unit. The review budget is 50 flowers.</p></div></div>
+<button id="reset">Reset</button><p id="metrics" role="status"></p><p id="interpret"></p><a href="iris.csv" download>Download observations (CSV)</a></div>
+</section>
+<section class="chapter" id="worked"><h2>08 · Worked examples</h2><h3>01 · Residuals</h3><ol><li>The fitted width in centimetres is approximately −0.3631 + 0.4158L.</li><li>At length 5 the prediction is 1.716 cm.</li><li>For a hypothetical width of 1.9 the observed-minus-fitted residual is about +0.184 cm.</li></ol><h3>02 · Change the conditions</h3>At length zero the line predicts a negative width. That length lies outside the observed range and shows why the model needs boundaries.</section>
+<section class="chapter" id="systems"><h2>09 · Real-world application</h2>A calibration curve may work within an instrument’s tested range only.</section>
+<section class="chapter" id="computing"><h2>10 · Computing connection</h2>Inspect residuals by species as well as by fitted value.</section>
+<section class="chapter" id="python"><h2>11 · Python and Google Colab</h2><p id="dataset">Data · R. A. Fisher, <a href="https://doi.org/10.24432/C56C76">Iris</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We use the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html">scikit-learn version</a> with corrected measurements. The CSV adds column headings and species names.</p>Predict the output before running this in a Python 3 notebook with NumPy and scikit-learn installed.<pre><code>import numpy as np
+from sklearn.datasets import load_iris
+X,y = load_iris(return_X_y=True)
+L,W = X[:,2:].T
+A = np.column_stack([np.ones(len(L)),L])
+a,b = np.linalg.lstsq(A,W,rcond=None)[0]
+print(a,b,W[50]-(a+b*L[50]))</code></pre>Change one input. Explain the difference using the formula above.</section>
+<section class="chapter" id="activity"><h2>12 · Interactive investigation</h2><p>Compare predictions at 3 and 5 cm.</p><label for="vary">Petal length for prediction in centimetres<output id="parameter"></output></label><input id="vary" type="range"><output id="result" for="vary"></output><p>Record three trials and explain the pattern in your own words.</p></section>
+<section class="chapter" id="check"><h2>13 · Check your understanding</h2><details><summary>Why does the sum of the residuals approach zero?</summary><p>The intercept adds a column of ones. The residual is perpendicular to that column.</p></details></section>
+<section class="chapter" id="mistakes"><h2>14 · Common mistake</h2><div class="think">A strong pooled correlation does not establish the quality of a prediction on unseen data.</div></section>
+<section class="chapter" id="practice"><h2>15 · Practice problems</h2>Use sample 51 with length 4.7 and width 1.4. Find its residual and interpret the sign. <section class="study" id="checkpoint"><small>Independent practice · Lesson 6</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="0"><legend>1. What does a positive residual mean here?</legend><button type="button">Observed width is greater</button><button type="button">The slope is negative</button><button type="button">Prediction is exact</button><p role="status" data-why="The residual is observed minus fitted."></p></fieldset><fieldset data-key="2"><legend>2. What is the predicted width at length 5?</legend><button type="button">5 cm</button><button type="button">0.416 cm</button><button type="button">About 1.716 cm</button><p role="status" data-why="Multiply the slope by 5 and add the intercept."></p></fieldset><noscript><details><summary>Answer key</summary><p>Observed width is greater. The residual is observed minus fitted.</p><p>About 1.716 cm. Multiply the slope by 5 and add the intercept.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-07.html">Next · Covariance and principal directions →</a><a href="./">My progress</a></div></section>
+<section class="chapter" id="mission"><h2>16 · Mini mission</h2>A calibration curve may work within an instrument’s tested range only. Mark a region where extrapolation fails.</section>
+<section class="chapter" id="challenge"><h2>17 · Challenge problem</h2>What slope is obtained if the predictor is converted to millimetres and width stays in centimetres?<details><summary>Compare your solution</summary><p>Divide the original slope by ten. The intercept and fitted widths stay the same.</p></details></section>
+<section class="chapter" id="summary"><h2>18 · Summary</h2>Interpret a fit alongside its units, residuals and domain.</section>
+<section class="chapter" id="map"><h2>19 · Concept map</h2><div class="lens">Residual → Extrapolation → Residuals</div></section>
+<section class="chapter" id="terms"><h2>20 · Key terms</h2><dl><dt><b>Residual</b></dt><dd>Observation minus fitted value.</dd><dt><b>Extrapolation</b></dt><dd>Using a fitted relationship beyond the range of observed inputs.</dd></dl></section>
+<section class="chapter" id="next"><h2>21 · What comes next</h2><a href="lesson-07.html">Covariance and principal directions →</a> If we could plot just one petal coordinate, which direction would show the most spread?</section>
+</main></div>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>

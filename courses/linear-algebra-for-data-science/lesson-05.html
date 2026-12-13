@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Correlation as geometry | Linear Algebra for Data Science | Math &amp; AI Lab</title><meta name="description" content="Compare overall and subgroup correlations geometrically."><link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="../discrete-mathematics-for-ai/lectures/lesson-guide.css?v=1"><script defer src="progress.js" data-lesson="5"></script><script defer src="investigate.js"></script>
+<link rel="canonical" href="https://mathailab.pk/courses/linear-algebra-for-data-science/lesson-05.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/courses/linear-algebra-for-data-science/lesson-05.html">
+<meta property="og:title" content="Correlation as geometry | Linear Algebra for Data Science | Math &amp; AI Lab">
+<meta property="og:description" content="Compare overall and subgroup correlations geometrically.">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Correlation as geometry | Linear Algebra for Data Science | Math &amp; AI Lab">
+<meta name="twitter:description" content="Compare overall and subgroup correlations geometrically.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Linear Algebra for Data Science</a></nav>
+<header class="cover"><div class="eyebrow">Data science · Undergraduate · Lesson 05</div><h1>Linear Algebra for Data Science</h1><h2>Correlation as geometry</h2>
+<p class="meta"><strong>Dr. Muhammad Asad Iqbal</strong> · Original instructor<br>Course revision in collaboration with Dr. Hira Benish</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
+<div class="toolbar"><div class="toolbar-inner"><strong>Lesson 05 · Correlation</strong><span><a href="#opening">Begin reading</a><a href="guide-05.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
+<div class="lesson-guide"><section id="lesson-guide" class="chapter lesson-start-panel"><span class="lesson-guide-eyebrow">Start here · Lesson 05</span><h2>Predict → Read → Try → Check</h2><p class="lesson-guide-scenario">Which value is closest to the pooled petal correlation?~0.96~0.10~−0.96~0~Both measurements tend to increase together.</p><ol class="lesson-guide-steps"><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Predict</h3><a href="#opening">Consider the scenario</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><a href="#worked">Follow both examples</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><a href="#explorer">Open the lab</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><a href="#checkpoint">Test your reasoning</a></li></ol></section></div>
+<div class="layout"><nav class="toc" aria-label="Chapter contents"><h2>Contents</h2><a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Learning objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Mathematical concepts</a><a href="#definitions">06 Definitions and notation</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real-world application</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python and Google Colab</a><a href="#activity">12 Interactive investigation</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistake</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge problem</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav><main><section class="chapter" id="opening"><h2>01 · Opening scenario</h2><p class="lead">An analyst sees a strong trend in the whole collection. A botanist asks whether the trend also holds within a species.</p><div class="think">Which value is closest to the pooled petal correlation?~0.96~0.10~−0.96~0~Both measurements tend to increase together.</div></section>
+<section class="chapter" id="why"><h2>02 · Why this matters</h2>Both measurements tend to increase together.</section>
+<section class="chapter" id="objectives"><h2>03 · Learning objectives</h2>Compare overall and subgroup correlations geometrically.</section>
+<section class="chapter" id="intuition"><h2>04 · Intuition</h2>View each centred column as an arrow. Similar deviations across observations align those arrows.</section>
+<section class="chapter" id="concepts"><h2>05 · Mathematical concepts</h2>Centre the two feature columns and compute the cosine of the angle between them. This is the Pearson correlation when both columns vary. Each column is a vector in the observation space.</section>
+<section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">r = (a · b)/(‖a‖ ‖b‖) for centred columns a and b.</div><b>Pearson correlation</b> · Cosine between centred nonconstant feature columns.<br><b>Subgroup</b> · Records sharing a specified attribute.</section>
+<section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">Pair                       r
+Petal length and width   0.963
+Sepal length and width  −0.118</pre><div id="explorer" class="lens"><h3>Iris data explorer</h3><p>Select a feature pair, then compare the pooled trend with one species.</p>
+<canvas id="plot" width="720" height="540" aria-label="Iris scatter plot. Measurements are in centimetres. Numerical results are below."></canvas>
+<p>● Setosa &nbsp; ■ Versicolor &nbsp; ▲ Virginica<br>Identical coordinates overlap.</p>
+<div id="controls"><div ><label>Feature pair <select id="pair"><option value="2">Petals</option><option value="0">Sepals</option></select></label><label>Species <select id="group"><option value="-1">All species</option><option value="0">Setosa</option><option value="1">Versicolor</option><option value="2">Virginica</option></select></label><label><input type="checkbox" id="fit"> Show regression line</label></div>
+<div hidden><label>Flag lengths at or above <output id="tv"></output><input type="range" id="threshold" min="1" max="7" step=".1"></label><label>Cost per miss <output id="cv"></output><input type="range" id="cost" min="0" max="10" step="1"></label><p>Each false positive costs one unit. The review budget is 50 flowers.</p></div></div>
+<button id="reset">Reset</button><p id="metrics" role="status"></p><p id="interpret"></p><a href="iris.csv" download>Download observations (CSV)</a></div>
+</section>
+<section class="chapter" id="worked"><h2>08 · Worked examples</h2><h3>01 · Correlation</h3><ol><li>For petal length and width the sample covariance is about 1.2956.</li><li>Divide by √(3.1163 × 0.5810) to get r ≈ 0.963.</li><li>The corresponding angle between centred columns is about 15.7°.</li></ol><h3>02 · Change the conditions</h3>For setosa, r is about 0.332. Its petal measurements occupy a much narrower region than the pooled cloud.</section>
+<section class="chapter" id="systems"><h2>09 · Real-world application</h2>School-wide patterns can differ from those within each class.</section>
+<section class="chapter" id="computing"><h2>10 · Computing connection</h2>Apply the same group filter to both coordinates before recomputing the means.</section>
+<section class="chapter" id="python"><h2>11 · Python and Google Colab</h2><p id="dataset">Data · R. A. Fisher, <a href="https://doi.org/10.24432/C56C76">Iris</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We use the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html">scikit-learn version</a> with corrected measurements. The CSV adds column headings and species names.</p>Predict the output before running this in a Python 3 notebook with NumPy and scikit-learn installed.<pre><code>import numpy as np
+from sklearn.datasets import load_iris
+X,y = load_iris(return_X_y=True)
+for P in [X,X[y==0]]:
+    A = P[:,2:]
+    print(np.corrcoef(A.T)[0,1])</code></pre>Change one input. Explain the difference using the formula above.</section>
+<section class="chapter" id="activity"><h2>12 · Interactive investigation</h2><p>Which angle indicates zero correlation?</p><label for="vary">Angle between centred columns in degrees<output id="parameter"></output></label><input id="vary" type="range"><output id="result" for="vary"></output><p>Record three trials and explain the pattern in your own words.</p></section>
+<section class="chapter" id="check"><h2>13 · Check your understanding</h2><details><summary>What happens if one centred column is multiplied by −1?</summary><p>The dot product changes sign and the norms remain fixed. The correlation reverses sign.</p></details></section>
+<section class="chapter" id="mistakes"><h2>14 · Common mistake</h2><div class="think">Correlation alone cannot identify a cause.</div></section>
+<section class="chapter" id="practice"><h2>15 · Practice problems</h2>Compare the petal correlation for setosa alone with the pooled result. Can the pooled score describe every species? <section class="study" id="checkpoint"><small>Independent practice · Lesson 5</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="1"><legend>1. What must be done before taking the cosine for Pearson correlation?</legend><button type="button">Sort the rows separately</button><button type="button">Centre both columns</button><button type="button">Multiply the columns</button><p role="status" data-why="Correlation uses deviations about each column mean."></p></fieldset><fieldset data-key="0"><legend>2. Which value is closest to the pooled petal correlation?</legend><button type="button">0.96</button><button type="button">0.10</button><button type="button">−0.96</button><p role="status" data-why="Both measurements tend to increase together."></p></fieldset><noscript><details><summary>Answer key</summary><p>Centre both columns. Correlation uses deviations about each column mean.</p><p>0.96. Both measurements tend to increase together.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-06.html">Next · Least squares and residual plots →</a><a href="./">My progress</a></div></section>
+<section class="chapter" id="mission"><h2>16 · Mini mission</h2>School-wide patterns can differ from those within each class. Draw two groups with different slopes.</section>
+<section class="chapter" id="challenge"><h2>17 · Challenge problem</h2>Why does adding 10 to every length leave r unchanged?<details><summary>Compare your solution</summary><p>The mean also increases by 10. Centred values remain exactly the same.</p></details></section>
+<section class="chapter" id="summary"><h2>18 · Summary</h2>Always name the population used to calculate a correlation.</section>
+<section class="chapter" id="map"><h2>19 · Concept map</h2><div class="lens">Pearson correlation → Subgroup → Correlation</div></section>
+<section class="chapter" id="terms"><h2>20 · Key terms</h2><dl><dt><b>Pearson correlation</b></dt><dd>Cosine between centred nonconstant feature columns.</dd><dt><b>Subgroup</b></dt><dd>Records sharing a specified attribute.</dd></dl></section>
+<section class="chapter" id="next"><h2>21 · What comes next</h2><a href="lesson-06.html">Least squares and residual plots →</a> Can a single line summarise the relationship between petal length and width?</section>
+</main></div>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>
