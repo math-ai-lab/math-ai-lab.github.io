@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Landmark distances in small graphs | Math &amp; AI Lab</title><meta name="description" content="Compare 348 landmark placements on paths, cycles and stars. Recreate every row with standard Python."><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="studio.css?v=compact-1"><link rel="stylesheet" href="news.css?v=motion2"><link rel="stylesheet" href="cinema.css?v=overview"><link rel="stylesheet" href="menu.css"><script defer src="menu.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mathailab.pk/landmark-data.html#page","url":"https://mathailab.pk/landmark-data.html","name":"Landmark distances in small graphs | Math & AI Lab","publisher":{"@id":"https://mathailab.pk/#organization"}},{"@type":"Organization","@id":"https://mathailab.pk/#organization","name":"Math & AI Lab","url":"https://mathailab.pk/"}]}</script>
+<link rel="canonical" href="https://mathailab.pk/landmark-data.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/landmark-data.html">
+<meta property="og:title" content="Landmark distances in small graphs | Math &amp; AI Lab">
+<meta property="og:description" content="Compare 348 landmark placements on paths, cycles and stars. Recreate every row with standard Python.">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Landmark distances in small graphs | Math &amp; AI Lab">
+<meta name="twitter:description" content="Compare 348 landmark placements on paths, cycles and stars. Recreate every row with standard Python.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="https://mathailab.pk/">Home</a><a href="courses.html">Learn</a><a href="artifacts.html">Interactive Labs</a><a aria-current="location" href="research.html">Research</a><a href="blogs.html">Insights</a><a href="about.html">About</a><a href="collaborations.html">Collaborate</a></nav></header><main id="main"><link rel="stylesheet" href="lab-grid.css?v=research-contours">
+<link rel="stylesheet" href="research-hub.css">
+<article class="research-notes hub"><section class="rh-head"><small>Reproducible examples · Version 1</small><h1>Landmark distances in small graphs</h1><p>Compare 348 landmark placements on paths, cycles and stars. Recreate every row with standard Python.</p><a href="research.html">← Research overview</a></section><section id="explore"><h2>Which vertices look alike?</h2><p>Vertices are numbered from 0. A path joins consecutive vertices. A cycle also joins the first and last. In a star, vertex 0 connects to every leaf.</p>
+<div id="landmark-view" hidden><div class="rh-fields"><label>Graph<select><option value="path">Path</option><option value="cycle">Cycle</option><option value="star">Star</option></select></label><label>Vertices<select><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label>Landmarks<select></select></label></div><output aria-live="polite"></output></div>
+<script defer src="landmark-view.js"></script>
+<p>Try the three-vertex path with landmark 1. Vertices 0 and 2 both have distance 1. Move the landmark to 0 and compare.</p></section>
+<section><small>Computed examples</small><h2>All one- and two-landmark choices</h2><div class="rh-grid"><div><strong>177</strong>All pairs distinguished</div><div><strong>156</strong>All adjacent pairs distinguished, with other ties</div><div><strong>15</strong>At least one adjacent pair tied</div></div>
+<p>Each family includes sizes 3 through 8. For each size n we count n singletons and n(n−1)/2 unordered pairs. The three-vertex path and star are isomorphic and appear under both family labels. These counts describe placements, not independent trials or model scores.</p></section>
+<section id="reproduce"><h2>Reproduce the data</h2><div class="rh-links"><a download href="landmark-examples.csv">Download CSV</a><a download href="landmark_examples.py">Download Python</a></div>
+<p>In the folder containing the script, run the following command in a terminal with Python 3.8 or later. No packages are required.</p><code>python3 landmark_examples.py &gt; reproduced.csv</code>
+<p>Compare the 348 data rows with the supplied CSV. The script computes shortest paths, builds signatures in increasing landmark order and checks every pair of vertices.</p>
+<details><summary>CSV column guide</summary><p><b>family</b> and <b>vertices</b> identify the graph. <b>landmarks</b> lists sensor IDs separated by colons. <b>local</b> and <b>global</b> are 1 for success and 0 for failure on adjacent pairs and all pairs respectively.</p><p><b>distinct_signatures</b> counts distinct distance vectors. <b>tied_pairs</b> counts indistinguishable unordered pairs. <b>ties</b> lists these pairs as space-separated a:b entries. Import landmarks and ties as text in spreadsheets.</p></details>
+<p>Suggested citation — Math &amp; AI Lab (2026). <em>Landmark distances in small graphs</em>, version 1. https://mathailab.pk/landmark-data.html</p>
+<a href="graph-reasoning.html">How these examples inform the AI study →</a></section></article></main>
+
+<script defer src="studio.js"></script>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Tools</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/youtube.html">Video lessons</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>

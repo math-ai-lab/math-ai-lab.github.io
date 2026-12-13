@@ -1,0 +1,26 @@
+.research-notes.hub{max-width:68rem;padding-inline:clamp(0px,2vw,22px);overflow-wrap:anywhere}
+.hub .rh-head{background:linear-gradient(120deg,#102341,#223e69 65%,#304477);color:white;border:0;padding:clamp(20px,4vw,46px);border-radius:20px;margin-top:0}
+.hub .rh-head h1,.hub .rh-head p,.hub .rh-head a{color:white}
+.hub .rh-head h1{font:500 clamp(32px,4.4vw,56px)/1.1 Georgia,serif;margin:12px 0}
+.hub small{font:750 12px/1.6 system-ui;letter-spacing:.08em;text-transform:uppercase}
+.hub .rh-head small{color:#91e6db}
+.hub .rh-links,.hub .rh-fields{display:flex;flex-wrap:wrap;gap:10px}
+.hub .rh-links a,.hub .rh-button{display:inline-flex;align-items:center;padding:10px 15px;min-height:44px;background:#17467e;color:white;border-radius:9px;text-decoration:none;font:650 15px/1.4 system-ui}
+.hub .rh-head .rh-links a{background:#e5faf7;color:#133c5c}
+.hub a:hover{text-decoration:underline}
+.hub :focus-visible{outline:3px solid #8470ea;outline-offset:3px}
+.hub section{scroll-margin-top:75px}
+.rh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}
+.rh-grid>div,.rh-record{padding:18px;border-radius:13px;background:#eaf4fa}
+.rh-grid>div:nth-child(2){background:#edeafe}
+.rh-grid>div:nth-child(3){background:#e2f6f0}
+.hub h3{font:650 22px/1.25 Georgia,serif;margin:6px 0;color:#173554}
+.hub .rh-record{margin-top:14px;background:#f1f5fb;border-left:4px solid #537eaa}
+.hub .rh-record p{margin:.5em 0}
+.hub a{font-weight:650;text-underline-offset:3px}
+.hub code{white-space:pre-wrap;overflow-wrap:anywhere;background:#e9eef7;padding:.2em}
+.rh-fields label{flex:1 1 160px;font-weight:650}
+.rh-fields select{display:block;width:100%;margin:6px 0;color:#123358;background:white;border:1px solid #829fb5;border-radius:8px;padding:10px;font:16px system-ui}
+.hub output{display:block;background:#e2f6f0;padding:18px;border-radius:12px;margin:12px 0;line-height:1.75}
+.hub .rh-grid strong{font:600 34px Georgia,serif;display:block}
+@media(max-width:560px){.hub.research-notes section{padding:16px}.hub .rh-record{padding:12px}}
