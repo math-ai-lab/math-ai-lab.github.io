@@ -84,6 +84,7 @@ function next(n){
   if(!done(target))return target;
  }
 }
+if(document.currentScript.dataset.tutor){startTutor({weeks,concepts,url,answer,passed,read});return}
 if(!week){
  const box=panel();
  document.querySelector('.current-lesson').before(box);
@@ -128,7 +129,7 @@ document.getElementById(guide(week)).after(bar);
 save('last',String(week));save('seen'+week,'1');
 function update(){
  const score=Number(passed(week,1))+Number(passed(week,2)),target=next(week);
- bar.innerHTML='<small>Week '+week+' of 14 · '+lesson[0]+'</small><div class="study-links"><a href="../#lectures">Course notes</a><a href="#checkpoint">Checkpoint · '+score+'/2</a><a href="../">My progress</a></div>';
+ bar.innerHTML='<small>Week '+week+' of 14 · '+lesson[0]+'</small><div class="study-links"><a href="../#lectures">Course notes</a><a href="#checkpoint">Checkpoint · '+score+'/2</a><a href="../">My progress</a><a href="../tutor.html?week='+week+'">Course tutor</a></div>';
  check.querySelector('.study-result').innerHTML='<strong>'+score+'/2 correct · '+total()+'/14 lessons complete</strong><p>'+status()+'</p>'+(score===2&&target?'<a class="study-go" href="'+url(target).split('/').pop()+'#'+guide(target)+'">Next · '+weeks[target-1][0]+' →</a> ':'')+'<a href="../">View progress</a>';
 }
 check.innerHTML='<small>Week '+week+' · Independent practice</small><h2>Lesson checkpoint</h2><p>Choose one answer per question. You can retry after reviewing the explanation.</p><div class="study-result" aria-live="polite"></div>';
@@ -143,7 +144,7 @@ lesson.slice(1).forEach(([id,prompt,choices,correct,why],idx)=>{
    b.setAttribute('aria-pressed',String(String(j)===value));
    b.dataset.correct=String(j===correct);
   });
-  group.querySelector('p').innerHTML=passed(week,i)?'✓ Correct. '+why:'Try again. '+why+' <a href="#'+id+'">Review this idea</a>';
+  group.querySelector('p').innerHTML=passed(week,i)?'✓ Correct. '+why:'Try again. '+why+' <a href="#'+id+'">Review this idea</a> · <a href="../tutor.html?topic='+((week-1)*2+i)+'">Practise with hints</a>';
  }
  choices.forEach((label,j)=>{
   const b=document.createElement('button');b.type='button';b.textContent=label;
