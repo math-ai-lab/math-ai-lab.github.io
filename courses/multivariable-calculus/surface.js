@@ -7,7 +7,7 @@ function draw(){
  document.querySelectorAll('.knobs input').forEach(e=>e.previousElementSibling.value=e.value);
  const u=Math.cos(t*rad),v=Math.sin(t*rad),C=Math.cos(a*rad),S=Math.sin(a*rad);
  const f=(i,j)=>i*i+s*j*j,z=f(x,y),slope=2*x*u+2*s*y*v;
- const project=([i,j,h])=>[430+118*(C*i+S*j),(s===1?486:350)+58*(S*i-C*j)-36*h];
+ const project=([i,j,h])=>[430+110*(C*i+S*j),(s===1?454:350)+60*(S*i-C*j)-32*h];
  const path=(points,col,w,fill)=>{
   c.beginPath();
   points.map(project).forEach(([p,q],k)=>k?c.lineTo(p,q):c.moveTo(p,q));
@@ -21,17 +21,49 @@ function draw(){
   tiles.push([S*i-C*j,p,f(i+.0625,j+.0625)]);
  }
  tiles.sort((a,b)=>a[0]-b[0]).forEach(([,p,h])=>path(p,'#c4fdff55',1.2,'hsl('+(221-9*h)+',62%,'+(43+2*h)+'%)'));
- c.font='bold 27px system-ui';c.fillStyle='white';c.textAlign='center';
- for(const [i,j,label] of [[2.3,0,'+x'],[-2.3,0,'−x'],[0,2.3,'+y'],[0,-2.3,'−y']]){
-  const [p,q]=project([i,j,f(i,j)*4/5.29]);c.fillText(label,p,q+8);
+ // All three axes intersect at the projected origin. Dots remain visible through the mesh.
+ c.save();
+ c.lineCap='round';
+ c.font=canvas.clientWidth<450?'bold 36px system-ui':'bold 28px system-ui';c.textAlign='center';c.textBaseline='middle';
+ const label=(pt,text,color)=>{
+  const [px,py]=project(pt);
+  c.strokeStyle='#091c32';c.lineWidth=8;c.strokeText(text,px,py);
+  c.fillStyle=color;c.fillText(text,px,py);
+ };
+ const axis=(v,name,col)=>{
+  const at=k=>v.map(t=>t*k);
+  c.setLineDash([.1,14]);
+  path([at(name==="z"&&s===1?-.56:-1),at(1)],'#081d39bc',7);
+  path([at(name==="z"&&s===1?-.56:-1),at(1)],col,5.4);
+  c.setLineDash([]);
+  const [ex,ey]=project(at(1)),[ox,oy]=project(at(0));
+  c.save();c.translate(ex,ey);c.rotate(Math.atan2(ey-oy,ex-ox));
+  c.fillStyle=col;c.beginPath();c.moveTo(4,0);c.lineTo(-13,8);c.lineTo(-13,-8);c.fill();c.restore();
+  label(at(1.09),name,col);
+  if(name!=='z')label(at(-1.09),'−'+name,col);
+ };
+ axis([3.08,0,0],'x','#b0fff0');
+ axis([0,3.08,0],'y','#ffe0ed');
+ axis([0,0,s===1?10:8],'z','#fff');
+ if(z!==0){
+  c.setLineDash([7,8]);path([[x,y,0],[x,y,z]],'#ffde70',3);c.setLineDash([]);
+  const [bx,by]=project([x,y,0]);c.fillStyle='#ffde70';c.beginPath();c.arc(bx,by,5,0,Math.PI*2);c.fill();
  }
- const line=[-.36,.36].map(k=>[x+k*u,y+k*v,z+k*slope]);
+ c.restore();
+ const line=[-.42,.42].map(k=>[x+k*u,y+k*v,z+k*slope]);
  path(line,'#172033',12);path(line,'#ffdf78',6);
  const [p,q]=project([x,y,z]);
  c.beginPath();c.arc(p,q,12,0,Math.PI*2);c.fillStyle='#ffdc69';c.fill();c.strokeStyle='#0b2238';c.lineWidth=4;c.stroke();
+ get('point').textContent='P = ('+[x,y,z].map(fmt).join(', ')+')';
+ get('meaning').textContent=(x===0&&y===0)?(s===1?'Minimum · all nearby heights are higher.':'Saddle · heights rise along x and fall along y.'):(Math.abs(slope)<1e-8?'Level to first order in this direction.':(slope>0?'Uphill':'Downhill')+' in this direction.');
  get('values').textContent='Height '+fmt(z)+'   ·   Gradient ('+fmt(2*x)+', '+fmt(2*s*y)+')   ·   Directional slope '+fmt(slope);
 }
 get('explorer').oninput=draw;
+get('steep').onclick=()=>{
+ const x=+get('cx').value,y=get('shape').value*get('cy').value;
+ if(!x&&!y){get('meaning').textContent='Every directional derivative is zero here. Move the point to find a unique steepest direction.';return}
+ get('theta').value=Math.round((Math.atan2(y,x)/rad+360)%360);draw();
+};
 get('zero').onclick=()=>{get('cx').value=get('cy').value=0;draw()};
 get('reset').onclick=()=>{get('shape').selectedIndex=0;document.querySelectorAll('.knobs input').forEach(e=>e.value=e.defaultValue);draw()};
 let anchor;

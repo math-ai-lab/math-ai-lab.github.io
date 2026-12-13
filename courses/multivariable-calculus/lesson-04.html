@@ -3,7 +3,7 @@
 <title>Optimisation and saddle points | Multivariable Calculus | Math &amp; AI Lab</title>
 <meta name="description" content="Does a flat tangent plane guarantee that you have found a minimum?">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/course-page.css">
-<link rel="stylesheet" href="structure.css">
+<link rel="stylesheet" href="structure.css?v=2">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css">
 <script defer src="progress.js" data-lesson="4"></script>
 <link rel="canonical" href="https://mathailab.pk/courses/multivariable-calculus/lesson-04.html">
@@ -22,68 +22,57 @@
 <meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
-</head><body class="study-page">
-<a class="course-skip" href="#main-content">Skip to course content</a>
-<header class="course-topbar">
-    <nav class="study-width course-topbar-inner" aria-label="Math &amp; AI Lab">
-        <a class="navbar-logo" href="https://mathailab.pk/"><svg aria-hidden="true" width="30" height="32" viewBox="0 0 32 34"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
-        <a class="all-courses" href="./">Multivariable Calculus <span aria-hidden="true">↗</span></a>
-    </nav>
-</header>
-<main id="main-content" tabindex="-1">
-    <section class="study-hero" aria-labelledby="course-title">
-        <div class="study-width study-hero-inner">
-            <div class="study-hero-copy">
-                <p class="study-eyebrow">Multivariable Calculus · Lesson 04 of 10</p>
-                <h1 id="course-title">Optimisation and saddle points</h1>
-                <p class="study-lede">Does a flat tangent plane guarantee that you have found a minimum?</p>
-                <dl class="study-meta"><div><dt>Study sequence</dt><dd>Predict · Test · Explain</dd></div></dl>
-            </div>
-            <div class="study-hero-mark" aria-hidden="true">
-                <svg viewBox="0 0 266 242" fill="none">
-                    <path d="M17 120H249M133 8V231M45 42L221 198M45 198L221 42" stroke="#9bb6d1" stroke-opacity=".27" stroke-dasharray="4 7"/>
-                    <path d="M133 26 229 82v94l-96 55-96-55V82z" stroke="#8eb5d1" stroke-opacity=".45"/>
-                    <path d="M133 49 205 91l-72 42-72-42z" fill="#27b8be"/>
-                    <path d="M61 91l72 42v76l-72-42z" fill="#235dc0"/>
-                    <path d="M133 133l72-42v76l-72 42z" fill="#6951c8"/>
-                    <circle cx="37" cy="82" r="4" fill="#9fe1db"/><circle cx="229" cy="176" r="4" fill="#a9b9ff"/><circle cx="133" cy="26" r="4" fill="#9fe1db"/>
-                </svg>
-                <span>Reason · Prove · Model</span>
-            </div>
-        </div>
-    </section>
-    <div class="study-width study-flow">
-        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#checkpoint">Checkpoint</a>Lab extension</nav>
- <section class="ds-box"><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>For a smooth function, solve ∇f = 0 for interior stationary points. At each, compute D = fₓₓ fᵧᵧ − (fₓᵧ)². If D is positive, the sign of fₓₓ distinguishes a minimum (+) from a maximum (−). Negative D gives a saddle. Zero is inconclusive. Check boundaries separately.</p>
- <h3 id="worked">Worked example</h3><pre>f(−1,0)   f(0,0)   f(1,0)
+<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="../discrete-mathematics-for-ai/lectures/lesson-guide.css?v=1"><script defer src="investigate.js"></script></head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Multivariable Calculus</a></nav>
+<header class="cover"><div class="eyebrow">Mathematics · Undergraduate · Lesson 04</div><h1>Multivariable Calculus</h1><h2>Optimisation and saddle points</h2>
+<p class="meta"><strong>Ghulam Murtaza</strong> · Original course instructor<br>Course revision in collaboration with Dr. Hira Benish</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
+<div class="toolbar"><div class="toolbar-inner"><strong>Lesson 04 · Curvature test</strong><span><a href="#opening">Begin reading</a><a href="guide-04.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
+<div class="lesson-guide"><section id="lesson-guide" class="chapter lesson-start-panel"><span class="lesson-guide-eyebrow">Start here · Lesson 04</span><h2>Predict → Read → Try → Check</h2><p class="lesson-guide-scenario">Does a flat tangent plane guarantee that you have found a minimum?</p><ol class="lesson-guide-steps"><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Predict</h3><a href="#opening">Consider the scenario</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><a href="#worked">Follow both examples</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><a href="#explorer">Explore the surface</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><a href="#checkpoint">Test your reasoning</a></li></ol></section></div>
+<div class="layout"><nav class="toc" aria-label="Chapter contents"><h2>Contents</h2><a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Learning objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Mathematical concepts</a><a href="#definitions">06 Definitions and notation</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real-world application</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python and Google Colab</a><a href="#activity">12 Interactive investigation</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistake</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge problem</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav><main><section class="chapter" id="opening"><h2>01 · Opening scenario</h2><p class="lead">A surface-fitting routine stops because both partial derivatives vanish. You must decide whether it has found the smallest error.</p><div class="think">Does a flat tangent plane guarantee that you have found a minimum?</div></section>
+<section class="chapter" id="why"><h2>02 · Why this matters</h2>An optimisation routine can stop at a saddle even when a lower value is nearby.</section>
+<section class="chapter" id="objectives"><h2>03 · Learning objectives</h2>Classify stationary points using both a curvature test and a comparison along paths.</section>
+<section class="chapter" id="intuition"><h2>04 · Intuition</h2>Slice a surface in two directions. A bowl rises on both slices. A saddle rises on one and falls on another.</section>
+<section class="chapter" id="concepts"><h2>05 · Mathematical concepts</h2>For a smooth function, solve ∇f = 0 for interior stationary points. At each, compute D = fₓₓ fᵧᵧ − (fₓᵧ)². If D is positive, the sign of fₓₓ distinguishes a minimum (+) from a maximum (−). Negative D gives a saddle. Zero is inconclusive. Check boundaries separately.</section>
+<section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">For f = ax² + by² the Hessian is diagonal with entries 2a, 2b and D = 4ab.</div><b>Stationary point</b> · A point where every first partial derivative is zero.<br><b>Hessian</b> · The matrix of second partial derivatives.</section>
+<section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">f(−1,0)   f(0,0)   f(1,0)
     1        0        1
 f(0,−1)   f(0,0)   f(0,1)
-   −1        0       −1</pre><p>For f = x² − y², both partials vanish at (0,0). Along the x-axis values rise and along the y-axis they fall. D = 2(−2) − 0 = −4 confirms a saddle.</p></section>
- <section id="explorer" class="ds-box">
+   −1        0       −1</pre><section id="explorer" class="ds-box">
 <span class="section-label">Interactive lab · Local change</span><h2>What does a zero gradient tell you?</h2>
 <p>Compare the bowl and saddle at the origin. Both are flat there. Move north to y = 1 and compare their heights.</p>
 <div class="surface">
-<div><canvas width="860" height="700" aria-label="Rotatable surface with a gold point and a line tangent in the selected direction. Values are given below."></canvas>
-<p>Gold marks the point and its tangent in the chosen direction. Drag sideways to rotate or use the view control.</p></div>
+<div><canvas width="860" height="700" aria-label="Rotatable surface with dotted x, y and z axes, a gold point and a line tangent in the selected direction. Values are given below."></canvas>
+<p><strong id="point"></strong> · Gold shows the tangent and the dashed drop to the xy-plane. Drag sideways to rotate.</p></div>
 <div class="knobs">
 <label>Surface<select id="shape"><option value="1">Bowl · z = x² + y²</option><option value="-1">Saddle · z = x² − y²</option></select></label>
 <label>X coordinate <output></output><input type="range" id="cx" min="-2" max="2" step=".1" value="1"></label>
 <label>Y coordinate <output></output><input type="range" id="cy" min="-2" max="2" step=".1" value="1"></label>
 <label>Direction (° from +x) <output></output><input type="range" id="theta" min="0" max="360" value="45"></label>
 <label>View rotation (°) <output></output><input type="range" id="view" min="-180" max="180" value="-34"></label>
-<button type="button" id="zero">Go to origin</button> <button type="button" id="reset">Reset</button>
+<button type="button" id="steep">Steepest ascent ≈</button> <button type="button" id="zero">Go to origin</button> <button type="button" id="reset">Reset</button>
 </div></div>
-<p id="values" role="status"></p><details><summary>How to interpret the slope</summary><p>The gradient is (2x, 2y) on the bowl and (2x, −2y) on the saddle. Take its dot product with (cos θ, sin θ). At the origin this gives zero for every direction. Compare nearby heights to distinguish a minimum from a saddle.</p></details>
+<p id="values" role="status"></p><p id="meaning" aria-live="polite"></p><details><summary>How to interpret the slope</summary><p>The gradient is (2x, 2y) on the bowl and (2x, −2y) on the saddle. Take its dot product with (cos θ, sin θ). At the origin this gives zero for every direction. Compare nearby heights to distinguish a minimum from a saddle.</p></details>
 </section>
-<script defer src="surface.js"></script>
+<script defer src="surface.js?v=2"></script>
 
- <section class="ds-box" id="python"><h3>Try it in Python</h3><p>Predict the output, then run this in Python 3 with SymPy and NumPy installed. Change one input and explain what changes.</p><pre><code>import sympy as sp
+ </section>
+<section class="chapter" id="worked"><h2>08 · Worked examples</h2><h3>01 · Curvature test</h3><ol><li>For f = x² − y², both partials vanish at (0,0).</li><li>Along the x-axis values rise and along the y-axis they fall.</li><li>D = 2(−2) − 0 = −4 confirms a saddle.</li></ol><h3>02 · Change the conditions</h3>For −x²−2y², D = 8 and fₓₓ = −2. The origin is a strict local maximum.</section>
+<section class="chapter" id="systems"><h2>09 · Real-world application</h2>A cooling design must respect the permitted region. Compare interior candidates with edges and corners.</section>
+<section class="chapter" id="computing"><h2>10 · Computing connection</h2>A zero gradient alone is an unreliable stopping certificate in nonconvex training.</section>
+<section class="chapter" id="python"><h2>11 · Python and Google Colab</h2>Predict the output before running this in a Python 3 notebook with SymPy and NumPy installed.<pre><code>import sympy as sp
 x,y = sp.symbols(&#x27;x y&#x27;)
 for f in [x**2-y**2, x**2+y**2]:
-    print(sp.hessian(f,(x,y)).det())</code></pre>
- <h3>Your turn</h3><p>Switch between the bowl and saddle at the origin. Compare the gradient with the change after moving one unit north.</p></section>
- <section class="study" id="checkpoint"><small>Independent practice · Lesson 4</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="0"><legend>1. At a stationary point D = 6 and fₓₓ = −2. What is it?</legend><button type="button">Local maximum</button><button type="button">Local minimum</button><button type="button">Saddle</button><p role="status" data-why="Positive determinant and negative first diagonal entry give negative definite curvature."></p></fieldset><fieldset data-key="2"><legend>2. What does D = 0 alone establish?</legend><button type="button">A minimum</button><button type="button">A saddle</button><button type="button">The test is inconclusive</button><p role="status" data-why="Compare x⁴+y⁴ and x⁴−y⁴ at the origin."></p></fieldset><noscript><details><summary>Answer key</summary><p>Local maximum. Positive determinant and negative first diagonal entry give negative definite curvature.</p><p>The test is inconclusive. Compare x⁴+y⁴ and x⁴−y⁴ at the origin.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-05.html">Next · Double and triple integrals →</a><a href="./">My progress</a></div></div></main>
-<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+    print(sp.hessian(f,(x,y)).det())</code></pre>Change one input. Explain the difference using the formula above.</section>
+<section class="chapter" id="activity"><h2>12 · Interactive investigation</h2><p>Compare the cases b = −1, 0 and 1.</p><label for="vary">Coefficient b in x² + by²<output id="parameter"></output></label><input id="vary" type="range"><output id="result" for="vary"></output><p>Record three trials and explain the pattern in your own words.</p></section>
+<section class="chapter" id="check"><h2>13 · Check your understanding</h2><details><summary>What happens when the saddle becomes a bowl?</summary><p>At the origin the gradient remains zero, but D changes from −4 to +4 and both curvatures become positive.</p></details></section>
+<section class="chapter" id="mistakes"><h2>14 · Common mistake</h2><div class="think">A positive determinant alone does not distinguish a maximum from a minimum.</div></section>
+<section class="chapter" id="practice"><h2>15 · Practice problems</h2>Switch between the bowl and saddle at the origin. Compare the gradient with the change after moving one unit north.<section class="study" id="checkpoint"><small>Independent practice · Lesson 4</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="0"><legend>1. At a stationary point D = 6 and fₓₓ = −2. What is it?</legend><button type="button">Local maximum</button><button type="button">Local minimum</button><button type="button">Saddle</button><p role="status" data-why="Positive determinant and negative first diagonal entry give negative definite curvature."></p></fieldset><fieldset data-key="2"><legend>2. What does D = 0 alone establish?</legend><button type="button">A minimum</button><button type="button">A saddle</button><button type="button">The test is inconclusive</button><p role="status" data-why="Compare x⁴+y⁴ and x⁴−y⁴ at the origin."></p></fieldset><noscript><details><summary>Answer key</summary><p>Local maximum. Positive determinant and negative first diagonal entry give negative definite curvature.</p><p>The test is inconclusive. Compare x⁴+y⁴ and x⁴−y⁴ at the origin.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-05.html">Next · Double and triple integrals →</a><a href="./">My progress</a></div></section>
+<section class="chapter" id="mission"><h2>16 · Mini mission</h2>A cooling design must respect the permitted region. Compare interior candidates with edges and corners. Draw a labelled sketch for this situation. State an assumption, choose two inputs and use stationary point to explain your prediction.</section>
+<section class="chapter" id="challenge"><h2>17 · Challenge problem</h2>Classify x⁴+y⁴ at the origin without the determinant test.<details><summary>Compare your solution</summary><p>Both fourth powers are nonnegative. Only the origin gives zero, so it is a strict global minimum.</p></details></section>
+<section class="chapter" id="summary"><h2>18 · Summary</h2>Find candidates first. Classify them and then examine any boundary constraints.</section>
+<section class="chapter" id="map"><h2>19 · Concept map</h2><div class="lens">Stationary point → Hessian → Curvature test</div></section>
+<section class="chapter" id="terms"><h2>20 · Key terms</h2><dl><dt><b>Stationary point</b></dt><dd>A point where every first partial derivative is zero.</dd><dt><b>Hessian</b></dt><dd>The matrix of second partial derivatives.</dd></dl></section>
+<section class="chapter" id="next"><h2>21 · What comes next</h2><a href="lesson-05.html">Double and triple integrals →</a> How much material covers a plate when its density varies from left to right?</section>
+</main></div><p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
 <footer class="lab-colophon" id="contact">
   <div class="colophon-inner">
     <section class="colophon-invite" aria-labelledby="collab-invitation">

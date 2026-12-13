@@ -3,7 +3,7 @@
 <title>Vector fields and Green’s theorem | Multivariable Calculus | Math &amp; AI Lab</title>
 <meta name="description" content="Can measurements inside a loop predict circulation around the boundary?">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/course-page.css">
-<link rel="stylesheet" href="structure.css">
+<link rel="stylesheet" href="structure.css?v=2">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css">
 <script defer src="progress.js" data-lesson="7"></script>
 <link rel="canonical" href="https://mathailab.pk/courses/multivariable-calculus/lesson-07.html">
@@ -22,51 +22,39 @@
 <meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
-</head><body class="study-page">
-<a class="course-skip" href="#main-content">Skip to course content</a>
-<header class="course-topbar">
-    <nav class="study-width course-topbar-inner" aria-label="Math &amp; AI Lab">
-        <a class="navbar-logo" href="https://mathailab.pk/"><svg aria-hidden="true" width="30" height="32" viewBox="0 0 32 34"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
-        <a class="all-courses" href="./">Multivariable Calculus <span aria-hidden="true">↗</span></a>
-    </nav>
-</header>
-<main id="main-content" tabindex="-1">
-    <section class="study-hero" aria-labelledby="course-title">
-        <div class="study-width study-hero-inner">
-            <div class="study-hero-copy">
-                <p class="study-eyebrow">Multivariable Calculus · Lesson 07 of 10</p>
-                <h1 id="course-title">Vector fields and Green’s theorem</h1>
-                <p class="study-lede">Can measurements inside a loop predict circulation around the boundary?</p>
-                <dl class="study-meta"><div><dt>Study sequence</dt><dd>Predict · Test · Explain</dd></div></dl>
-            </div>
-            <div class="study-hero-mark" aria-hidden="true">
-                <svg viewBox="0 0 266 242" fill="none">
-                    <path d="M17 120H249M133 8V231M45 42L221 198M45 198L221 42" stroke="#9bb6d1" stroke-opacity=".27" stroke-dasharray="4 7"/>
-                    <path d="M133 26 229 82v94l-96 55-96-55V82z" stroke="#8eb5d1" stroke-opacity=".45"/>
-                    <path d="M133 49 205 91l-72 42-72-42z" fill="#27b8be"/>
-                    <path d="M61 91l72 42v76l-72-42z" fill="#235dc0"/>
-                    <path d="M133 133l72-42v76l-72 42z" fill="#6951c8"/>
-                    <circle cx="37" cy="82" r="4" fill="#9fe1db"/><circle cx="229" cy="176" r="4" fill="#a9b9ff"/><circle cx="133" cy="26" r="4" fill="#9fe1db"/>
-                </svg>
-                <span>Reason · Prove · Model</span>
-            </div>
-        </div>
-    </section>
-    <div class="study-width study-flow">
-        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Multivariable_Calculus/lectures/lecture-06.pdf">Lecture 6 PDF ↗</a></nav>
- <section class="ds-box"><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>For continuously differentiable P and Q on a neighbourhood of a simple region with a positively oriented piecewise smooth boundary, Green’s theorem gives ∮ P dx + Q dy = ∬ (Qₓ − Pᵧ) dA. The planar divergence Pₓ + Qᵧ measures outward spreading instead.</p>
- <h3 id="worked">Worked example</h3><pre>(0,1) ←── (1,1)
+<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="../discrete-mathematics-for-ai/lectures/lesson-guide.css?v=1"><script defer src="investigate.js"></script></head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Multivariable Calculus</a></nav>
+<header class="cover"><div class="eyebrow">Mathematics · Undergraduate · Lesson 07</div><h1>Multivariable Calculus</h1><h2>Vector fields and Green’s theorem</h2>
+<p class="meta"><strong>Ghulam Murtaza</strong> · Original course instructor<br>Course revision in collaboration with Dr. Hira Benish</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
+<div class="toolbar"><div class="toolbar-inner"><strong>Lesson 07 · Boundary circulation</strong><span><a href="#opening">Begin reading</a><a href="guide-07.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
+<div class="lesson-guide"><section id="lesson-guide" class="chapter lesson-start-panel"><span class="lesson-guide-eyebrow">Start here · Lesson 07</span><h2>Predict → Read → Try → Check</h2><p class="lesson-guide-scenario">Can measurements inside a loop predict circulation around the boundary?</p><ol class="lesson-guide-steps"><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Predict</h3><a href="#opening">Consider the scenario</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><a href="#worked">Follow both examples</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><a href="#activity">Change one input</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><a href="#checkpoint">Test your reasoning</a></li></ol></section></div>
+<div class="layout"><nav class="toc" aria-label="Chapter contents"><h2>Contents</h2><a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Learning objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Mathematical concepts</a><a href="#definitions">06 Definitions and notation</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real-world application</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python and Google Colab</a><a href="#activity">12 Interactive investigation</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistake</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge problem</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav><main><section class="chapter" id="opening"><h2>01 · Opening scenario</h2><p class="lead">A simulated current circulates around a square. A team has velocity readings inside the square and wants a boundary measurement.</p><div class="think">Can measurements inside a loop predict circulation around the boundary?</div></section>
+<section class="chapter" id="why"><h2>02 · Why this matters</h2>Green’s theorem lets us compare circulation measured around a loop with local rotation over the region.</section>
+<section class="chapter" id="objectives"><h2>03 · Learning objectives</h2>Compute scalar curl and check circulation by two methods.</section>
+<section class="chapter" id="intuition"><h2>04 · Intuition</h2>Adjacent tiny loops traverse a shared edge in opposite directions. Adding their circulations cancels the interior edges.</section>
+<section class="chapter" id="concepts"><h2>05 · Mathematical concepts</h2>For continuously differentiable P and Q on a neighbourhood of a simple region with a positively oriented piecewise smooth boundary, Green’s theorem gives ∮ P dx + Q dy = ∬ (Qₓ − Pᵧ) dA. The planar divergence Pₓ + Qᵧ measures outward spreading instead.</section>
+<section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">For positive orientation, keep the interior on your left as you travel.</div><b>Circulation</b> · The oriented line integral of the tangential field component.<br><b>Scalar curl</b> · Qₓ − Pᵧ for a plane vector field (P,Q).</section>
+<section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">(0,1) ←── (1,1)
   ↓          ↑
-(0,0) ──→ (1,0)</pre><p>For (P,Q) = (−y,x), the scalar curl is 1 − (−1) = 2. Over the unit square the counterclockwise circulation is 2. Divergence is zero because P is independent of x and Q independent of y.</p></section>
-
- <section class="ds-box" id="python"><h3>Try it in Python</h3><p>Predict the output, then run this in Python 3 with SymPy and NumPy installed. Change one input and explain what changes.</p><pre><code>import sympy as sp
+(0,0) ──→ (1,0)</pre></section>
+<section class="chapter" id="worked"><h2>08 · Worked examples</h2><h3>01 · Boundary circulation</h3><ol><li>For (P,Q) = (−y,x), the scalar curl is 1 − (−1) = 2.</li><li>Over the unit square the counterclockwise circulation is 2.</li><li>Divergence is zero because P is independent of x and Q independent of y.</li></ol><h3>02 · Change the conditions</h3>For (P,Q) = (x,y), the scalar curl is zero. Its circulation is zero around any simple closed loop in the plane, although its divergence is 2.</section>
+<section class="chapter" id="systems"><h2>09 · Real-world application</h2>A small paddle wheel in a flow helps illustrate local rotation.</section>
+<section class="chapter" id="computing"><h2>10 · Computing connection</h2>On a grid, differences of neighbouring samples approximate partial derivatives. A coarse grid can hide sharp changes.</section>
+<section class="chapter" id="python"><h2>11 · Python and Google Colab</h2>Predict the output before running this in a Python 3 notebook with SymPy and NumPy installed.<pre><code>import sympy as sp
 x,y = sp.symbols(&#x27;x y&#x27;)
 P,Q = -y,x
 curl = sp.diff(Q,x)-sp.diff(P,y)
-print(sp.integrate(curl,(x,0,1),(y,0,1)))</code></pre>
- <h3>Your turn</h3><p>Calculate the four edge integrals separately. Which two edges contribute? Reverse the orientation and compare.</p></section>
- <section class="study" id="checkpoint"><small>Independent practice · Lesson 7</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="0"><legend>1. What is the clockwise circulation around the same square?</legend><button type="button">−2</button><button type="button">0</button><button type="button">2</button><p role="status" data-why="Reversing orientation reverses the sign."></p></fieldset><fieldset data-key="1"><legend>2. What is the divergence of (x,y)?</legend><button type="button">0</button><button type="button">2</button><button type="button">1</button><p role="status" data-why="Both diagonal partial derivatives equal 1."></p></fieldset><noscript><details><summary>Answer key</summary><p>−2. Reversing orientation reverses the sign.</p><p>2. Both diagonal partial derivatives equal 1.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-08.html">Next · Laplace transforms and decay →</a><a href="./">My progress</a></div></div></main>
-<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+print(sp.integrate(curl,(x,0,1),(y,0,1)))</code></pre>Change one input. Explain the difference using the formula above.</section>
+<section class="chapter" id="activity"><h2>12 · Interactive investigation</h2><p>What happens to circulation when the width doubles?</p><label for="vary">Rectangle width with height 1<output id="parameter"></output></label><input id="vary" type="range"><output id="result" for="vary"></output><p>Record three trials and explain the pattern in your own words.</p></section>
+<section class="chapter" id="check"><h2>13 · Check your understanding</h2><details><summary>Why do the bottom and left edges contribute zero?</summary><p>On the bottom y=0 and dy=0. On the left x=0 and dx=0. Each remaining edge contributes one.</p></details></section>
+<section class="chapter" id="mistakes"><h2>14 · Common mistake</h2><div class="think">Switching the order of the two derivatives reverses the curl sign.</div></section>
+<section class="chapter" id="practice"><h2>15 · Practice problems</h2>Calculate the four edge integrals separately. Which two edges contribute? Reverse the orientation and compare.<section class="study" id="checkpoint"><small>Independent practice · Lesson 7</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="0"><legend>1. What is the clockwise circulation around the same square?</legend><button type="button">−2</button><button type="button">0</button><button type="button">2</button><p role="status" data-why="Reversing orientation reverses the sign."></p></fieldset><fieldset data-key="1"><legend>2. What is the divergence of (x,y)?</legend><button type="button">0</button><button type="button">2</button><button type="button">1</button><p role="status" data-why="Both diagonal partial derivatives equal 1."></p></fieldset><noscript><details><summary>Answer key</summary><p>−2. Reversing orientation reverses the sign.</p><p>2. Both diagonal partial derivatives equal 1.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-08.html">Next · Laplace transforms and decay →</a><a href="./">My progress</a></div></section>
+<section class="chapter" id="mission"><h2>16 · Mini mission</h2>A small paddle wheel in a flow helps illustrate local rotation. Draw a labelled sketch for this situation. State an assumption, choose two inputs and use circulation to explain your prediction.</section>
+<section class="chapter" id="challenge"><h2>17 · Challenge problem</h2>Find circulation for (−y,x) around a counterclockwise rectangle with sides 2 and 3.<details><summary>Compare your solution</summary><p>The constant curl is 2. Multiply by area 6 to get 12.</p></details></section>
+<section class="chapter" id="summary"><h2>18 · Summary</h2>Check smoothness, region and orientation before replacing a boundary integral by an area integral.</section>
+<section class="chapter" id="map"><h2>19 · Concept map</h2><div class="lens">Circulation → Scalar curl → Boundary circulation</div></section>
+<section class="chapter" id="terms"><h2>20 · Key terms</h2><dl><dt><b>Circulation</b></dt><dd>The oriented line integral of the tangential field component.</dd><dt><b>Scalar curl</b></dt><dd>Qₓ − Pᵧ for a plane vector field (P,Q).</dd></dl></section>
+<section class="chapter" id="next"><h2>21 · What comes next</h2><a href="lesson-08.html">Laplace transforms and decay →</a> How can an exponential weight summarise a fading signal?</section>
+</main></div><p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
 <footer class="lab-colophon" id="contact">
   <div class="colophon-inner">
     <section class="colophon-invite" aria-labelledby="collab-invitation">

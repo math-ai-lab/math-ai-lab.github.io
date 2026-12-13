@@ -92,3 +92,9 @@
 .knobs button{background:#075f63;color:white;cursor:pointer}
 #values{padding:14px;background:#def5ef;color:#114d49;font-weight:700;border-radius:8px}
 @media(max-width:720px){.surface{grid-template-columns:100%;gap:4px}}
+.preview{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:18px;background:linear-gradient(115deg,#effefa,#e5f0fd)}
+.preview img{width:100%;height:auto;max-width:340px;justify-self:center;border-radius:14px}
+.study-page a.mc-pdf{display:inline-flex;align-items:center;min-height:40px;color:#075f63;font-weight:bold;text-decoration:underline;text-underline-offset:4px;font-size:.91rem}
+.knobs button{margin:4px 0;min-height:44px}.knobs input{min-height:40px}
+#point{color:#075f63}#meaning{font-weight:650}#explorer{scroll-margin-top:16px}
+@media(max-width:700px){.preview{grid-template-columns:100%}.preview img{max-width:260px;grid-row:1}}

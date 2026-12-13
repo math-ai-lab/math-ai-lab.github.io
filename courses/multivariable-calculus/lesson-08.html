@@ -3,7 +3,7 @@
 <title>Laplace transforms and decay | Multivariable Calculus | Math &amp; AI Lab</title>
 <meta name="description" content="How can an exponential weight summarise a fading signal?">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/course-page.css">
-<link rel="stylesheet" href="structure.css">
+<link rel="stylesheet" href="structure.css?v=2">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css">
 <script defer src="progress.js" data-lesson="8"></script>
 <link rel="canonical" href="https://mathailab.pk/courses/multivariable-calculus/lesson-08.html">
@@ -22,48 +22,36 @@
 <meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
-</head><body class="study-page">
-<a class="course-skip" href="#main-content">Skip to course content</a>
-<header class="course-topbar">
-    <nav class="study-width course-topbar-inner" aria-label="Math &amp; AI Lab">
-        <a class="navbar-logo" href="https://mathailab.pk/"><svg aria-hidden="true" width="30" height="32" viewBox="0 0 32 34"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
-        <a class="all-courses" href="./">Multivariable Calculus <span aria-hidden="true">↗</span></a>
-    </nav>
-</header>
-<main id="main-content" tabindex="-1">
-    <section class="study-hero" aria-labelledby="course-title">
-        <div class="study-width study-hero-inner">
-            <div class="study-hero-copy">
-                <p class="study-eyebrow">Multivariable Calculus · Lesson 08 of 10</p>
-                <h1 id="course-title">Laplace transforms and decay</h1>
-                <p class="study-lede">How can an exponential weight summarise a fading signal?</p>
-                <dl class="study-meta"><div><dt>Study sequence</dt><dd>Predict · Test · Explain</dd></div></dl>
-            </div>
-            <div class="study-hero-mark" aria-hidden="true">
-                <svg viewBox="0 0 266 242" fill="none">
-                    <path d="M17 120H249M133 8V231M45 42L221 198M45 198L221 42" stroke="#9bb6d1" stroke-opacity=".27" stroke-dasharray="4 7"/>
-                    <path d="M133 26 229 82v94l-96 55-96-55V82z" stroke="#8eb5d1" stroke-opacity=".45"/>
-                    <path d="M133 49 205 91l-72 42-72-42z" fill="#27b8be"/>
-                    <path d="M61 91l72 42v76l-72-42z" fill="#235dc0"/>
-                    <path d="M133 133l72-42v76l-72 42z" fill="#6951c8"/>
-                    <circle cx="37" cy="82" r="4" fill="#9fe1db"/><circle cx="229" cy="176" r="4" fill="#a9b9ff"/><circle cx="133" cy="26" r="4" fill="#9fe1db"/>
-                </svg>
-                <span>Reason · Prove · Model</span>
-            </div>
-        </div>
-    </section>
-    <div class="study-width study-flow">
-        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Multivariable_Calculus/lectures/lecture-07.pdf">Lecture 7 PDF ↗</a></nav>
- <section class="ds-box"><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>The one-sided Laplace transform integrates e^(−st) f(t) from zero to infinity wherever the integral converges. For a real parameter s, increasing s gives less weight to later times.</p>
- <h3 id="worked">Worked example</h3><pre>s             0       1       2
-F(s)         1/2     1/3     1/4</pre><p>For f(t) = e^(−2t), combine exponents to obtain e^(-(s+2)t). Its integral is 1/(s+2) for real s greater than −2. At s = 0 the result equals the total area under the original signal.</p></section>
-
- <section class="ds-box" id="python"><h3>Try it in Python</h3><p>Predict the output, then run this in Python 3 with SymPy and NumPy installed. Change one input and explain what changes.</p><pre><code>import sympy as sp
+<link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="../discrete-mathematics-for-ai/lectures/lesson-guide.css?v=1"><script defer src="investigate.js"></script></head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Multivariable Calculus</a></nav>
+<header class="cover"><div class="eyebrow">Mathematics · Undergraduate · Lesson 08</div><h1>Multivariable Calculus</h1><h2>Laplace transforms and decay</h2>
+<p class="meta"><strong>Ghulam Murtaza</strong> · Original course instructor<br>Course revision in collaboration with Dr. Hira Benish</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
+<div class="toolbar"><div class="toolbar-inner"><strong>Lesson 08 · Exponential weighting</strong><span><a href="#opening">Begin reading</a><a href="guide-08.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
+<div class="lesson-guide"><section id="lesson-guide" class="chapter lesson-start-panel"><span class="lesson-guide-eyebrow">Start here · Lesson 08</span><h2>Predict → Read → Try → Check</h2><p class="lesson-guide-scenario">How can an exponential weight summarise a fading signal?</p><ol class="lesson-guide-steps"><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Predict</h3><a href="#opening">Consider the scenario</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><a href="#worked">Follow both examples</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><a href="#activity">Change one input</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><a href="#checkpoint">Test your reasoning</a></li></ol></section></div>
+<div class="layout"><nav class="toc" aria-label="Chapter contents"><h2>Contents</h2><a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Learning objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Mathematical concepts</a><a href="#definitions">06 Definitions and notation</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real-world application</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python and Google Colab</a><a href="#activity">12 Interactive investigation</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistake</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge problem</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav><main><section class="chapter" id="opening"><h2>01 · Opening scenario</h2><p class="lead">Two sensors fade at different rates. A calibration engineer compares how much signal remains when later readings receive less weight.</p><div class="think">How can an exponential weight summarise a fading signal?</div></section>
+<section class="chapter" id="why"><h2>02 · Why this matters</h2>The transform represents a time signal by a family of weighted integrals.</section>
+<section class="chapter" id="objectives"><h2>03 · Learning objectives</h2>Evaluate a one-sided Laplace transform and specify its convergence range.</section>
+<section class="chapter" id="intuition"><h2>04 · Intuition</h2>Imagine dimming each future sample before adding it to the total. Increasing the weight parameter dims later samples faster.</section>
+<section class="chapter" id="concepts"><h2>05 · Mathematical concepts</h2>The one-sided Laplace transform integrates e^(−st) f(t) from zero to infinity wherever the integral converges. For a real parameter s, increasing s gives less weight to later times.</section>
+<section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">For a positive decay rate a, L{e^(−at)} = 1/(s+a) for real s > −a.</div><b>Laplace parameter</b> · The variable s controlling the exponential weighting.<br><b>Convergence</b> · The improper integral approaches a finite value.</section>
+<section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">s             0       1       2
+F(s)         1/2     1/3     1/4</pre></section>
+<section class="chapter" id="worked"><h2>08 · Worked examples</h2><h3>01 · Exponential weighting</h3><ol><li>For f(t) = e^(−2t), combine exponents to obtain e^(-(s+2)t).</li><li>Its integral is 1/(s+2) for real s greater than −2.</li><li>At s = 0 the result equals the total area under the original signal.</li></ol><h3>02 · Change the conditions</h3>For f(t)=3e^(−5t), the multiplier 3 remains outside the integral, giving 3/(s+5). At s=1 this is 1/2.</section>
+<section class="chapter" id="systems"><h2>09 · Real-world application</h2>A sensor with a faster decay leaves less total signal after an identical starting pulse.</section>
+<section class="chapter" id="computing"><h2>10 · Computing connection</h2>Numerical integration truncates the time interval. Near the convergence boundary the missing tail may be large.</section>
+<section class="chapter" id="python"><h2>11 · Python and Google Colab</h2>Predict the output before running this in a Python 3 notebook with SymPy and NumPy installed.<pre><code>import sympy as sp
 t,s = sp.symbols(&#x27;t s&#x27;, positive=True)
-print(sp.integrate(sp.exp(-(s+2)*t),(t,0,sp.oo)))</code></pre>
- <h3>Your turn</h3><p>Replace the decay rate 2 by 5. Predict the new area and explain why it shrinks.</p></section>
- <section class="study" id="checkpoint"><small>Independent practice · Lesson 8</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="2"><legend>1. At s = 2, what is the transform of e^(−2t)?</legend><button type="button">1/2</button><button type="button">1</button><button type="button">1/4</button><p role="status" data-why="The combined exponential decay rate is four."></p></fieldset><fieldset data-key="0"><legend>2. For which real value does the integral diverge?</legend><button type="button">−2</button><button type="button">0</button><button type="button">3</button><p role="status" data-why="At −2 the integrand is constantly 1 over an infinite interval."></p></fieldset><noscript><details><summary>Answer key</summary><p>1/4. The combined exponential decay rate is four.</p><p>−2. At −2 the integrand is constantly 1 over an infinite interval.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-09.html">Next · Solving a cooling model →</a><a href="./">My progress</a></div></div></main>
-<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+print(sp.integrate(sp.exp(-(s+2)*t),(t,0,sp.oo)))</code></pre>Change one input. Explain the difference using the formula above.</section>
+<section class="chapter" id="activity"><h2>12 · Interactive investigation</h2><p>Approach −2 from above. What changes at the boundary?</p><label for="vary">Weight parameter s<output id="parameter"></output></label><input id="vary" type="range"><output id="result" for="vary"></output><p>Record three trials and explain the pattern in your own words.</p></section>
+<section class="chapter" id="check"><h2>13 · Check your understanding</h2><details><summary>What is the value at s = 0 for rate 5 and initial value 1?</summary><p>It is 1/5, the area under e^(−5t) from zero to infinity.</p></details></section>
+<section class="chapter" id="mistakes"><h2>14 · Common mistake</h2><div class="think">The algebraic fraction may exist even where the defining integral diverges.</div></section>
+<section class="chapter" id="practice"><h2>15 · Practice problems</h2>Replace the decay rate 2 by 5. Predict the new area and explain why it shrinks.<section class="study" id="checkpoint"><small>Independent practice · Lesson 8</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="2"><legend>1. At s = 2, what is the transform of e^(−2t)?</legend><button type="button">1/2</button><button type="button">1</button><button type="button">1/4</button><p role="status" data-why="The combined exponential decay rate is four."></p></fieldset><fieldset data-key="0"><legend>2. For which real value does the integral diverge?</legend><button type="button">−2</button><button type="button">0</button><button type="button">3</button><p role="status" data-why="At −2 the integrand is constantly 1 over an infinite interval."></p></fieldset><noscript><details><summary>Answer key</summary><p>1/4. The combined exponential decay rate is four.</p><p>−2. At −2 the integrand is constantly 1 over an infinite interval.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-09.html">Next · Solving a cooling model →</a><a href="./">My progress</a></div></section>
+<section class="chapter" id="mission"><h2>16 · Mini mission</h2>A sensor with a faster decay leaves less total signal after an identical starting pulse. Draw a labelled sketch for this situation. State an assumption, choose two inputs and use laplace parameter to explain your prediction.</section>
+<section class="chapter" id="challenge"><h2>17 · Challenge problem</h2>How much of the integral at s = 0 for rate 2 lies beyond t = 1?<details><summary>Compare your solution</summary><p>The tail integral equals e^(−2)/2. Dividing by the full area gives a fraction e^(−2).</p></details></section>
+<section class="chapter" id="summary"><h2>18 · Summary</h2>A transform formula must travel with its convergence condition.</section>
+<section class="chapter" id="map"><h2>19 · Concept map</h2><div class="lens">Laplace parameter → Convergence → Exponential weighting</div></section>
+<section class="chapter" id="terms"><h2>20 · Key terms</h2><dl><dt><b>Laplace parameter</b></dt><dd>The variable s controlling the exponential weighting.</dd><dt><b>Convergence</b></dt><dd>The improper integral approaches a finite value.</dd></dl></section>
+<section class="chapter" id="next"><h2>21 · What comes next</h2><a href="lesson-09.html">Solving a cooling model →</a> How long does a sensor retain half its initial excess temperature?</section>
+</main></div><p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
 <footer class="lab-colophon" id="contact">
   <div class="colophon-inner">
     <section class="colophon-invite" aria-labelledby="collab-invitation">
