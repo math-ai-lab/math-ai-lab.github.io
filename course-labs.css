@@ -30,3 +30,5 @@ html:has(#cl-dialog[open]){overflow:hidden}
 #course-labs .cl-links a:hover,#course-labs .cl-links a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
 #course-labs .cl-filters label{flex-basis:210px}
 #course-labs .cl-links a::after{content:"→";margin-left:auto;padding-left:.4rem}
+#cl-feedback:not(:empty){display:block;margin-top:.65rem;color:#145f59;font-weight:600}
+#course-labs #cl-share{min-height:46px}

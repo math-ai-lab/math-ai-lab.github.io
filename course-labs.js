@@ -3,24 +3,68 @@
  const cards=[...document.querySelectorAll('.cl-tile')],course=get('course'),search=get('search'),more=get('more'),dialog=get('dialog');
  const kind=get('kind');
  let limit=6;
+ const clean=text=>text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const index=cards.map(card=>{
+  const group=card.dataset.group;
+  const lessons=[...card.querySelectorAll('a'),card].map(el=>el.getAttribute('href')?.match(/(?:lesson|lecture)-(\d+)\.html/)?.[1]).filter(Boolean).map(Number);
+  const words=clean([...card.children].map(el=>el.textContent).concat(card.dataset.label,card.dataset.task,card.dataset.tags,course.options[+group+1].text).join(' '));
+  return {card,group,lessons,words};
+ });
+ const fields={q:search,course,type:kind};
  function display(){
-  const terms=search.value.toLowerCase().trim().split(/\s+/);
+  const numbers=[];
+  const terms=clean(search.value).replace(/\b(?:lesson|lecture)\s*(\d+)\b/g,(_,n)=>{numbers.push(Number(n));return ' '}).split(/\s+/).filter(Boolean);
   let count=0;
-  for(const card of cards){
-   const group=card.dataset.group;
-   const words=([card.textContent,card.dataset.label,card.dataset.task,card.dataset.tags].join(" ")+' '+course.options[+group+1].text).toLowerCase();
-   const match=(!kind.value||kind.value===card.dataset.kind)&&(!course.value||group===course.value)&&terms.every(term=>words.includes(term));
+  for(const {card,group,lessons,words} of index){
+   const match=(!kind.value||kind.value===card.dataset.kind)&&(!course.value||group===course.value)&&numbers.every(n=>lessons.includes(n))&&terms.every(term=>words.includes(term));
    card.hidden=!match||++count>limit;
   }
   get('count').textContent=count?'Showing '+Math.min(limit,count)+' of '+count+' activities':'No matches. Try another topic or reset the filters.';
   more.hidden=count<=limit;
   more.textContent='Show '+Math.min(6,Math.max(0,count-limit))+' more';
+  get('feedback').textContent='';
+  get('url').hidden=true;
  }
- function resetPage(){limit=6;display()}
+ function restore(){
+  const params=new URLSearchParams(location.search);
+  for(const [key,field] of Object.entries(fields)){
+   field.value=params.get(key)||'';
+   if(field.selectedIndex===-1)field.selectedIndex=0;
+  }
+  const shown=Number(params.get('shown'));
+  limit=shown>0&&shown<=Math.ceil(cards.length/6)*6&&shown%6===0?shown:6;
+  display();
+ }
+ function update(){
+  display();
+  const url=new URL(location.href);
+  for(const [key,field] of Object.entries(fields)){
+   if(field.value.trim())url.searchParams.set(key,field.value.trim());
+   else url.searchParams.delete(key);
+  }
+  if(limit>6)url.searchParams.set('shown',limit);
+  else url.searchParams.delete('shown');
+  url.hash='course-labs';
+  history.replaceState(history.state,'',url);
+ }
+ function resetPage(){limit=6;update()}
  search.oninput=course.onchange=kind.onchange=resetPage;
  get('clear').onclick=()=>{kind.value=course.value=search.value='';resetPage();search.focus()};
- more.onclick=()=>{const old=limit;limit+=6;display();const next=cards.filter(x=>!x.hidden)[old];(next?.querySelector('a')||next)?.focus()};
- display();
+ more.onclick=()=>{const old=limit;limit+=6;update();const next=cards.filter(x=>!x.hidden)[old];(next?.querySelector('a')||next)?.focus()};
+ get('share').onclick=async()=>{
+  update();
+  try{
+   await navigator.clipboard.writeText(location.href);
+   get('feedback').textContent='Results link copied.';
+  }catch{
+   const field=get('url');
+   field.value=location.href;field.hidden=false;field.focus();field.select();
+   get('feedback').textContent='Copy the selected link to share these results.';
+  }
+ };
+ restore();
+ window.addEventListener('pageshow',restore);
+ window.addEventListener('popstate',()=>setTimeout(restore,0));
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  for(const card of cards.filter(c=>c.dataset.n)){
   card.onclick=e=>{
