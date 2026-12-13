@@ -1,0 +1,22 @@
+.hub .week-label,.hub #week-label{color:#006b62;font-weight:750;letter-spacing:.04em}
+.hub #badge{display:inline-block;background:#e5edff;padding:5px 14px;border-radius:16px;color:#283e87;font:600 20px Georgia,serif;margin-bottom:12px}
+.hub #question{font-size:clamp(18px,2vw,22px);color:#122949}
+#answers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.hub button{border:1px solid #9db5d3;border-radius:10px;color:#17447c;background:#f1f6ff;padding:10px 14px;min-height:46px;font:650 16px system-ui;cursor:pointer}
+#answers button{font-size:22px;min-height:62px}
+.hub button:hover{border-color:#184786;background:#e2edfe}
+.hub button[aria-pressed=true]{background:#163f7a;color:white}
+.hub #feedback:empty{display:none}
+#feedback{padding:16px;color:#105949;background:#def7ef;border-radius:12px}
+#feedback.retry{background:#fff1da;color:#704000}
+.hub .rh-links{align-items:center;margin:16px 0}
+.hub .rh-links a:hover{text-decoration:underline}
+.hub #week-choice{max-width:100%;display:block;padding:10px;background:white;border:1px solid #a3bad1;color:#143654;border-radius:8px;font:16px system-ui;margin:8px 0}
+.hub li{padding:4px 0}
+.hub .sample{border-left:4px solid #007668}
+@media(max-width:550px){#answers{grid-template-columns:1fr 1fr}.hub .rh-links a{width:100%}}
+#seating{position:relative;width:min(100%,244px);aspect-ratio:1;margin:auto;background:radial-gradient(circle,#eaf3ff 0 55%,#9fbcdc 56% 57%,transparent 58%)}
+#seating button{position:absolute;width:44px;min-height:44px;border-radius:50%;transform:translate(-50%,-50%);padding:0}
+#seating button.conflict{border:2px dashed #993d24;background:#ffeadb;color:#812c13}
+#seat-note{text-align:center;font-size:15px;margin:4px auto 14px}
+@media(max-width:380px){#seating button{width:39px;min-height:39px}}
