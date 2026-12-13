@@ -84,3 +84,11 @@
 .study-instructor{margin-bottom:12px}.study-instructor>div{flex:1;min-width:155px}
 .study-page .study-hero a{color:white;text-decoration:underline}
 @media print{.course-topbar,.course-jump-links,.lab-colophon,.lab-closing,.study-hero-mark{display:none}.ds-box pre{white-space:pre-wrap;color:black}.study-hero *{color:black!important}}
+
+#apply summary {cursor:pointer;padding:.8rem;color:#164886;font-weight:700;background:#eef6ff;border-radius:10px}
+#apply details {margin:1rem 0}
+#apply summary:focus-visible {outline:3px solid #007971}
+#apply h3 {margin-top:1.4rem}
+
+main .study-eyebrow {font-size:.875rem;overflow-wrap:anywhere}
+main .resource-information p {font-size:1rem;line-height:1.55}

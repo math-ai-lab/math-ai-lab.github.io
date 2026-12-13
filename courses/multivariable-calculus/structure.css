@@ -98,3 +98,6 @@
 .knobs button{margin:4px 0;min-height:44px}.knobs input{min-height:40px}
 #point{color:#075f63}#meaning{font-weight:650}#explorer{scroll-margin-top:16px}
 @media(max-width:700px){.preview{grid-template-columns:100%}.preview img{max-width:260px;grid-row:1}}
+
+main .study-eyebrow {font-size:.875rem;overflow-wrap:anywhere}
+main .resource-information p {font-size:1rem;line-height:1.55}

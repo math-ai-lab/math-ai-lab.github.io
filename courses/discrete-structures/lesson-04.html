@@ -3,9 +3,9 @@
 <title>Valid arguments | Discrete Structures | Math &amp; AI Lab</title>
 <meta name="description" content="Does a confirmation email prove that a student registered online?">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/course-page.css">
-<link rel="stylesheet" href="structure.css">
+<link rel="stylesheet" href="structure.css?v=practice2">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css">
-<script defer src="progress.js" data-lesson="4"></script>
+<script defer src="progress.js?v=2" data-lesson="4"></script>
 <link rel="canonical" href="https://mathailab.pk/courses/discrete-structures/lesson-04.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Math &amp; AI Lab">
@@ -53,8 +53,8 @@
         </div>
     </section>
     <div class="study-width study-flow">
-        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Discrete_Structures/lectures/lecture-04.pdf">Original lecture PDF ↗</a></nav>
- <section class="ds-box"><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>An argument is valid if every situation satisfying its premises also satisfies its conclusion. A single counterexample disproves validity.</p>
+        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#apply">Challenge</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Discrete_Structures/lectures/lecture-04.pdf">Original lecture PDF ↗</a></nav>
+ <section class="ds-box"><h2>Learning objective</h2><p>Separate a valid inference from a plausible explanation.</p><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>An argument is valid if every situation satisfying its premises also satisfies its conclusion. A single counterexample disproves validity.</p>
  <h3 id="worked">Worked example</h3><pre>Online → Email
 Desk   → Email
 Email alone leaves two possibilities.</pre><p>Online registration implies an email. An email arrived. Registration might have been completed at a desk instead. The premises hold while the proposed conclusion fails. Reversing an implication needs a separate justification.</p></section>
@@ -62,7 +62,9 @@ Email alone leaves two possibilities.</pre><p>Online registration implies an ema
 email = online or desk
 print(email, online)</code></pre>
  <h3>Your turn</h3><p>Prove by contraposition that if an integer square is odd then its base is odd. Start with an even base 2k and expand its square.</p></section>
- <section class="study" id="checkpoint"><small>Independent practice · Lesson 4</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="0"><legend>1. Given P → Q and P, what follows?</legend><button type="button">Q</button><button type="button">¬Q</button><button type="button">¬P</button><p role="status" data-why="The true premise P activates the implication. This is modus ponens."></p></fieldset><fieldset data-key="2"><legend>2. Given P → Q and ¬Q, what follows?</legend><button type="button">P</button><button type="button">No conclusion about P</button><button type="button">¬P</button><p role="status" data-why="P would force Q, contradicting the second premise."></p></fieldset><noscript><details><summary>Answer key</summary><p>Q. The true premise P activates the implication. This is modus ponens.</p><p>¬P. P would force Q, contradicting the second premise.</p></details></noscript><a href="/tutor.html?topic=d6">Practise a related concept with hints →</a></section><div class="study"><a class="study-go" href="lesson-05.html">Next · Sets and membership →</a><a href="./">My progress</a></div></div></main>
+ <section class="ds-box" id="apply"><h2>Apply the idea</h2><p>Every online registration produces an email. No email arrived. What follows if the rule is guaranteed?</p><details><summary>Compare your reasoning</summary><p>Online registration did not occur. Otherwise the rule would force an email. This is modus tollens.</p></details>
+<h3>Common mistake</h3><p>A conclusion may be true by coincidence. Validity requires it to hold whenever all premises hold.</p><h3>Challenge</h3><p>Suppose the mail server sometimes fails. Can the same observation still settle the question?</p><details><summary>Check your solution</summary><p>No. An online registration with failed delivery is a counterexample to the assumed guarantee.</p></details><h3>Concept map</h3><p>Premises → Test a counterexample → Judge validity</p></section>
+<section class="study" id="checkpoint"><small>Independent practice · Lesson 4</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="2"><legend>1. Given P → Q and P, what follows?</legend><button data-original="1" type="button">¬Q</button><button data-original="2" type="button">¬P</button><button data-original="0" type="button">Q</button><p role="status" data-why="The true premise P activates the implication. This is modus ponens."></p></fieldset><fieldset data-key="1"><legend>2. Given P → Q and ¬Q, what follows?</legend><button data-original="0" type="button">P</button><button data-original="2" type="button">¬P</button><button data-original="1" type="button">No conclusion about P</button><p role="status" data-why="P would force Q, contradicting the second premise."></p></fieldset><noscript><details><summary>Answer key</summary><p>Q. The true premise P activates the implication. This is modus ponens.</p><p>¬P. P would force Q, contradicting the second premise.</p></details></noscript><a href="/tutor.html?topic=d6">Practise a related concept with hints →</a></section><div class="study"><a class="study-go" href="lesson-05.html">Next · Sets and membership →</a><a href="./">My progress</a></div></div></main>
 <p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
 <footer class="lab-colophon" id="contact">
   <div class="colophon-inner">

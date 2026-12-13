@@ -3,9 +3,9 @@
 <title>Series and cumulative cost | Discrete Structures | Math &amp; AI Lab</title>
 <meta name="description" content="How much storage do five retained backups use together?">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/course-page.css">
-<link rel="stylesheet" href="structure.css">
+<link rel="stylesheet" href="structure.css?v=practice2">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css">
-<script defer src="progress.js" data-lesson="9"></script>
+<script defer src="progress.js?v=2" data-lesson="9"></script>
 <link rel="canonical" href="https://mathailab.pk/courses/discrete-structures/lesson-09.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Math &amp; AI Lab">
@@ -53,14 +53,16 @@
         </div>
     </section>
     <div class="study-width study-flow">
-        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Discrete_Structures/lectures/lecture-09.pdf">Original lecture PDF ↗</a></nav>
- <section class="ds-box"><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>A sequence describes individual values. A partial sum adds the first n terms. For a geometric series with ratio r ≠ 1, Sₙ = a₁(rⁿ − 1)/(r − 1).</p>
+        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#apply">Challenge</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Discrete_Structures/lectures/lecture-09.pdf">Original lecture PDF ↗</a></nav>
+ <section class="ds-box"><h2>Learning objective</h2><p>Calculate a finite geometric sum and compare retention policies.</p><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>A sequence describes individual values. A partial sum adds the first n terms. For a geometric series with ratio r ≠ 1, Sₙ = a₁(rⁿ − 1)/(r − 1).</p>
  <h3 id="worked">Worked example</h3><pre>Size     8   16   32   64   128
 Total    8   24   56  120   248</pre><p>Keeping 8, 16, 32, 64 and 128 MB uses 248 MB. Multiplying the sum by two shifts the terms. Subtract the original sum and only 256 − 8 remains.</p></section>
  <section class="ds-box" id="python"><h3>Try it in Python</h3><p>Predict the output, then run this in Python 3. Change one input and explain what changes.</p><pre><code>sizes = [8*2**i for i in range(5)]
 print(sum(sizes), sum(sizes[-2:]))</code></pre>
  <h3>Your turn</h3><p>Suppose a policy keeps only the latest two backups. Calculate the storage after each step and compare with keeping all copies.</p></section>
- <section class="study" id="checkpoint"><small>Independent practice · Lesson 9</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="2"><legend>1. How much space do the first three backups use together?</legend><button type="button">32 MB</button><button type="button">64 MB</button><button type="button">56 MB</button><p role="status" data-why="Add the three sizes 8, 16 and 32."></p></fieldset><fieldset data-key="1"><legend>2. If every backup is 8 MB, what is the total for five?</legend><button type="button">8 MB</button><button type="button">40 MB</button><button type="button">Undefined</button><p role="status" data-why="For ratio one, add five equal terms directly."></p></fieldset><noscript><details><summary>Answer key</summary><p>56 MB. Add the three sizes 8, 16 and 32.</p><p>40 MB. For ratio one, add five equal terms directly.</p></details></noscript><a href="/tutor.html?topic=d16">Practise a related concept with hints →</a></section><div class="study"><a class="study-go" href="lesson-10.html">Next · Counting and selection →</a><a href="./">My progress</a></div></div></main>
+ <section class="ds-box" id="apply"><h2>Apply the idea</h2><p>A device has 200 MB free. Can it store the last two of the five backups? What about the last three?</p><details><summary>Compare your reasoning</summary><p>64 + 128 = 192 MB fits. Including 32 MB raises the total to 224 MB, exceeding capacity by 24 MB.</p></details>
+<h3>Common mistake</h3><p>The newest backup is only one term. Total storage depends on which older copies are retained.</p><h3>Challenge</h3><p>With all five copies retained, how much extra storage beyond 200 MB is needed?</p><details><summary>Check your solution</summary><p>The total is 248 MB, so another 48 MB is required.</p></details><h3>Concept map</h3><p>Individual sizes → Partial sum → Storage decision</p></section>
+<section class="study" id="checkpoint"><small>Independent practice · Lesson 9</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="2"><legend>1. How much space do the first three backups use together?</legend><button data-original="0" type="button">32 MB</button><button data-original="1" type="button">64 MB</button><button data-original="2" type="button">56 MB</button><p role="status" data-why="Add the three sizes 8, 16 and 32."></p></fieldset><fieldset data-key="0"><legend>2. If every backup is 8 MB, what is the total for five?</legend><button data-original="1" type="button">40 MB</button><button data-original="2" type="button">Undefined</button><button data-original="0" type="button">8 MB</button><p role="status" data-why="For ratio one, add five equal terms directly."></p></fieldset><noscript><details><summary>Answer key</summary><p>56 MB. Add the three sizes 8, 16 and 32.</p><p>40 MB. For ratio one, add five equal terms directly.</p></details></noscript><a href="/tutor.html?topic=d16">Practise a related concept with hints →</a></section><div class="study"><a class="study-go" href="lesson-10.html">Next · Counting and selection →</a><a href="./">My progress</a></div></div></main>
 <p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
 <footer class="lab-colophon" id="contact">
   <div class="colophon-inner">

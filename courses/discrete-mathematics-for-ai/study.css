@@ -25,3 +25,9 @@
 .study-result{margin-top:18px;border-top:1px solid #b7cce2;padding-top:14px}
 .learning-unit{scroll-margin-top:100px}
 @media print{.study{display:none!important}}
+
+@media screen {
+  body main .resource-information p {font-size:1rem;line-height:1.55}
+  body main .study-eyebrow, body main .lesson-kicker, body main .page-footer p {font-size:.875rem;overflow-wrap:anywhere}
+}
+@media screen { body main .current-lesson p.lesson-kicker, body main .outcome-card p {font-size:.9375rem} }

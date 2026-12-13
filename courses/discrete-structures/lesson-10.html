@@ -3,9 +3,9 @@
 <title>Counting and selection | Discrete Structures | Math &amp; AI Lab</title>
 <meta name="description" content="How many ways can a team of five choose two reviewers?">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/course-page.css">
-<link rel="stylesheet" href="structure.css">
+<link rel="stylesheet" href="structure.css?v=practice2">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css">
-<script defer src="progress.js" data-lesson="10"></script>
+<script defer src="progress.js?v=2" data-lesson="10"></script>
 <link rel="canonical" href="https://mathailab.pk/courses/discrete-structures/lesson-10.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Math &amp; AI Lab">
@@ -53,8 +53,8 @@
         </div>
     </section>
     <div class="study-width study-flow">
-        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Discrete_Structures/lectures/lecture-10.pdf">Original lecture PDF ↗</a></nav>
- <section class="ds-box"><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>Use combinations when order is irrelevant. Use permutations when roles differ. For two distinct choices from n people, there are n(n−1) ordered pairs and half as many unordered pairs.</p>
+        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#apply">Challenge</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Discrete_Structures/lectures/lecture-10.pdf">Original lecture PDF ↗</a></nav>
+ <section class="ds-box"><h2>Learning objective</h2><p>Choose between ordered assignments and unordered selections.</p><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>Use combinations when order is irrelevant. Use permutations when roles differ. For two distinct choices from n people, there are n(n−1) ordered pairs and half as many unordered pairs.</p>
  <h3 id="worked">Worked example</h3><pre>Roles       AB    BA    two outcomes
 Team       {A,B}        one outcome</pre><p>There are 5 × 4 = 20 choices for a lead and a deputy. For two equal reviewers, AB and BA represent the same team, so divide by two to obtain 10.</p></section>
  <section class="ds-box" id="python"><h3>Try it in Python</h3><p>Predict the output, then run this in Python 3. Change one input and explain what changes.</p><pre><code>from itertools import combinations, permutations
@@ -62,7 +62,9 @@ people = &#x27;ABCDE&#x27;
 print(len(list(combinations(people,2))))
 print(len(list(permutations(people,2))))</code></pre>
  <h3>Your turn</h3><p>Draw a decision tree for three people and two distinct roles. Circle pairs of leaves that become the same unordered team.</p></section>
- <section class="study" id="checkpoint"><small>Independent practice · Lesson 10</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="0"><legend>1. How many pairs of equal reviewers can four people form?</legend><button type="button">6</button><button type="button">12</button><button type="button">16</button><p role="status" data-why="There are 12 ordered pairs. Divide by two to remove duplicates."></p></fieldset><fieldset data-key="1"><legend>2. How many ways can four people fill two different roles without repetition?</legend><button type="button">6</button><button type="button">12</button><button type="button">8</button><p role="status" data-why="There are four choices for the first role and three for the second."></p></fieldset><noscript><details><summary>Answer key</summary><p>6. There are 12 ordered pairs. Divide by two to remove duplicates.</p><p>12. There are four choices for the first role and three for the second.</p></details></noscript><a href="/tutor.html?topic=d21">Practise a related concept with hints →</a></section><div class="study"><a class="study-go" href="./#Case-Study">Apply it to a case →</a><a href="./">My progress</a></div></div></main>
+ <section class="ds-box" id="apply"><h2>Apply the idea</h2><p>Five reviewers are available. A must be on the two-person panel. How many panels are possible? What if one member chairs?</p><details><summary>Compare your reasoning</summary><p>Choose one of four partners. Each pair has two possible chairs, giving eight chaired panels.</p></details>
+<h3>Common mistake</h3><p>Divide by two only when swapping the two people leaves the outcome unchanged.</p><h3>Challenge</h3><p>Instead, A and B cannot serve together. How many unchaired pairs remain?</p><details><summary>Check your solution</summary><p>There are ten unordered pairs. Excluding the single pair {A,B} leaves nine.</p></details><h3>Concept map</h3><p>Roles → Count ordered choices → Remove duplicate orderings</p></section>
+<section class="study" id="checkpoint"><small>Independent practice · Lesson 10</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="2"><legend>1. How many unordered pairs of reviewers can four people form?</legend><button data-original="1" type="button">12</button><button data-original="2" type="button">16</button><button data-original="0" type="button">6</button><p role="status" data-why="There are 12 ordered pairs. Divide by two to remove duplicates."></p></fieldset><fieldset data-key="2"><legend>2. How many ways can four people fill two different roles without repetition?</legend><button data-original="2" type="button">8</button><button data-original="0" type="button">6</button><button data-original="1" type="button">12</button><p role="status" data-why="There are four choices for the first role and three for the second."></p></fieldset><noscript><details><summary>Answer key</summary><p>6. There are 12 ordered pairs. Divide by two to remove duplicates.</p><p>12. There are four choices for the first role and three for the second.</p></details></noscript><a href="/tutor.html?topic=d21">Practise a related concept with hints →</a></section><div class="study"><a class="study-go" href="./#Case-Study">Apply it to a case →</a><a href="./">My progress</a></div></div></main>
 <p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
 <footer class="lab-colophon" id="contact">
   <div class="colophon-inner">

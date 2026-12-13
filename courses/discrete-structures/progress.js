@@ -25,7 +25,7 @@
     const msg=field.querySelector('p');
     const ok=solved(value);
     field.querySelectorAll('button').forEach((btn,k)=>{
-     btn.disabled=ok||value.includes(String(k));
+     btn.disabled=ok||value.includes((btn.dataset.original ?? String(k)));
      btn.classList.toggle('right',ok&&k===Number(field.dataset.key));
     });
     msg.textContent=ok?((value==='F'?'Correct on the first attempt. ':'Correct after review. ')+msg.dataset.why):value?'Try again. Revisit the worked example and explain which rule applies.':'';
@@ -63,8 +63,8 @@
   fields.forEach((field,j)=>field.querySelectorAll('button').forEach((btn,k)=>{
    btn.onclick=()=>{
     const id=n+'.'+j,prev=read(id);
-    if(solved(prev)||prev.includes(String(k)))return;
-    save(id,prev+(k===Number(field.dataset.key)?(prev?'R':'F'):String(k)));
+    if(solved(prev)||prev.includes((btn.dataset.original ?? String(k))))return;
+    save(id,prev+(k===Number(field.dataset.key)?(prev?'R':'F'):(btn.dataset.original ?? String(k))));
     refresh();
    };
   }));

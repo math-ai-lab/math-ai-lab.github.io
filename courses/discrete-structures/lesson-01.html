@@ -3,9 +3,9 @@
 <title>Modelling a network | Discrete Structures | Math &amp; AI Lab</title>
 <meta name="description" content="Can four computers share a printer through a single hub?">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/course-page.css">
-<link rel="stylesheet" href="structure.css">
+<link rel="stylesheet" href="structure.css?v=practice2">
 <link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css">
-<script defer src="progress.js" data-lesson="1"></script>
+<script defer src="progress.js?v=2" data-lesson="1"></script>
 <link rel="canonical" href="https://mathailab.pk/courses/discrete-structures/lesson-01.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Math &amp; AI Lab">
@@ -53,8 +53,8 @@
         </div>
     </section>
     <div class="study-width study-flow">
-        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Discrete_Structures/lectures/lecture-01.pdf">Original lecture PDF ↗</a></nav>
- <section class="ds-box"><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>Represent each device by a vertex and each direct cable by an undirected edge. A path is a sequence of distinct vertices joined by edges. Count links rather than devices to measure its length.</p>
+        <nav class="course-jump-links" aria-label="Lesson sections"><a href="./#lectures">All lessons</a><a href="#worked">Example</a><a href="#python">Python</a><a href="#apply">Challenge</a><a href="#checkpoint">Checkpoint</a><a href="https://mathaicourses.github.io/Discrete_Structures/lectures/lecture-01.pdf">Original lecture PDF ↗</a></nav>
+ <section class="ds-box"><h2>Learning objective</h2><p>Trace a shortest route and identify a single point of failure.</p><h3>Make a prediction</h3><p>Write a one-sentence answer to the opening question. State the assumption behind your prediction.</p><h3>The idea</h3><p>Represent each device by a vertex and each direct cable by an undirected edge. A path is a sequence of distinct vertices joined by edges. Count links rather than devices to measure its length.</p>
  <h3 id="worked">Worked example</h3><pre>A ─ H ─ P
     ├── B
     ├── C
@@ -62,7 +62,9 @@
  <section class="ds-box" id="python"><h3>Try it in Python</h3><p>Predict the output, then run this in Python 3. Change one input and explain what changes.</p><pre><code>edges = [(&#x27;H&#x27;, x) for x in &#x27;ABCDP&#x27;]
 print(len(edges))</code></pre>
  <h3>Your turn</h3><p>What happens to the route from A to P if you add a direct cable between them? Explain why B still depends on H.</p></section>
- <section class="study" id="checkpoint"><small>Independent practice · Lesson 1</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="1"><legend>1. How many vertices are in the original network?</legend><button type="button">5</button><button type="button">6</button><button type="button">10</button><p role="status" data-why="Count four computers, one printer and the hub."></p></fieldset><fieldset data-key="0"><legend>2. Add the A–P cable. What is the new shortest distance from A to P?</legend><button type="button">1</button><button type="button">2</button><button type="button">3</button><p role="status" data-why="One edge connects the endpoints directly."></p></fieldset><noscript><details><summary>Answer key</summary><p>6. Count four computers, one printer and the hub.</p><p>1. One edge connects the endpoints directly.</p></details></noscript><a href="/tutor.html?topic=d23">Practise a related concept with hints →</a></section><div class="study"><a class="study-go" href="lesson-02.html">Next · Statements and logic →</a><a href="./">My progress</a></div></div></main>
+ <section class="ds-box" id="apply"><h2>Apply the idea</h2><p>Add the cable A–B. If H fails, can A print? Which devices can still communicate?</p><details><summary>Compare your reasoning</summary><p>Only A and B remain linked. P has lost its only edge. An extra cable helps only if it bypasses the failed hub on the required route.</p></details>
+<h3>Common mistake</h3><p>A–H–P uses two edges but visits three vertices. Count each crossing once.</p><h3>Challenge</h3><p>Design a backup route for C that survives a hub failure using one new cable.</p><details><summary>Check your solution</summary><p>Connect C directly to P. This restores printing for C alone when H fails.</p></details><h3>Concept map</h3><p>Devices → Edges → Reachable pairs</p></section>
+<section class="study" id="checkpoint"><small>Independent practice · Lesson 1</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="1"><legend>1. How many vertices are in the original network?</legend><button data-original="2" type="button">10</button><button data-original="1" type="button">6</button><button data-original="0" type="button">5</button><p role="status" data-why="Count four computers, one printer and the hub."></p></fieldset><fieldset data-key="0"><legend>2. Add the A–P cable. What is the new shortest distance from A to P?</legend><button data-original="0" type="button">1</button><button data-original="1" type="button">2</button><button data-original="2" type="button">3</button><p role="status" data-why="One edge connects the endpoints directly."></p></fieldset><noscript><details><summary>Answer key</summary><p>6. Count four computers, one printer and the hub.</p><p>1. One edge connects the endpoints directly.</p></details></noscript><a href="/tutor.html?topic=d23">Practise a related concept with hints →</a></section><div class="study"><a class="study-go" href="lesson-02.html">Next · Statements and logic →</a><a href="./">My progress</a></div></div></main>
 <p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
 <footer class="lab-colophon" id="contact">
   <div class="colophon-inner">

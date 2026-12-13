@@ -26,3 +26,7 @@
  .toolbar-inner span{gap:9px;font-size:14px}
  .toolbar-inner button{padding:7px 9px}
 }
+
+.chapter .rate {margin:1rem 0;padding:clamp(.5rem,2vw,1.2rem);background:#f3f8fc;color:#173554;border-radius:14px;break-inside:avoid}
+.rate svg {display:block;width:100%;max-width:480px;margin:.6rem auto;fill:currentColor;font:17px system-ui}
+.rate figcaption {line-height:1.55;font-size:1rem}
