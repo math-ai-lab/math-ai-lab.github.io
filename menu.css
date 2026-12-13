@@ -6,3 +6,13 @@
   header .menu-toggle[aria-expanded="true"] + nav { display:flex; position:absolute; top:100%; right:0; width:min(82vw,300px); max-height:75vh; overflow:auto; flex-flow:column nowrap; align-items:stretch; gap:0; padding:12px; background:white; color:#163746; box-shadow:0 10px 25px #10293033; }
   header .menu-toggle + nav a { padding:12px 16px; }
 }
+
+/* Shared primary navigation */
+header #primary-nav {align-items:center}
+header #primary-nav a {display:inline-flex;align-items:center;min-height:44px}
+header #primary-nav a[href="collaborations.html"] {background:#163d70;color:white;border-radius:8px;padding:10px 16px;font-weight:650}
+header #primary-nav a[href="collaborations.html"]:hover {background:#2255a1}
+@media(max-width:960px){
+  header #primary-nav {align-items:stretch}
+  header #primary-nav a {width:100%}
+}

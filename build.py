@@ -26,10 +26,15 @@ def feed(mode, heading):
     return f'<section class="lab-feed" data-feed="{mode}"><h2>{heading}</h2><div class="feed-rail" tabindex="0" aria-label="{heading}"></div></section>'
 
 def page(file,title,body):
-    labels=['Home','About','Interactive Tools','Research','Collaborations','Learning','Blogs','YouTube','Contact']
-    links=['index.html','about.html','artifacts.html','research.html','collaborations.html','courses.html','blogs.html','youtube.html','contact.html']
-    nav=''.join(f'<a href="{url}">{label}</a>' for label,url in zip(labels,links))
-    nav=nav.replace(f'href="{file}"',f'aria-current="page" href="{file}"')
+    links = [('Home','index.html'), ('Learn','courses.html'), ('Interactive Labs','artifacts.html'), ('Research','research.html'), ('Insights','blogs.html'), ('About','about.html'), ('Collaborate','collaborations.html')]
+    sections = {'learning.html':'courses.html','youtube.html':'courses.html','contact.html':'about.html','what-does-gpt-learn.html':'blogs.html'}
+    for tool in ['locate-the-fault','mathematical-workbench','prime-lock','thinkxp','math-mini-labs']:
+        sections[tool+'.html']='artifacts.html'
+    nav=''
+    for label,url in links:
+        current = ' aria-current="page"' if file==url else ' aria-current="location"' if sections.get(file)==url else ''
+        href='https://mathailab.pk/' if url=='index.html' else url
+        nav+=f'<a{current} href="{href}">{label}</a>'
     contact_note = '<p><strong>Lab email:</strong> <a href="mailto:hirabenish71@gmail.com">hirabenish71@gmail.com</a></p>'
     if file == 'contact.html':
         body = body.replace('<a href="https://drhirabenish.github.io/contact.html">',contact_note+'<a href="https://drhirabenish.github.io/contact.html">',1)
@@ -39,7 +44,7 @@ def page(file,title,body):
     body=enrich(file,body)
     html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} | Math &amp; AI Lab</title><meta name="description" content="Explore digital artifacts, graph experiments and learning resources from Math &amp; AI Lab."><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="studio.css?v=compact-1"><link rel="stylesheet" href="news.css?v=motion2"><link rel="stylesheet" href="cinema.css?v=overview"><link rel="stylesheet" href="footer.css"><link rel="stylesheet" href="menu.css"><script defer src="menu.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary">{nav}</nav></header><main id="main">{body}</main>{(root/'footer.html').read_text()}<script defer src="locator.js"></script><script defer src="studio.js"></script><script defer src="lab-feed.js?v=latest2"></script></body></html>'''
     (root/file).write_text(add_metadata(file, html))
-home = (root/'cinema.html').read_text() + '<script defer src="cinema.js?v=overview"></script><div class="lab-trail">'
+home = (root/'cinema.html').read_text() + '<script defer src="cinema.js?v=overview"></script>' + (root/'home-paths.html').read_text() + '<div class="lab-trail">'
 outputs = [
     ('locate-the-fault.html', 'Interactive experiments', 'Find the fewest sensors needed to pinpoint a fault on three networks.', 'Try the experiment'),
     ('thinkxp.html', 'Learning applications', 'Practise mathematical reasoning with ThinkXP. The full pilot requires an access code.', 'Explore the ThinkXP pilot'),
