@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Numerical reliability and validation | Linear Algebra for Machine Learning | Math &amp; AI Lab</title><meta name="description" content="Quantify error amplification and design a validation check."><link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="../discrete-mathematics-for-ai/lectures/lesson-guide.css?v=1"><script defer src="progress.js" data-lesson="10"></script><script defer src="investigate.js"></script>
+<link rel="canonical" href="https://mathailab.pk/courses/linear-algebra-for-ml/lesson-10.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/courses/linear-algebra-for-ml/lesson-10.html">
+<meta property="og:title" content="Numerical reliability and validation | Linear Algebra for Machine Learning | Math &amp; AI Lab">
+<meta property="og:description" content="Quantify error amplification and design a validation check.">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Numerical reliability and validation | Linear Algebra for Machine Learning | Math &amp; AI Lab">
+<meta name="twitter:description" content="Quantify error amplification and design a validation check.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Linear Algebra for Machine Learning</a></nav>
+<header class="cover"><div class="eyebrow">Machine learning · Foundations · Lesson 10</div><h1>Linear Algebra for Machine Learning</h1><h2>Numerical reliability and validation</h2>
+<p class="meta"><strong>Dr. Hira Benish</strong><br>Associate Professor of Mathematics</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
+<div class="toolbar"><div class="toolbar-inner"><strong>Lesson 10 · Stability</strong><span><a href="#opening">Begin reading</a><a href="guide-10.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
+<div class="lesson-guide"><section id="lesson-guide" class="chapter lesson-start-panel"><span class="lesson-guide-eyebrow">Start here · Lesson 10</span><h2>Predict → Read → Try → Check</h2><p class="lesson-guide-scenario">How large is the change in the held-out prediction?~0.01~1~0~1~The predicted value rises from 3 to 4.</p><ol class="lesson-guide-steps"><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Predict</h3><a href="#opening">Consider the scenario</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><a href="#worked">Follow both examples</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><a href="#activity">Change one input</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><a href="#checkpoint">Test your reasoning</a></li></ol></section></div>
+<div class="layout"><nav class="toc" aria-label="Chapter contents"><h2>Contents</h2><a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Learning objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Mathematical concepts</a><a href="#definitions">06 Definitions and notation</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real-world application</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python and Google Colab</a><a href="#activity">12 Interactive investigation</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistake</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge problem</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav><main><section class="chapter" id="opening"><h2>01 · Opening scenario</h2><p class="lead">Two measurements used to estimate a model are nearly identical. The coefficients shift dramatically after a small correction.</p><div class="think">How large is the change in the held-out prediction?~0.01~1~0~1~The predicted value rises from 3 to 4.</div></section>
+<section class="chapter" id="why"><h2>02 · Why this matters</h2>The predicted value rises from 3 to 4.</section>
+<section class="chapter" id="objectives"><h2>03 · Learning objectives</h2>Quantify error amplification and design a validation check.</section>
+<section class="chapter" id="intuition"><h2>04 · Intuition</h2>Two nearly parallel lines can meet at a point that moves far when one line shifts slightly.</section>
+<section class="chapter" id="concepts"><h2>05 · Mathematical concepts</h2>For prediction ŷ=Xw, small changes in inputs can have large effects when weights are large. Nearly dependent columns may allow very different weights to fit the same training data closely. Evaluate on unseen examples and test plausible perturbations.</section>
+<section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">Here w₂=(y₂−2)/0.01 and w₁=2−w₂.</div><b>Sensitivity</b> · How much the result changes when the input is perturbed.<br><b>Held-out observation</b> · A record excluded from fitting and used for evaluation.</section>
+<section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">Second target    Weights    Test score
+   2.01          (1,1)          3
+   2.02          (0,2)          4</pre></section>
+<section class="chapter" id="worked"><h2>08 · Worked examples</h2><h3>01 · Stability</h3><ol><li>Training rows (1,1) and (1,1.01) have targets 2 and 2.01.</li><li>The exact fit is (1,1).</li><li>Changing only the second target to 2.02 gives weights (0,2).</li><li>At a held-out row (1,2), the prediction changes from 3 to 4.</li></ol><h3>02 · Change the conditions</h3>For a second target of 2.005 the weights are (1.5,0.5). The prediction at (1,2) becomes 2.5.</section>
+<section class="chapter" id="systems"><h2>09 · Real-world application</h2>When sensors measure nearly the same quantity, test how rounding affects a forecast.</section>
+<section class="chapter" id="computing"><h2>10 · Computing connection</h2>Split observations before fitting preprocessing. Use a validation set for choices and an untouched test set for the final estimate.</section>
+<section class="chapter" id="python"><h2>11 · Python and Google Colab</h2>Predict the output before running this in a Python 3 notebook with NumPy installed.<pre><code>import numpy as np
+X = np.array([[1,1],[1,1.01]])
+for t in [2.01,2.02]:
+    w = np.linalg.solve(X,[2,t])
+    print(w, np.array([1,2]) @ w)</code></pre>Change one input. Explain the difference using the formula above.</section>
+<section class="chapter" id="activity"><h2>12 · Interactive investigation</h2><p>How much does the prediction change per 0.001?</p><label for="vary">Second target<output id="parameter"></output></label><input id="vary" type="range"><output id="result" for="vary"></output><p>Record three trials and explain the pattern in your own words.</p></section>
+<section class="chapter" id="check"><h2>13 · Check your understanding</h2><details><summary>Does the model become discontinuous for this fixed invertible matrix?</summary><p>No. The response varies continuously but steeply. At exact row duplication the inverse ceases to exist.</p></details></section>
+<section class="chapter" id="mistakes"><h2>14 · Common mistake</h2><div class="think">One held-out example illustrates instability but does not establish general performance.</div></section>
+<section class="chapter" id="practice"><h2>15 · Practice problems</h2>If the held-out target is 3, compute both absolute errors. Explain why the two training errors alone cannot select a model. <section class="study" id="checkpoint"><small>Independent practice · Lesson 10</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="0"><legend>1. What is the change in the second training target?</legend><button type="button">0.01</button><button type="button">0.1</button><button type="button">1</button><p role="status" data-why="Subtract 2.01 from 2.02."></p></fieldset><fieldset data-key="1"><legend>2. How large is the change in the held-out prediction?</legend><button type="button">0.01</button><button type="button">1</button><button type="button">0</button><p role="status" data-why="The predicted value rises from 3 to 4."></p></fieldset><noscript><details><summary>Answer key</summary><p>0.01. Subtract 2.01 from 2.02.</p><p>1. The predicted value rises from 3 to 4.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="./#Case-Study">Apply it to a case →</a><a href="./">My progress</a></div></section>
+<section class="chapter" id="mission"><h2>16 · Mini mission</h2>When sensors measure nearly the same quantity, test how rounding affects a forecast. Propose an experiment with three rounding levels and a held-out test.</section>
+<section class="chapter" id="challenge"><h2>17 · Challenge problem</h2>How accurately must the second target be known to limit the test prediction change to 0.1?<details><summary>Compare your solution</summary><p>The amplification is 100. The target error must be at most 0.001 with the first target fixed.</p></details></section>
+<section class="chapter" id="summary"><h2>18 · Summary</h2>Report validation error and sensitivity alongside the fitted coefficients.</section>
+<section class="chapter" id="map"><h2>19 · Concept map</h2><div class="lens">Sensitivity → Held-out observation → Stability</div></section>
+<section class="chapter" id="terms"><h2>20 · Key terms</h2><dl><dt><b>Sensitivity</b></dt><dd>How much the result changes when the input is perturbed.</dd><dt><b>Held-out observation</b></dt><dd>A record excluded from fitting and used for evaluation.</dd></dl></section>
+<section class="chapter" id="next"><h2>21 · What comes next</h2><a href="./#Case-Study">Apply your learning to the two case studies →</a></section>
+</main></div>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>

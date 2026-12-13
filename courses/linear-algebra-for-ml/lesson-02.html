@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feature spaces and similarity | Linear Algebra for Machine Learning | Math &amp; AI Lab</title><meta name="description" content="Normalise a vector and compare two rankings using a cosine score."><link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="../discrete-mathematics-for-ai/lectures/lesson-guide.css?v=1"><script defer src="progress.js" data-lesson="2"></script><script defer src="investigate.js"></script>
+<link rel="canonical" href="https://mathailab.pk/courses/linear-algebra-for-ml/lesson-02.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/courses/linear-algebra-for-ml/lesson-02.html">
+<meta property="og:title" content="Feature spaces and similarity | Linear Algebra for Machine Learning | Math &amp; AI Lab">
+<meta property="og:description" content="Normalise a vector and compare two rankings using a cosine score.">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Feature spaces and similarity | Linear Algebra for Machine Learning | Math &amp; AI Lab">
+<meta name="twitter:description" content="Normalise a vector and compare two rankings using a cosine score.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Linear Algebra for Machine Learning</a></nav>
+<header class="cover"><div class="eyebrow">Machine learning · Foundations · Lesson 02</div><h1>Linear Algebra for Machine Learning</h1><h2>Feature spaces and similarity</h2>
+<p class="meta"><strong>Dr. Hira Benish</strong><br>Associate Professor of Mathematics</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
+<div class="toolbar"><div class="toolbar-inner"><strong>Lesson 02 · Cosine similarity</strong><span><a href="#opening">Begin reading</a><a href="guide-02.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
+<div class="lesson-guide"><section id="lesson-guide" class="chapter lesson-start-panel"><span class="lesson-guide-eyebrow">Start here · Lesson 02</span><h2>Predict → Read → Try → Check</h2><p class="lesson-guide-scenario">Which input makes the formula undefined?~A zero vector~Equal vectors of length 1~Two perpendicular unit vectors~0~Normalisation would divide by zero.</p><ol class="lesson-guide-steps"><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Predict</h3><a href="#opening">Consider the scenario</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><a href="#worked">Follow both examples</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><a href="#activity">Change one input</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><a href="#checkpoint">Test your reasoning</a></li></ol></section></div>
+<div class="layout"><nav class="toc" aria-label="Chapter contents"><h2>Contents</h2><a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Learning objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Mathematical concepts</a><a href="#definitions">06 Definitions and notation</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real-world application</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python and Google Colab</a><a href="#activity">12 Interactive investigation</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistake</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge problem</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav><main><section class="chapter" id="opening"><h2>01 · Opening scenario</h2><p class="lead">A search engine compares two short articles with a query. A long article repeats the same terms many times.</p><div class="think">Which input makes the formula undefined?~A zero vector~Equal vectors of length 1~Two perpendicular unit vectors~0~Normalisation would divide by zero.</div></section>
+<section class="chapter" id="why"><h2>02 · Why this matters</h2>Normalisation would divide by zero.</section>
+<section class="chapter" id="objectives"><h2>03 · Learning objectives</h2>Normalise a vector and compare two rankings using a cosine score.</section>
+<section class="chapter" id="intuition"><h2>04 · Intuition</h2>Draw a ray through each record. Scaling by a positive number moves the point without changing the ray.</section>
+<section class="chapter" id="concepts"><h2>05 · Mathematical concepts</h2>A feature vector places a record in a coordinate space. For nonzero vectors cosine similarity equals their dot product divided by the product of their lengths. It compares directions.</section>
+<section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">cos θ = (q · d)/(‖q‖ ‖d‖).</div><b>Feature space</b> · A coordinate system with one axis per feature.<br><b>Unit vector</b> · A vector scaled to length one.</section>
+<section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">             term 1   term 2
+Query           1        2
+Document A      2        4
+Document B      4        0</pre></section>
+<section class="chapter" id="worked"><h2>08 · Worked examples</h2><h3>01 · Cosine similarity</h3><ol><li>The query q=(1,2) and document A=(2,4) point the same way, so cosine is 1.</li><li>Document B=(4,0) gives 4/(4√5) ≈ 0.447.</li><li>A ranks first even though B has more occurrences of the first term.</li></ol><h3>02 · Change the conditions</h3>For (10,0), the raw dot product is 10, equal to the score for A. Its cosine remains only 1/√5.</section>
+<section class="chapter" id="systems"><h2>09 · Real-world application</h2>A library may use a cosine ranking to find documents with similar term proportions.</section>
+<section class="chapter" id="computing"><h2>10 · Computing connection</h2>Store unit vectors to reduce each cosine comparison to a dot product.</section>
+<section class="chapter" id="python"><h2>11 · Python and Google Colab</h2>Predict the output before running this in a Python 3 notebook with NumPy installed.<pre><code>import numpy as np
+q = np.array([1.,2.])
+for d in [np.array([2,4]),np.array([4,0])]:
+    norm = np.linalg.norm
+    print(q @ d / (norm(q)*norm(d)))</code></pre>Change one input. Explain the difference using the formula above.</section>
+<section class="chapter" id="activity"><h2>12 · Interactive investigation</h2><p>Find the best match to (1,2).</p><label for="vary">Second coordinate of document (2,t)<output id="parameter"></output></label><input id="vary" type="range"><output id="result" for="vary"></output><p>Record three trials and explain the pattern in your own words.</p></section>
+<section class="chapter" id="check"><h2>13 · Check your understanding</h2><details><summary>Can cosine similarity be negative?</summary><p>Yes, when the angle exceeds 90°. Nonnegative term counts exclude this case.</p></details></section>
+<section class="chapter" id="mistakes"><h2>14 · Common mistake</h2><div class="think">The zero vector has no direction. Decide how empty records should be handled.</div></section>
+<section class="chapter" id="practice"><h2>15 · Practice problems</h2>Compute the cosine of q with (0,3). Compare the result with B. <section class="study" id="checkpoint"><small>Independent practice · Lesson 2</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="2"><legend>1. What is cosine similarity after tripling A?</legend><button type="button">3</button><button type="button">1/3</button><button type="button">1</button><p role="status" data-why="The scale factor cancels in the ratio."></p></fieldset><fieldset data-key="0"><legend>2. Which input makes the formula undefined?</legend><button type="button">A zero vector</button><button type="button">Equal vectors of length 1</button><button type="button">Two perpendicular unit vectors</button><p role="status" data-why="Normalisation would divide by zero."></p></fieldset><noscript><details><summary>Answer key</summary><p>1. The scale factor cancels in the ratio.</p><p>A zero vector. Normalisation would divide by zero.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-03.html">Next · Redundant features and rank →</a><a href="./">My progress</a></div></section>
+<section class="chapter" id="mission"><h2>16 · Mini mission</h2>A library may use a cosine ranking to find documents with similar term proportions. Create a pair of documents whose ranking reverses after normalisation.</section>
+<section class="chapter" id="challenge"><h2>17 · Challenge problem</h2>Give a record with larger raw score than A but smaller cosine.<details><summary>Compare your solution</summary><p>Use (12,0). Its dot product is 12 compared with 10, but its cosine is only 1/√5.</p></details></section>
+<section class="chapter" id="summary"><h2>18 · Summary</h2>Choose the measure according to whether magnitude should influence similarity.</section>
+<section class="chapter" id="map"><h2>19 · Concept map</h2><div class="lens">Feature space → Unit vector → Cosine similarity</div></section>
+<section class="chapter" id="terms"><h2>20 · Key terms</h2><dl><dt><b>Feature space</b></dt><dd>A coordinate system with one axis per feature.</dd><dt><b>Unit vector</b></dt><dd>A vector scaled to length one.</dd></dl></section>
+<section class="chapter" id="next"><h2>21 · What comes next</h2><a href="lesson-03.html">Redundant features and rank →</a> Can a model identify separate weights for metres and kilometres?</section>
+</main></div>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>
