@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Independence, basis and rank | Linear Algebra | Math &amp; AI Lab</title><meta name="description" content="Find a basis, establish independence and write a vector in basis coordinates."><link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="../discrete-mathematics-for-ai/lectures/lesson-guide.css?v=1"><script defer src="progress.js" data-lesson="4"></script><script defer src="investigate.js"></script>
+<link rel="canonical" href="https://mathailab.pk/courses/linear-algebra/lesson-04.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/courses/linear-algebra/lesson-04.html">
+<meta property="og:title" content="Independence, basis and rank | Linear Algebra | Math &amp; AI Lab">
+<meta property="og:description" content="Find a basis, establish independence and write a vector in basis coordinates.">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Independence, basis and rank | Linear Algebra | Math &amp; AI Lab">
+<meta name="twitter:description" content="Find a basis, establish independence and write a vector in basis coordinates.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Linear Algebra</a></nav>
+<header class="cover"><div class="eyebrow">Mathematics · Undergraduate · Lesson 04</div><h1>Linear Algebra</h1><h2>Independence, basis and rank</h2>
+<p class="meta"><strong>Dr. Hira Benish</strong><br>Associate Professor of Mathematics</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
+<div class="toolbar"><div class="toolbar-inner"><strong>Lesson 04 · Basis coordinates</strong><span><a href="#opening">Begin reading</a><a href="guide-04.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
+<div class="lesson-guide"><section id="lesson-guide" class="chapter lesson-start-panel"><span class="lesson-guide-eyebrow">Start here · Lesson 04</span><h2>Predict → Read → Try → Check</h2><p class="lesson-guide-scenario">Which coefficient list gives zero?~(1,1,1)~(1,1,−1)~(0,1,1)~1~The relation is u + v − w = 0.</p><ol class="lesson-guide-steps"><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Predict</h3><a href="#opening">Consider the scenario</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><a href="#worked">Follow both examples</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><a href="#activity">Change one input</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><a href="#checkpoint">Test your reasoning</a></li></ol></section></div>
+<div class="layout"><nav class="toc" aria-label="Chapter contents"><h2>Contents</h2><a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Learning objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Mathematical concepts</a><a href="#definitions">06 Definitions and notation</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real-world application</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python and Google Colab</a><a href="#activity">12 Interactive investigation</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistake</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge problem</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav><main><section class="chapter" id="opening"><h2>01 · Opening scenario</h2><p class="lead">A monitoring system stores two readings and their sum. You need to decide how many independent quantities it records.</p><div class="think">Which coefficient list gives zero?~(1,1,1)~(1,1,−1)~(0,1,1)~1~The relation is u + v − w = 0.</div></section>
+<section class="chapter" id="why"><h2>02 · Why this matters</h2>The relation is u + v − w = 0.</section>
+<section class="chapter" id="objectives"><h2>03 · Learning objectives</h2>Find a basis, establish independence and write a vector in basis coordinates.</section>
+<section class="chapter" id="intuition"><h2>04 · Intuition</h2>Think of a basis as a set of directions that reaches every point without redundant choices.</section>
+<section class="chapter" id="concepts"><h2>05 · Mathematical concepts</h2>A list is independent if only zero coefficients give a zero combination. A basis is an independent spanning list. Rank counts the dimension of the column space.</section>
+<section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">For m by n matrices, rank is at most the smaller of m and n.</div><b>Basis</b> · A spanning list with no redundant vector.<br><b>Rank</b> · Number of independent pivot columns.</section>
+<section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">       u   v   w
+x      1   1   2
+y      0   1   1
+       u + v = w</pre></section>
+<section class="chapter" id="worked"><h2>08 · Worked examples</h2><h3>01 · Basis coordinates</h3><ol><li>Take u=(1,0), v=(1,1), w=(2,1).</li><li>Since w=u+v, the three columns are dependent.</li><li>The first two form a basis of the plane because their determinant is 1.</li><li>Rank is 2.</li></ol><h3>02 · Change the conditions</h3>Replacing w by (0,0) leaves the rank at two because u and v already span the plane.</section>
+<section class="chapter" id="systems"><h2>09 · Real-world application</h2>Two independent sensor channels suffice to reconstruct any exact linear combination of them.</section>
+<section class="chapter" id="computing"><h2>10 · Computing connection</h2>Numerical rank depends on a tolerance when columns are almost dependent.</section>
+<section class="chapter" id="python"><h2>11 · Python and Google Colab</h2>Predict the output before running this in a Python 3 notebook with NumPy installed.<pre><code>import numpy as np
+A = np.array([[1,1,2],[0,1,1]])
+print(np.linalg.matrix_rank(A))
+print(A @ [1,1,-1])</code></pre>Change one input. Explain the difference using the formula above.</section>
+<section class="chapter" id="activity"><h2>12 · Interactive investigation</h2><p>When is the first basis coefficient zero?</p><label for="vary">Target x coordinate at y = 2<output id="parameter"></output></label><input id="vary" type="range"><output id="result" for="vary"></output><p>Record three trials and explain the pattern in your own words.</p></section>
+<section class="chapter" id="check"><h2>13 · Check your understanding</h2><details><summary>Can three vectors in the plane be independent?</summary><p>No. A matrix with two rows has at most two pivot columns.</p></details></section>
+<section class="chapter" id="mistakes"><h2>14 · Common mistake</h2><div class="think">Use pivot positions to select columns of the original matrix, not the reduced matrix.</div></section>
+<section class="chapter" id="practice"><h2>15 · Practice problems</h2>Express (5,2) in the ordered basis (u,v). Explain why the coefficients are unique. <section class="study" id="checkpoint"><small>Independent practice · Lesson 4</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="0"><legend>1. What is the rank of the three columns?</legend><button type="button">2</button><button type="button">3</button><button type="button">1</button><p role="status" data-why="Two columns are independent and span the plane."></p></fieldset><fieldset data-key="1"><legend>2. Which coefficient list gives zero?</legend><button type="button">(1,1,1)</button><button type="button">(1,1,−1)</button><button type="button">(0,1,1)</button><p role="status" data-why="The relation is u + v − w = 0."></p></fieldset><noscript><details><summary>Answer key</summary><p>2. Two columns are independent and span the plane.</p><p>(1,1,−1). The relation is u + v − w = 0.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-05.html">Next · Linear transformations →</a><a href="./">My progress</a></div></section>
+<section class="chapter" id="mission"><h2>16 · Mini mission</h2>Two independent sensor channels suffice to reconstruct any exact linear combination of them. Draw a labelled sketch for this situation. State an assumption, choose two inputs and use basis to explain your prediction.</section>
+<section class="chapter" id="challenge"><h2>17 · Challenge problem</h2>Show that a basis gives unique coordinates.<details><summary>Compare your solution</summary><p>Subtract two representations of the same vector. Their difference is a zero combination. Independence forces every coefficient difference to vanish.</p></details></section>
+<section class="chapter" id="summary"><h2>18 · Summary</h2>Spanning gives existence. Independence gives uniqueness.</section>
+<section class="chapter" id="map"><h2>19 · Concept map</h2><div class="lens">Basis → Rank → Basis coordinates</div></section>
+<section class="chapter" id="terms"><h2>20 · Key terms</h2><dl><dt><b>Basis</b></dt><dd>A spanning list with no redundant vector.</dd><dt><b>Rank</b></dt><dd>Number of independent pivot columns.</dd></dl></section>
+<section class="chapter" id="next"><h2>21 · What comes next</h2><a href="lesson-05.html">Linear transformations →</a> Can a single map flatten a drawing onto a line?</section>
+</main></div>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>

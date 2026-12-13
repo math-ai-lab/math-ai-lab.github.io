@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Singular values and compression | Linear Algebra | Math &amp; AI Lab</title><meta name="description" content="Interpret singular values and quantify the error of truncation."><link rel="stylesheet" href="../discrete-mathematics-for-ai/study.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="../discrete-mathematics-for-ai/lectures/lesson-guide.css?v=1"><script defer src="progress.js" data-lesson="9"></script><script defer src="investigate.js"></script>
+<link rel="canonical" href="https://mathailab.pk/courses/linear-algebra/lesson-09.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:url" content="https://mathailab.pk/courses/linear-algebra/lesson-09.html">
+<meta property="og:title" content="Singular values and compression | Linear Algebra | Math &amp; AI Lab">
+<meta property="og:description" content="Interpret singular values and quantify the error of truncation.">
+<meta property="og:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Singular values and compression | Linear Algebra | Math &amp; AI Lab">
+<meta name="twitter:description" content="Interpret singular values and quantify the error of truncation.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
+<link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
+</head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Linear Algebra</a></nav>
+<header class="cover"><div class="eyebrow">Mathematics · Undergraduate · Lesson 09</div><h1>Linear Algebra</h1><h2>Singular values and compression</h2>
+<p class="meta"><strong>Dr. Hira Benish</strong><br>Associate Professor of Mathematics</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
+<div class="toolbar"><div class="toolbar-inner"><strong>Lesson 09 · Energy retention</strong><span><a href="#opening">Begin reading</a><a href="guide-09.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
+<div class="lesson-guide"><section id="lesson-guide" class="chapter lesson-start-panel"><span class="lesson-guide-eyebrow">Start here · Lesson 09</span><h2>Predict → Read → Try → Check</h2><p class="lesson-guide-scenario">What is the rank after truncation?~2~0~1~2~Exactly one nonzero singular value remains.</p><ol class="lesson-guide-steps"><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">1</span>Predict</h3><a href="#opening">Consider the scenario</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">2</span>Read</h3><a href="#worked">Follow both examples</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">3</span>Try</h3><a href="#activity">Change one input</a></li><li class="lesson-guide-step"><h3><span class="lesson-guide-step-number">4</span>Check</h3><a href="#checkpoint">Test your reasoning</a></li></ol></section></div>
+<div class="layout"><nav class="toc" aria-label="Chapter contents"><h2>Contents</h2><a href="#opening">01 Opening scenario</a><a href="#why">02 Why this matters</a><a href="#objectives">03 Learning objectives</a><a href="#intuition">04 Intuition</a><a href="#concepts">05 Mathematical concepts</a><a href="#definitions">06 Definitions and notation</a><a href="#visual">07 Visual explanation</a><a href="#worked">08 Worked examples</a><a href="#systems">09 Real-world application</a><a href="#computing">10 Computing connection</a><a href="#python">11 Python and Google Colab</a><a href="#activity">12 Interactive investigation</a><a href="#check">13 Check your understanding</a><a href="#mistakes">14 Common mistake</a><a href="#practice">15 Practice problems</a><a href="#mission">16 Mini mission</a><a href="#challenge">17 Challenge problem</a><a href="#summary">18 Summary</a><a href="#map">19 Concept map</a><a href="#terms">20 Key terms</a><a href="#next">21 What comes next</a></nav><main><section class="chapter" id="opening"><h2>01 · Opening scenario</h2><p class="lead">A display system can keep only one component of a two-direction pattern. You need a measure of the resulting error.</p><div class="think">What is the rank after truncation?~2~0~1~2~Exactly one nonzero singular value remains.</div></section>
+<section class="chapter" id="why"><h2>02 · Why this matters</h2>Exactly one nonzero singular value remains.</section>
+<section class="chapter" id="objectives"><h2>03 · Learning objectives</h2>Interpret singular values and quantify the error of truncation.</section>
+<section class="chapter" id="intuition"><h2>04 · Intuition</h2>A unit circle becomes an ellipse. The lengths of its semiaxes are the singular values.</section>
+<section class="chapter" id="concepts"><h2>05 · Mathematical concepts</h2>An SVD writes A = UΣVᵀ with orthonormal directions and nonnegative singular values. Keeping the largest component gives a best rank-one approximation in Frobenius norm. For centred data the right singular vectors give principal directions.</section>
+<section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">The squared Frobenius norm equals the sum of squared singular values.</div><b>Singular value</b> · A nonnegative stretch along a right singular direction.<br><b>Frobenius norm</b> · Square root of the sum of squared matrix entries.</section>
+<section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">Component      1    2
+Singular value 4    2
+Squared       16    4</pre></section>
+<section class="chapter" id="worked"><h2>08 · Worked examples</h2><h3>01 · Energy retention</h3><ol><li>For A = diag(4,2), the singular values are 4 and 2.</li><li>Keeping only 4 gives diag(4,0).</li><li>The squared Frobenius norm falls from 20 to 16.</li><li>The retained squared energy is 16/20 = 80%.</li></ol><h3>02 · Change the conditions</h3>For diag(5,0), one component already represents the matrix exactly, so the discarded energy is zero.</section>
+<section class="chapter" id="systems"><h2>09 · Real-world application</h2>A grayscale image can be approximated by a sum of rank-one layers.</section>
+<section class="chapter" id="computing"><h2>10 · Computing connection</h2>A low rank approximation of a small matrix need not use less storage once factors are counted.</section>
+<section class="chapter" id="python"><h2>11 · Python and Google Colab</h2>Predict the output before running this in a Python 3 notebook with NumPy installed.<pre><code>import numpy as np
+A = np.diag([4.,2.])
+U,s,Vt = np.linalg.svd(A)
+B = s[0]*np.outer(U[:,0],Vt[0])
+print(B, np.linalg.norm(A-B))</code></pre>Change one input. Explain the difference using the formula above.</section>
+<section class="chapter" id="activity"><h2>12 · Interactive investigation</h2><p>What happens when the two singular values coincide?</p><label for="vary">Second singular value with first fixed at 4<output id="parameter"></output></label><input id="vary" type="range"><output id="result" for="vary"></output><p>Record three trials and explain the pattern in your own words.</p></section>
+<section class="chapter" id="check"><h2>13 · Check your understanding</h2><details><summary>Can a negative diagonal entry give a negative singular value?</summary><p>No. For diag(−4,2), the singular values are 4 and 2.</p></details></section>
+<section class="chapter" id="mistakes"><h2>14 · Common mistake</h2><div class="think">Use squared singular values when reporting retained energy.</div></section>
+<section class="chapter" id="practice"><h2>15 · Practice problems</h2>Repeat for diag(3,1). Give the retained fraction and the approximation error in Frobenius norm. <section class="study" id="checkpoint"><small>Independent practice · Lesson 9</small><h2>Check your reasoning</h2><p id="stats">Enable JavaScript for feedback, or use the answer key below.</p><fieldset data-key="1"><legend>1. What fraction of squared energy remains in the example?</legend><button type="button">2/3</button><button type="button">4/5</button><button type="button">1/2</button><p role="status" data-why="Use squared singular values: 16 divided by 20."></p></fieldset><fieldset data-key="2"><legend>2. What is the rank after truncation?</legend><button type="button">2</button><button type="button">0</button><button type="button">1</button><p role="status" data-why="Exactly one nonzero singular value remains."></p></fieldset><noscript><details><summary>Answer key</summary><p>4/5. Use squared singular values: 16 divided by 20.</p><p>1. Exactly one nonzero singular value remains.</p></details></noscript><a href="#worked">Review the example ↑</a></section><div class="study"><a class="study-go" href="lesson-10.html">Next · Modelling a coupled system →</a><a href="./">My progress</a></div></section>
+<section class="chapter" id="mission"><h2>16 · Mini mission</h2>A grayscale image can be approximated by a sum of rank-one layers. Draw a labelled sketch for this situation. State an assumption, choose two inputs and use singular value to explain your prediction.</section>
+<section class="chapter" id="challenge"><h2>17 · Challenge problem</h2>When do k stored singular triplets save entries for an m by n image?<details><summary>Compare your solution</summary><p>A direct factor representation uses k(m+n+1) numbers. It saves entries when that quantity is less than mn.</p></details></section>
+<section class="chapter" id="summary"><h2>18 · Summary</h2>State the rank, the retained fraction and the error measure together.</section>
+<section class="chapter" id="map"><h2>19 · Concept map</h2><div class="lens">Singular value → Frobenius norm → Energy retention</div></section>
+<section class="chapter" id="terms"><h2>20 · Key terms</h2><dl><dt><b>Singular value</b></dt><dd>A nonnegative stretch along a right singular direction.</dd><dt><b>Frobenius norm</b></dt><dd>Square root of the sum of squared matrix entries.</dd></dl></section>
+<section class="chapter" id="next"><h2>21 · What comes next</h2><a href="lesson-10.html">Modelling a coupled system →</a> Can two meters recover the output of two generators?</section>
+</main></div>
+<p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>
