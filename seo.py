@@ -8,7 +8,7 @@ PAGES = {
     "index": ("Math & AI Lab | Founded by Dr. Hira Benish", "Founded by Dr. Hira Benish, Math & AI Lab is an independent research initiative exploring mathematics and AI through research, interactive tools and courses."),
     "about": ("About Math & AI Lab and Dr. Hira Benish", "Meet the founder and director of Math & AI Lab and learn how the independent initiative connects mathematics, research and computational experiments."),
     "research": ("Graph Theory and AI Research | Math & AI Lab", "Explore the lab’s research interests in graph theory, network analysis and the mathematical foundations of artificial intelligence."),
-    "artifacts": ("Interactive Tools | Math & AI Lab", "Explore mathematical tools from the lab and investigate how graph distances help locate a fault on a transit network."),
+    "artifacts": ("Interactive Labs | Math & AI Lab", "Explore mathematical tools from the lab and investigate how graph distances help locate a fault on a transit network."),
     "math-mini-labs": ("Interactive Sets, Functions and Derivatives | Math & AI Lab", "Try three interactive mathematics experiments: combine dinner filters with sets, compare ride fares with functions, and use derivatives to improve an AI prediction."),
     "thinkxp": ("ThinkXP Learning and Assessment Prototype | Math & AI Lab", "Discover ThinkXP, the learning and assessment prototype in development at Math & AI Lab."),
     "courses": ("Courses & Learning | Math & AI Lab", "Browse courses in discrete mathematics, linear algebra and multivariable calculus, including learning materials for AI and data science students."),

@@ -49,7 +49,7 @@ def meta(html, key, attribute='name'):
     return ''
 
 def labels(html, base):
-    html = re.sub(r'Digital Artifacts', 'Interactive Tools', html, flags=re.I)
+    html = re.sub(r'Digital Artifacts', 'Interactive Labs', html, flags=re.I)
     def home(m):
         tag=m[0]
         hit=HREF.search(tag)
@@ -144,7 +144,7 @@ def transform(path, html, footer):
     if path.name in ('courses.html','learning.html'):
         html=re.sub(r'<title>.*?</title>','<title>Courses &amp; Learning | Math &amp; AI Lab</title>',html,count=1,flags=re.I|re.S)
     if path.name=='artifacts.html':
-        html=re.sub(r'<title>.*?</title>','<title>Interactive Tools | Math &amp; AI Lab</title>',html,count=1,flags=re.I|re.S)
+        html=re.sub(r'<title>.*?</title>','<title>Interactive Labs | Math &amp; AI Lab</title>',html,count=1,flags=re.I|re.S)
     title_match=re.search(r'<title>(.*?)</title>',html,re.I|re.S)
     title=' '.join(unescape(title_match[1]).split()) if title_match else 'Math & AI Lab'
     # Preserve user-facing title and description metadata already present, when available.
