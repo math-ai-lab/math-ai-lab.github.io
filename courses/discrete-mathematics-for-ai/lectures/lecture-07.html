@@ -220,17 +220,16 @@
           <h3><span class="step-number">1</span>Watch</h3>
           <ul>
             <li><strong>GCD and fair sharing</strong>
-              <time datetime="2026-12-11T12:00:00+05:00">Dec 11, 2026 · 12 noon PKT (scheduled)</time>
-              <a hidden data-video-release="2026-12-11T12:00:00+05:00" href="https://www.youtube.com/watch?v=p5tUxzJ8t14">Open the GCD video on YouTube</a>
+              <time datetime="2026-12-11">Published 11 December 2026</time>
+              <a href="https://www.youtube.com/watch?v=p5tUxzJ8t14">Open the GCD video on YouTube</a>
               <span class="video-activity">Pair with <strong>Pack It Fairly</strong>.</span>
             </li>
             <li><strong>Remainders and error checks</strong>
-              <time datetime="2026-12-11T18:00:00+05:00">Dec 11, 2026 · 6 pm PKT (scheduled)</time>
-              <a hidden data-video-release="2026-12-11T18:00:00+05:00" href="https://www.youtube.com/watch?v=ZH5PY-dMhAc">Open the remainders video on YouTube</a>
+              <time datetime="2026-12-11">Published 11 December 2026</time>
+              <a href="https://www.youtube.com/watch?v=ZH5PY-dMhAc">Open the remainders video on YouTube</a>
               <span class="video-activity">Pair with <strong>Catch the Typo</strong>.</span>
             </li>
           </ul>
-          <noscript><p>Direct video links are shown here after their scheduled times when JavaScript is enabled. You can still open the <a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a>.</p></noscript>
         </li>
         <li class="lesson-step">
           <h3><span class="step-number">2</span>Read</h3>
@@ -568,14 +567,6 @@ print(gcd(84, 30))</code></pre>
     </main>
   </div>
 
-  <script>
-    (() => {
-      const now = Date.now();
-      for (const link of document.querySelectorAll("[data-video-release]")) {
-        link.hidden = now < Date.parse(link.dataset.videoRelease);
-      }
-    })();
-  </script>
   <script>
     "use strict";
 
