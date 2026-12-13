@@ -1,0 +1,58 @@
+(()=>{
+ const get=id=>document.getElementById('cl-'+id);
+ const cards=[...document.querySelectorAll('.cl-tile')],course=get('course'),search=get('search'),more=get('more'),dialog=get('dialog');
+ let limit=6;
+ function display(){
+  const terms=search.value.toLowerCase().trim().split(/\s+/);
+  let count=0;
+  for(const card of cards){
+   const group=card.dataset.group;
+   const words=([card.textContent,card.dataset.label,card.dataset.task,card.dataset.tags].join(" ")+' '+course.options[+group+1].text).toLowerCase();
+   const match=(!course.value||group===course.value)&&terms.every(term=>words.includes(term));
+   card.hidden=!match||++count>limit;
+  }
+  get('count').textContent=count?'Showing '+Math.min(limit,count)+' of '+count+' activities':'No matches. Try another topic or reset the filters.';
+  more.hidden=count<=limit;
+  more.textContent='Show '+Math.min(6,Math.max(0,count-limit))+' more';
+ }
+ function resetPage(){limit=6;display()}
+ search.oninput=course.onchange=resetPage;
+ get('clear').onclick=()=>{course.value=search.value='';resetPage();search.focus()};
+ more.onclick=()=>{const old=limit;limit+=6;display();cards.filter(x=>!x.hidden)[old]?.focus()};
+ display();
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ for(const card of cards.filter(c=>c.dataset.n)){
+  card.onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   const {n,label,task,group}=card.dataset;
+   const lesson=new URL(card.href),source=new URL('investigate.js?v=charts2',lesson);
+   get('tag').textContent=course.options[+group+1].text+' · '+n;
+   get('name').textContent=card.querySelector('strong').textContent;
+   get('context').textContent=card.querySelector('span').textContent;
+   lesson.hash='opening';get('lesson').href=lesson.href;
+   const frame=document.createElement('iframe');
+   frame.title=get('name').textContent+' controls';
+   frame.srcdoc=`<!doctype html><html lang="en"><meta charset="utf-8"><style>
+   *{box-sizing:border-box}body{margin:0;color:#173451;font:16px/1.45 system-ui}main{padding:5px 2px 14px}label{display:block;font-weight:650}#parameter{margin-left:.6em;color:#006d67}input{width:98%;height:42px;accent-color:#08786e}#result{display:block;background:#153858;color:white;padding:.8em;border-radius:10px}button{font:inherit;font-weight:600;border:1px solid #91acc4;background:white;border-radius:9px;color:#1b4786;min-height:44px;padding:5px 10px;margin-top:10px}#trials{padding-left:24px;font-size:15px}p{margin:.3em 0 .8em}</style>
+   <main data-lesson="${n}"><p><strong>Try this. </strong>${esc(task)}</p><label for="vary">${esc(label)}<output id="parameter"></output></label><input type="range" id="vary"><output id="result" for="vary" aria-live="polite">Loading…</output><button id="keep">Keep trial</button> <button id="reset">Reset</button><ol id="trials" aria-live="polite"></ol></main><script src="${source.href}"><\/script></html>`;
+   frame.onload=()=>{
+    const page=frame.contentDocument,slider=page.getElementById('vary');
+    if(!slider)return;
+    const value=slider.value,result=page.getElementById('result'),list=page.getElementById('trials');
+    if(!slider.oninput)result.textContent='Could not load controls. Open the full lesson below.';
+    page.getElementById('keep').onclick=()=>{
+     const li=page.createElement('li');li.textContent=slider.value+' → '+result.textContent;list.append(li);
+     if(list.children.length>3)list.firstChild.remove();
+    };
+    page.getElementById('reset').onclick=()=>{list.replaceChildren();slider.value=value;slider.dispatchEvent(new Event('input'))};
+    const resize=()=>frame.style.height=Math.ceil(page.querySelector('main').getBoundingClientRect().height+3)+'px';
+    const observer=new ResizeObserver(resize);observer.observe(page.querySelector('main'));resize();
+    dialog.addEventListener('close',()=>observer.disconnect(),{once:true});
+   };
+   get('player').replaceChildren(frame);dialog.showModal();dialog.scrollTop=0;
+  };
+ }
+ get('close').onclick=()=>dialog.close();
+ dialog.onclose=()=>get('player').replaceChildren();
+})();
