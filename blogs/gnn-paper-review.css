@@ -1,0 +1,18 @@
+.gr-overview,.gr-side,.gr-data {padding:clamp(.95rem,3vw,1.55rem);margin:1.25rem 0;border:1px solid #bcceca;border-radius:13px;background:#f0f6f1}
+.gr-overview p,.gr-side p,.gr-data p{margin:.55rem 0}
+.gr-eyebrow {font-size:.82rem;color:#175457;font-weight:750;text-transform:uppercase;letter-spacing:.08em}
+.gr-toc {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.gr-toc a {display:inline-block;border:1px solid #95b8b6;border-radius:8px;padding:.45rem .64rem;background:#fcffff;color:#194b53;text-decoration:none;font-size:.92rem;line-height:1.3;font-weight:650}
+.gr-toc a:hover {text-decoration:underline}
+.gr-two {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.gr-two>div {background:white;border:1px solid #cbdaca;border-top:4px solid #317a76;border-radius:12px;padding:.85rem 1rem}
+.gr-two h3,.gr-side h3 {margin:0 0 .4rem}
+.gr-two p {margin:.4rem 0}
+.gr-data {background:#f5f6fb;border-color:#c1ccdb}
+.gr-data-row {display:grid;grid-template-columns:3.3rem minmax(0,1fr) 4.3rem;align-items:center;gap:.55rem;margin:.65rem 0;font-variant-numeric:tabular-nums}
+.gr-data-track {display:block;height:.65rem;border-radius:10px;background:#dce7ec}
+.gr-data-track > span {display:block;height:100%;border-radius:inherit;background:#327976}
+.gr-critique dt{font-weight:750;margin:.9rem 0 .2rem;color:#184c52}
+.gr-critique dd{margin:0;max-width:73ch}
+@media(max-width:615px){.gr-two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.gr-data-row{grid-template-columns:3rem minmax(0,1fr) 3.7rem;gap:.33rem}}
