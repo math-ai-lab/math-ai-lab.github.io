@@ -1,0 +1,24 @@
+/* Contact uses the Lab’s existing type, colour and navigation styles. */
+.contact-hub{padding-block:clamp(26px,5vw,64px)}
+.contact-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,76px);align-items:center;padding:0 0 clamp(28px,5vw,60px);border-bottom:1px solid #d5deec}
+.contact-intro .eyebrow{margin:0 0 9px}
+.contact-intro h1{font-size:clamp(36px,5.5vw,66px);margin:0 0 14px;line-height:1.06}
+.contact-intro>p:last-child{max-width:49ch;margin:0;color:#334967;line-height:1.62}
+.contact-inbox{padding:clamp(20px,3vw,38px);border-radius:18px;background:linear-gradient(140deg,#0e2340,#18385a 72%,#333065);color:#edf6ff;box-shadow:0 16px 36px #132c5422}
+.contact-inbox p{margin:0 0 13px;color:#dbe9fa;line-height:1.5}
+.contact-inbox .contact-kicker{font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a6e9e9;margin-bottom:8px}
+.contact-inbox .contact-address{display:inline-block;color:#fff;font-size:clamp(1.05rem,2.1vw,1.55rem);font-weight:750;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.18em;margin-bottom:11px}
+.contact-inbox .contact-button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;min-height:44px;background:#c9f3ee;color:#0e2340;text-decoration:none}
+.contact-inbox .contact-button:hover{background:#fff}
+.contact-topics{padding-top:clamp(24px,4vw,44px)}
+.contact-topics h2{margin:0 0 7px}.contact-topics>p{margin:0 0 18px;color:#334967}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.contact-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(17px,2.2vw,26px);background:#fff;border:1px solid #d5deec;border-top:3px solid #2975a9;border-radius:13px;box-shadow:0 8px 22px #132c5409}
+.contact-card:nth-child(2){border-top-color:#17817f}.contact-card:nth-child(3){border-top-color:#694cc5}
+.contact-index{color:#2f527c;font-size:.75rem;letter-spacing:.08em;font-weight:750}
+.contact-card h3{margin:9px 0 8px;font-size:clamp(1.1rem,2vw,1.42rem)}
+.contact-card p{margin:0 0 12px;color:#334967;line-height:1.52}
+.contact-card a,.contact-related a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#194f9c;font-weight:700;text-decoration:underline;text-underline-offset:.16em}
+.contact-card a{margin-top:auto}.contact-related{display:flex;flex-wrap:wrap;gap:0 20px;margin:17px 0 0}
+.contact-hub a:focus-visible{outline:3px solid #2167e8;outline-offset:4px}.contact-inbox a:focus-visible{outline-color:#a6e9e9}
+@media(max-width:760px){.contact-hero,.contact-grid{grid-template-columns:minmax(0,1fr)}.contact-hero{gap:20px}}
