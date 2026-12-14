@@ -10,6 +10,20 @@
   ],
   "blogs": [
     {
+      "title": "The Missing Edge: When Can a GNN Still Tell Two Graphs Apart?",
+      "summary": "Compare the separation between clean graph representations with how far edge noise can move them.",
+      "url": "blogs/gnn-robust-expressivity.html",
+      "date": "2026-12-14",
+      "thumbnail": "assets/blogs/gnn-robust-expressivity.svg"
+    },
+    {
+      "title": "The Forecast Blind Spot: What Does 90% Coverage Hide?",
+      "summary": "Compare three uncertainty rules as a time series changes, and measure what they miss as well as how wide they get.",
+      "url": "blogs/conformal-forecast-coverage.html",
+      "date": "2026-12-14",
+      "thumbnail": "assets/blogs/conformal-forecast-coverage.svg"
+    },
+    {
       "title": "It Sounds Like Your Sister. Is It Really Her?",
       "summary": "Two sounds. One apparent match. Play both tones and uncover the hidden math of voice matching.",
       "url": "ai-voice-scam-test.html",

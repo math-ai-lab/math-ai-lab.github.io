@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Missing Edge: When Can a GNN Still Tell Two Graphs Apart? | Math &amp; AI Lab</title><meta name="description" content="Compare the separation between clean graph representations with how far edge noise can move them."><link rel="canonical" href="https://mathailab.pk/blogs/gnn-robust-expressivity.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Math &amp; AI Lab"><meta property="og:url" content="https://mathailab.pk/blogs/gnn-robust-expressivity.html"><meta property="og:title" content="The Missing Edge: When Can a GNN Still Tell Two Graphs Apart?"><meta property="og:description" content="Compare the separation between clean graph representations with how far edge noise can move them."><meta property="og:image" content="https://mathailab.pk/assets/share-preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/menu.css"><link rel="stylesheet" href="/footer.css?v=shared-1"><link rel="stylesheet" href="/blogs/research-briefs.css"><script src="/menu.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="https://mathailab.pk/">Home</a><a href="/about.html">About</a><a href="/courses.html">Learning</a><a href="/artifacts.html">Interactive Labs</a><a href="/youtube.html">Video Library</a><a href="/research.html">Research</a><a aria-current="page" href="/blogs.html">Blogs</a><a href="/collaborations.html">Collaborations</a><a href="/contact.html">Contact</a></nav></header><main class="rb-main" id="main"><div class="rb-crumb"><a href="/blogs.html">Blogs</a><span aria-hidden="true">/</span><span>Research to Practice</span></div>
+<article><div class="rb-hero"><div><small>Graph theory × machine learning</small><h1>The Missing Edge: When Can a GNN Still Tell Two Graphs Apart?</h1><p>A graph neural network can tell two clean graphs apart and still confuse them once a few edges change. What decides whether the distinction survives?</p><a href="#gnn-experiment">Jump to the experiment ↓</a></div><svg viewBox="0 0 270 195" aria-hidden="true"><path d="M51 97 L95 31 L173 31 L217 97 L173 163 L95 163 Z" fill="none" stroke="#a3e6de" stroke-width="4"/><path d="M95 31 L173 31" stroke="#132e46" stroke-width="8"/><path d="M95 31 L173 31" stroke="#ffd284" stroke-width="4" stroke-dasharray="8 10"/><g fill="#cef6ef"><circle cx="51" cy="97" r="8"/><circle cx="95" cy="31" r="8"/><circle cx="173" cy="31" r="8"/><circle cx="217" cy="97" r="8"/><circle cx="173" cy="163" r="8"/><circle cx="95" cy="163" r="8"/></g></svg></div>
+<div class="rb-body"><section aria-labelledby="gnn-background">
+<h2 id="gnn-background">Start with the graph, not the model</h2>
+<p>Two graphs are <strong>isomorphic</strong> if renaming the vertices makes all their edges match. An <strong>automorphism</strong> is such a renaming from a graph to itself. Vertices that a symmetry can exchange belong to the same <em>orbit</em>: the edge structure alone gives no reason to prefer one over the other.</p>
+<p>A message-passing graph neural network updates each vertex using information from its neighbours. To describe the whole graph, it then combines these representations with a <strong>readout</strong> that does not depend on vertex order. Counting neighbours is a simple message-passing signal, but it cannot tell all graphs apart.</p>
+<p><a href="/research-mini-labs/missing-edge.html">Optional warm-up: remove one edge from a six-node ring and predict which nodes notice.</a></p>
+</section>
+<section aria-labelledby="gnn-research"><h2 id="gnn-research">What the preprint adds</h2>
+<p>In their <a href="https://arxiv.org/html/2612.10158v1">7 December 2026 preprint</a>, Ning Zhang, Mihai Cucuringu and Xiaowen Dong go beyond distinguishing graphs when the data are clean. Their definition of <strong>noisy isomorphism</strong> asks whether the original vertex correspondence remains recoverable after a perturbation, allowing for symmetries. A small edit does not automatically preserve that correspondence.</p>
+<p>The authors derive sufficient conditions by comparing how far apart representations start with how far perturbations can move them. They distinguish node alignment from graph-level separation. In their reported alignment experiments, tested models aligned clean inputs well, while deeper models could lose accuracy faster as edges were flipped. That observation is specific to their experiments, not a general rule that fewer layers are better. <a href="https://arxiv.org/html/2612.10158v1#S5">See the authors’ experiments and figures.</a></p>
+</section>
+<section class="rb-method" id="gnn-experiment"><h2>Experiment: Stress-test a graph representation</h2>
+<p>Pick a pair and predict whether you can still tell the graphs apart. Then increase the edge-flip budget. A flip adds a missing edge or deletes an existing edge.</p>
+<div class="rb-controls">
+<label>Graph pair<select id="gnn-pair"><option value="0">Ring vs star</option><option value="1">Ring vs path</option><option value="2">Ring vs two triangles</option></select></label>
+<label>Maximum flips per graph<select id="gnn-flips"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></label>
+<label>Neighbour-averaging rounds<select id="gnn-rounds"><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="6">6</option></select></label></div>
+<div id="gnn-graphs" class="rb-pair"></div>
+<figure class="rb-bars"><figcaption>Representation distances on one scale</figcaption><dl id="gnn-bars"></dl></figure>
+<p id="gnn-verdict" role="status" class="rb-verdict"></p><p id="gnn-count"></p>
+<details><summary>Exact encoder, enumeration and separation bound</summary>
+<p>Start each vertex at degree divided by five. In each optional round, replace that value with the mean of itself and its neighbours. The readout takes the mean and mean square of the six final values. The distance between two resulting vectors is the sum of the absolute differences of their two coordinates (L1 distance). The encoder is fixed and untrained.</p>
+<p>Six labelled vertices allow 15 undirected edges. Budgets zero, one and two produce 1, 16 and 121 variants per template, including the clean graph. By the triangle inequality, every noisy pair is at least the clean gap minus the maximum drift from each template apart. A positive bound certifies separation for this experiment. A nonpositive bound by itself proves neither separation nor collision, so we also enumerate every cross-template comparison. Gaps of 10<sup>−9</sup> or less count as zero.</p>
+<p>This graph-level experiment illustrates the logic of separation versus drift. It does not implement the paper’s node-alignment criterion, trained models or benchmark experiments.</p></details>
+<noscript><p>Enable JavaScript to run the experiment. The three comparisons below can also be worked through by hand.</p></noscript></section>
+<section><h2>Three checks to run and interpret</h2>
+<ol><li><strong>Ring vs path, zero then one flip.</strong> Delete one ring edge and the result can be the exact observed path. Both clean sources can produce that observation. No encoder can uniquely infer the source from that observation alone.</li>
+<li><strong>Ring vs two triangles, zero flips.</strong> The ring is connected and the triangles are not. Yet both are 2-regular, so all initial values match and averaging cannot create a difference. Here the graphs themselves are distinguishable, but the selected encoder loses the distinction.</li>
+<li><strong>Ring vs star, vary the rounds and budget.</strong> Track whether the clean gap, the drift and the smallest observed gap move together. Look for a setting where the bound cannot certify separation, but direct enumeration can.</li></ol>
+<p><strong>Research extension:</strong> Add a connectivity invariant to the readout and rerun the same perturbations. Which failures disappear? Which remain because the noisy graph itself no longer reveals its source? As a second test, replace independent additions/deletions with degree-preserving swaps.</p>
+<p>Primary source: <a href="https://arxiv.org/abs/2612.10158">Zhang, Cucuringu &amp; Dong, <em>Noisy isomorphism: Robust expressivity of graph neural networks</em></a> (arXiv preprint, v1).</p></section>
+<script>
+(() => {
+const by=id=>document.getElementById(id), pair=by("gnn-pair"), budget=by("gnn-flips"), depth=by("gnn-rounds");
+const graphs=[[[0,1],[1,2],[2,3],[3,4],[4,5],[0,5]],[[0,1],[0,2],[0,3],[0,4],[0,5]],[[0,1],[1,2],[2,3],[3,4],[4,5]],[[0,1],[1,2],[0,2],[3,4],[4,5],[3,5]]];
+const names=["Ring","Star","Path","Two triangles"], edges=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)edges.push([i,j]);
+const masks=graphs.map(E=>E.reduce((m,[u,v])=>m|(1<<edges.findIndex(([a,b])=>a===u&&b===v)),0));
+function encode(mask,rounds){const N=Array.from({length:6},()=>[]);edges.forEach(([a,b],i)=>{if(mask&(1<<i)){N[a].push(b);N[b].push(a)}});let x=N.map(n=>n.length/5);for(let r=0;r<rounds;r++)x=N.map((n,i)=>n.reduce((s,j)=>s+x[j],x[i])/(n.length+1));return [x.reduce((s,a)=>s+a,0)/6,x.reduce((s,a)=>s+a*a,0)/6]}
+function variants(m,k,r){const ls=[m];if(k>=1)for(let i=0;i<15;i++)ls.push(m^(1<<i));if(k>=2)for(let i=0;i<15;i++)for(let j=i+1;j<15;j++)ls.push(m^(1<<i)^(1<<j));return ls.map(a=>encode(a,r))}
+const d=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]), eps=1e-9, fmt=x=>Math.abs(x)<=eps?"0":Number(x.toPrecision(4)).toString();
+function draw(i){const ns="http://www.w3.org/2000/svg", fig=document.createElement("figure"), s=document.createElementNS(ns,"svg"), cap=document.createElement("figcaption");s.setAttribute("viewBox","0 0 132 100");s.setAttribute("width","132");s.setAttribute("height","100");s.setAttribute("aria-hidden","true");
+const cog=(n,cx,cy,r)=>Array.from({length:n},(_,i)=>[cx+r*Math.sin(i*2*Math.PI/n),cy-r*Math.cos(i*2*Math.PI/n)]);
+const xy=i===1?[[66,50],...cog(5,66,50,38)]:i===3?[...cog(3,32,54,22),...cog(3,100,54,22)]:cog(6,66,50,38);
+function node(type,attrs){const el=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);s.append(el)}
+graphs[i].forEach(([u,v])=>node("line",{x1:xy[u][0],y1:xy[u][1],x2:xy[v][0],y2:xy[v][1],stroke:"#2f6270","stroke-width":3}));xy.forEach(([cx,cy])=>node("circle",{cx,cy,r:5,fill:"#14384b"}));cap.textContent=names[i]+" · "+graphs[i].length+" edges";fig.append(s,cap);return fig}
+function render(){const which=1+Number(pair.value),A=variants(masks[0],+budget.value,+depth.value),B=variants(masks[which],+budget.value,+depth.value);
+const gap=d(A[0],B[0]), da=Math.max(...A.map(a=>d(a,A[0]))), db=Math.max(...B.map(b=>d(b,B[0])));let min=Infinity;for(const a of A)for(const b of B)min=Math.min(min,d(a,b));
+const total=da+db, lower=gap-total, scale=Math.max(gap,total,min,1e-6);by("gnn-graphs").replaceChildren(draw(0),draw(which));const bars=by("gnn-bars");bars.replaceChildren();
+[["Clean gap",gap,"#0a6d6c"],["Combined maximum drift",total,"#9a4b17"],["Smallest observed gap",min,"#6240a6"]].forEach(([name,val,color])=>{const dt=document.createElement("dt"),dd=document.createElement("dd"),b=document.createElement("span");dt.textContent=name+": "+fmt(val);b.style.width=(100*val/scale)+"%";b.style.background=color;b.setAttribute("aria-hidden","true");dd.append(b);bars.append(dt,dd)});
+by("gnn-verdict").textContent=lower>eps?"Separation certified by the bound: clean gap minus drift is "+fmt(lower)+".":min<=eps?(gap<=eps?"The two clean graphs already collide in this encoder.":"At least one pair of allowed variants collides in this encoder."):"The bound is inconclusive, but exhaustive enumeration finds no collision at this budget.";
+by("gnn-count").textContent=A.length+" variants per template · "+(A.length*B.length)+" comparisons. Maximum drift: ring "+fmt(da)+", "+names[which].toLowerCase()+" "+fmt(db)+".";
+}
+[pair,budget,depth].forEach(el=>el.addEventListener("change",render));render();
+})();
+</script><div class="rb-related">Continue exploring: <a href="/blogs/conformal-forecast-coverage.html">The Forecast Blind Spot</a> · <a href="/blogs.html">All articles</a></div></div></article></main><footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/youtube.html">Video lessons</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>
