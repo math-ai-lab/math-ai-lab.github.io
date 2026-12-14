@@ -24,3 +24,8 @@
 .hub output{display:block;background:#e2f6f0;padding:18px;border-radius:12px;margin:12px 0;line-height:1.75}
 .hub .rh-grid strong{font:600 34px Georgia,serif;display:block}
 @media(max-width:560px){.hub.research-notes section{padding:16px}.hub .rh-record{padding:12px}}
+
+.hub .rh-review-card {display:grid; grid-template-columns:minmax(130px, 220px) minmax(0, 1fr); gap:clamp(14px,3vw,28px); align-items:start}
+.hub .rh-review-card img {display:block;width:100%;height:auto;aspect-ratio:1200 / 630;object-fit:cover;border-radius:8px}
+.hub .rh-review-card .rh-button {margin-top:.4rem}
+@media(max-width:540px){.hub .rh-review-card{grid-template-columns:minmax(0,1fr)}.hub .rh-review-card img{max-width:280px}}
