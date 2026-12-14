@@ -17,7 +17,7 @@
   function safe(url){try{const u=new URL(url,location.href);return u.protocol==='https:'||u.origin===location.origin?u.href:null}catch{return null}}
   function render(){
     if(mode!=='videos'&&!data)return;
-    const media=videos.map(v=>({...v,type:'Video',url:'https://www.youtube.com/watch?v='+v.id}));
+    const media=videos.map(v=>({...v,type:v.type==='Short'?'Short':'Video',url:'https://www.youtube.com/'+(v.type==='Short'?'shorts/':'watch?v=')+v.id}));
     const artifacts=(catalog.artifacts||[]).map(v=>({...v,type:'Artifact'}));
     const blogs=(catalog.blogs||[]).map(v=>({...v,type:'Blog'}));
     const projects=(catalog.projects||[]).map(v=>({...v,type:'Project'}));
@@ -45,11 +45,21 @@
   if(!['news','videos'].includes(mode))return;
   try{
     const cache=JSON.parse(localStorage.getItem(key)||'null');
-    if(cache?.videos?.length&&Date.now()-cache.time<900000){videos=cache.videos.filter(validVideo);render();if(videos.length)return}
+    if(cache?.videos?.length&&Date.now()-cache.time<900000){const recent=cache.videos.filter(validVideo);if(recent.length===3&&Date.parse(recent[0].date)>=(Date.parse(videos[0]?.date)||0)){videos=recent;render();return}}
   }catch{}
   try{
     const feed=await read('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id='+channel));
-    const latest=(feed.items||[]).map(item=>({id:new URL(item.link).searchParams.get('v')||item.guid?.split(':').pop(),title:item.title.replace(/&(?:amp|quot|apos|lt|gt);/g, entity => ({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>'})[entity]),date:item.pubDate.replace(' ','T')+'Z'})).filter(v=>/^[\w-]{11}$/.test(v.id)&&Number.isFinite(Date.parse(v.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
+    const latest=(feed.items||[]).flatMap(item=>{
+      try{
+        const url=new URL(item.link);
+        if(url.hostname!=='www.youtube.com'&&url.hostname!=='youtube.com')return [];
+        const short=url.pathname.match(/^\/shorts\/([\w-]{11})\/?$/);
+        const id=short?.[1]||url.searchParams.get('v')||item.guid?.split(':').pop();
+        const title=item.title.replace(/&(?:amp|quot|apos|lt|gt);/g, entity => ({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>'})[entity]);
+        const date=item.pubDate.replace(' ','T')+'Z';
+        return [{id,title,date,type:short?'Short':'Video'}];
+      }catch{return []}
+    }).filter(validVideo).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,3);
     if(latest.length===3&&Date.parse(latest[0].date)>=(Date.parse(snapshot?.[0]?.date)||0)){videos=latest;render();try{localStorage.setItem(key,JSON.stringify({time:Date.now(),videos}))}catch{}}
   }catch{/* The verified snapshot stays visible during a feed outage. */}
 })().catch(()=>{});

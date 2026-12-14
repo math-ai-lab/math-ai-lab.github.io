@@ -1,17 +1,19 @@
 [
   {
+    "id": "KKP3N6n6S2k",
+    "title": "I Asked ChatGPT’s Dot to Make a Maths Game",
+    "date": "2026-12-13T17:32:49Z",
+    "type": "Short"
+  },
+  {
     "id": "lSQkmBYGCOc",
     "title": "84 Badges, 36 Cards: How Many Equal Kits?",
-    "date": "2026-12-12T07:00:16Z"
+    "date": "2026-12-12T07:00:16Z",
+    "type": "Short"
   },
   {
     "id": "ZH5PY-dMhAc",
     "title": "Remainders & Modular Arithmetic | Discrete Mathematics for AI",
     "date": "2026-12-11T13:00:14Z"
-  },
-  {
-    "id": "p5tUxzJ8t14",
-    "title": "Divisibility, Prime Numbers & GCD | Discrete Mathematics for AI",
-    "date": "2026-12-11T07:00:00Z"
   }
 ]
