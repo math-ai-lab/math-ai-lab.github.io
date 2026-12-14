@@ -29,3 +29,10 @@
 .rb-body h2 {line-height:1.15}
 .rb-body h3 {font-weight:650;color:#173554}
 .gr-toc a:focus-visible,.rb-body :focus-visible {outline-color:#8470ea}
+.rb-body h2{font-size:clamp(1.55rem,3vw,2.125rem)}
+.gr-two details{margin-top:1rem;padding-top:.5rem;border-top:1px solid #bccfdf}
+.gr-two summary{cursor:pointer;color:#164d65;font-weight:650;padding:.55rem 0}
+.gr-two .gr-math{font:1.18rem/1.5 Georgia,serif;text-align:center;color:#142e52;background:white;border-radius:8px;padding:.6rem .25rem}
+.gr-disclosure{border-left:4px solid #227676;background:#fff;padding:.8rem 1rem}
+#gnn-reset{padding:.65rem 1rem;background:#173554;color:white;font:600 1rem system-ui;min-height:44px;border:0;border-radius:8px;cursor:pointer;margin:.5rem 0}
+#gnn-reset:hover{background:#155f63}
