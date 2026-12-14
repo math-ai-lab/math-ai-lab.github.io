@@ -30,8 +30,8 @@
 .hub .rh-review-card .rh-button {margin-top:.4rem}
 @media(max-width:540px){.hub .rh-review-card{grid-template-columns:minmax(0,1fr)}.hub .rh-review-card img{max-width:280px}}
 
-/* The latest review comes immediately after the Research hero. */
-.hub > #paper-reviews {margin-top:0;background:#f8fbfc;border-top-color:#368b97}
+/* Keep a consistent gap after the three Research overview cards. */
+.hub > #paper-reviews {margin-top:1.5rem;background:#f8fbfc;border-top-color:#368b97}
 .hub .rh-review-card {background:#f1f5fb}
 .hub .rh-review-card > div {align-self:center}
 .hub .rh-review-card .rh-button {font-family:system-ui,sans-serif}
