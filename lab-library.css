@@ -28,3 +28,44 @@
 .mini-lab #quick-labs,.mini-lab #lab-experiments,.mini-lab #course-labs{scroll-margin-top:6rem}
 @media(max-width:760px){.mini-quick-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:540px){.lab-library-tabs{margin-bottom:9px}.lab-library-tabs a,.lab-start-links a{font-size:.87rem;padding-inline:9px}.lab-start-links{gap:5px;margin-bottom:8px}.lab-library-tabs+.gallery-hero{margin-bottom:9px}.gallery-index .lab-group{margin-top:9px}.lab-group h2{font-size:1.45rem;margin-bottom:.45rem}}
+
+/* Keep both hubs aligned and retain the site's navy, teal and Georgia headings. */
+.art-page,.mini-lab{width:min(1260px,100% - 2 * clamp(16px,4vw,48px));max-width:none;margin:clamp(18px,3vw,36px) auto 2rem;padding:0}
+.lab-library-tabs{padding:0 0 9px;border-bottom:1px solid #d3dceb}
+.lab-library-tabs+.gallery-hero,.mini-lab .lab-library-tabs+.mast{background:linear-gradient(116deg,#121e39 25%,#282e58);border-radius:18px;margin:0 0 16px;padding:clamp(17px,3vw,36px)}
+.mini-lab .lab-library-tabs+.mast h1,.lab-library-tabs+.gallery-hero h1{font-size:clamp(2rem,5vw,3.7rem);color:#f7f7ff;margin:.3em 0}
+.mini-lab .lab-library-tabs+.mast p,.lab-library-tabs+.gallery-hero p{font-size:.98rem;margin:.28em 0;color:#e2e9ff}
+.lab-library-tabs+.gallery-hero .gallery-lede{font-weight:700;color:#f4f5ff}
+#gallery #full-labs .gallery-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+#gallery #research-labs .gallery-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+#gallery .gallery-cards .gallery-visual,#gallery .gallery-cards .mini-symbol{height:clamp(94px,9.5vw,132px);min-height:0;width:100%}
+#gallery .gv-think img{width:100%;height:100%;object-fit:cover;object-position:center}
+#gallery .gallery-copy{width:100%;align-items:stretch}
+#gallery .gallery-status{align-self:flex-start}
+#gallery .gallery-copy a.lab-open-primary{width:100%;color:#fff;background:#174982;text-underline-offset:3px}
+#gallery .gallery-copy a.lab-open-primary:hover{background:#123c70;text-decoration:underline}
+#gallery .lab-open-primary+.plan-open{width:100%;margin-top:0}
+.mini-lab #quick-labs{padding:clamp(.9rem,3vw,2rem);margin:1rem 0 1.25rem;border:1px solid #c9d9e8;border-radius:clamp(1rem,2vw,1.5rem);background:linear-gradient(134deg,#f1f7ff,#eaf6f2)}
+.mini-lab #quick-labs .mini-heading{margin-bottom:clamp(.85rem,2vw,1.4rem)}
+.mini-lab #quick-labs .mini-heading h2{margin:0 0 .52rem}
+.mini-lab #quick-labs .mini-lede{margin:0;color:#41516a}
+.mini-lab #quick-labs :is(.mini-card,.quick-card){display:flex;flex-direction:column;min-width:0;border:1px solid #d7dceb;border-radius:16px;overflow:hidden;background:white;box-shadow:0 4px 13px #1d1c4110;margin:0;padding:0}
+.mini-lab #quick-labs .mini-card-link{display:flex;flex-direction:column;height:100%;text-decoration:none;color:#1a2542}
+.mini-lab #quick-labs :is(.mini-illustration,.quick-art){display:grid;place-items:center;height:108px;overflow:hidden;background:linear-gradient(115deg,#20264e,#413773);border-radius:0}
+.mini-lab #quick-labs #number-theory .quick-art{background:linear-gradient(115deg,#183050,#176764)}
+.mini-lab #quick-labs #sequences-and-series .quick-art{background:linear-gradient(115deg,#1a3155,#3e446d)}
+.mini-lab #quick-labs :is(.mini-illustration,.quick-art) svg{display:block;width:min(100%,280px);height:100%;max-height:100px}
+.mini-lab #quick-labs :is(.mini-copy,.quick-copy){display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:clamp(.82rem,1.55vw,1.2rem)}
+.mini-lab #quick-labs :is(.mini-tag,.quick-tag){display:inline-block;border-radius:999px;padding:.32rem .62rem;background:#e8edf9;color:#344d86;font-size:.7rem;font-weight:800;letter-spacing:.025em}
+.mini-lab #quick-labs h3{font-size:clamp(1.18rem,2vw,1.62rem);color:#182441;margin:.62rem 0 .48rem;line-height:1.14}
+.mini-lab #quick-labs :is(.mini-copy,.quick-copy) p{color:#42526b;font-size:.89rem;margin:0 0 .65rem}
+.mini-lab #quick-labs .arcade-actions{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto}
+.mini-lab #quick-labs :is(.arcade-actions a,.mini-action){display:inline-flex;gap:5px;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:#184d87;font-size:.88rem;font-weight:750;background:none;padding:0;margin:0}
+.mini-lab #quick-labs .mini-action{margin-top:auto}
+.mini-lab .experiment{scroll-margin-top:6rem}
+@media(max-width:1020px){#gallery #full-labs .gallery-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#gallery #research-labs .gallery-cards{grid-template-columns:1fr}}
+@media(max-width:540px){#gallery #full-labs .gallery-cards{grid-template-columns:1fr}.lab-library-tabs+.gallery-hero,.mini-lab .lab-library-tabs+.mast{margin-bottom:9px}.mini-lab #quick-labs :is(.mini-illustration,.quick-art){height:88px}}
+
+main.lab-library-main{width:100%;max-width:none;padding:0;margin:0}
+main.lab-library-main>.art-page,main.lab-library-main>.mini-lab{width:min(1160px,calc(100% - clamp(32px,8vw,96px)));max-width:none;padding:0;margin:clamp(18px,3vw,36px) auto 2rem}
