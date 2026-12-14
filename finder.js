@@ -14,6 +14,7 @@
    card.hidden=!!((subject.value&&card.dataset.topic!==subject.value)||(level.value&&card.dataset.level!==level.value)||!words.every(word=>text.includes(word)));
    if(!card.hidden)count++;
   }
+  for(const group of document.querySelectorAll('.lab-group'))group.hidden=![...group.querySelectorAll('article[data-topic]')].some(card=>!card.hidden);
   finder.querySelector('[role=status]').textContent=count?count+' of '+cards.length+' activities':'No matches. Try another topic or reset filters.';
  }
  function choose(i){
@@ -36,8 +37,8 @@
  for(const card of cards){
   const title=card.querySelector('h3').textContent,link=card.querySelector('.gallery-copy a');
   const action=document.createElement('button');
-  action.className='plan-open';action.textContent='Choose activity mode';
-  action.setAttribute('aria-label','Choose activity mode for '+title);
+  action.className='plan-open';action.textContent='Activity guide';
+  action.setAttribute('aria-label','Activity guide for '+title);
   action.onclick=()=>{
    active=card;
    get('plan-name').textContent=title;
@@ -45,7 +46,8 @@
    get('launch').href=card.id==='thinkxp'?'thinkxp.html#tx-demo-title':link.href;
    choose(0);plan.showModal();plan.scrollTop=0;
   };
-  link.before(action);
+  link.classList.add('lab-open-primary');
+  link.after(action);
  }
  query.oninput=subject.onchange=level.onchange=filter;
  get('clearLabs').onclick=()=>{query.value=subject.value=level.value='';filter();query.focus()};

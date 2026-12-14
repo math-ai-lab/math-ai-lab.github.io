@@ -1,0 +1,30 @@
+/* Shared lab library tabs and compact entry points. */
+.lab-library-tabs,.lab-start-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.lab-library-tabs a,.lab-start-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #b9cadf;border-radius:8px;background:#fff;color:#174982;text-decoration:none;font-weight:700;padding:8px 13px;font-size:.94rem}
+.lab-library-tabs a[aria-current="page"]{background:#192e52;color:#fff;border-color:#192e52}
+.lab-library-tabs a:hover,.lab-start-links a:hover{text-decoration:underline}
+.lab-library-tabs a:focus-visible,.lab-start-links a:focus-visible,#finder summary:focus-visible{outline:3px solid #7243ab;outline-offset:3px}
+.lab-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lab-library-tabs+.gallery-hero{min-height:0;margin-bottom:16px;padding:clamp(17px,3vw,36px)}
+.lab-library-tabs+.gallery-hero h1{font-size:clamp(2rem,5vw,3.7rem);margin:.3em 0}
+.lab-library-tabs+.gallery-hero p{margin:.25em 0}
+.lab-library-tabs+.gallery-hero p:last-of-type{font-size:.95rem}
+.lab-group{scroll-margin-top:6rem;margin-block:16px 28px}
+.lab-group[hidden]{display:none}
+.lab-group>p{margin:0 0 14px;color:#3c5672}
+#finder{margin:0 0 10px}
+#finder summary{display:list-item;align-content:center;min-height:44px;padding:8px 12px;cursor:pointer;color:#174982;font-weight:700;background:#edf3fa;border:1px solid #d9e3ef;border-radius:9px}
+#finder[open] summary{margin-bottom:8px}
+.gallery-copy a.lab-open-primary{display:flex;justify-content:center;align-items:center;min-height:44px;background:#174982;color:white;border:1px solid #174982;border-radius:9px;text-align:center;text-decoration:none;margin-top:auto;margin-bottom:5px;padding:8px 12px}
+.gallery-copy button.plan-open{margin-top:0;background:transparent;color:#174982;border:1px solid #b6c9df}
+.plan-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.plan-actions #download{margin-top:0}
+.lab-moved:not(:target){display:none}.lab-moved:target{padding:14px;border-radius:8px;background:#edf3fa;scroll-margin-top:6rem}
+.mini-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini-lab .mini-quick-grid .arcade-banner{min-width:0;grid-template-columns:minmax(0,1fr);margin:0;align-content:start}
+.mini-lab .mini-quick-grid .arcade-actions a{font-size:.93rem}
+.mini-lab .mini-quick-grid .mini-card{margin:0;height:100%;min-width:0}
+.mini-lab .mini-quick-grid .mini-illustration svg{max-height:100px}
+.mini-lab .lab-start-links{margin:16px 0}
+.mini-lab #quick-labs,.mini-lab #lab-experiments,.mini-lab #course-labs{scroll-margin-top:6rem}
+@media(max-width:760px){.mini-quick-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.lab-library-tabs{margin-bottom:9px}.lab-library-tabs a,.lab-start-links a{font-size:.87rem;padding-inline:9px}.lab-start-links{gap:5px;margin-bottom:8px}.lab-library-tabs+.gallery-hero{margin-bottom:9px}.gallery-index .lab-group{margin-top:9px}.lab-group h2{font-size:1.45rem;margin-bottom:.45rem}}
