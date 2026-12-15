@@ -841,11 +841,12 @@ summary{padding:.65rem 0}details[open]{padding-bottom:.5rem}
 label{display:block;font-weight:600;margin-top:.65rem}
 textarea,input{display:block;border:1px solid #8baab7;width:100%;color:#172f4d;background:white;border-radius:8px;padding:.6rem;font:1rem/1.45 system-ui;margin:.35rem 0 .6rem}
 textarea{resize:vertical}ol{padding-left:1.4rem}li{margin:.35rem 0}
-.first{padding:.65rem .8rem;background:white;border-radius:9px}
+.first{padding:.35rem .55rem;background:white;border-radius:9px}
 footer{margin-top:.5rem;gap:.25rem .9rem}
 a{display:inline-flex;align-items:center;text-underline-offset:3px}
 [hidden]{display:none!important}
 .status{font-weight:600;color:#10605b}
+@media(max-width:540px){aside{font-size:15px;padding:10px;line-height:1.4}header{gap:.12rem .5rem}button{padding:.45rem .6rem}details{margin-top:.3rem}p{margin:.34rem 0}}
 @media print{aside{border:none;padding:0}button,footer{display:none}}
 `;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -888,7 +889,8 @@ for(const [key,selector] of Object.entries(current)){
   fault:'land',colour:'schedule',pack:'scan',scan:'number',sim:'reading',dinner:'sets2',prime:'number',period:'prime',message:'prime',edge:'gnn',proof:'induct',land:'fault',sample:'colour',work:'network',gnn:'edge'
  }[key];
  const [nextPage,selectors]=Object.entries(pages).find(([,items])=>items[recommend]);
- const next=nextPage+(recommend==='colour'?'#colour-guide':selectors[recommend].startsWith('#')?selectors[recommend]:recommend==='proof'?'#proof-puzzle':'#main');
+ const next=nextPage+(recommend==='prime'?'#rsa-finale':recommend==='colour'?'#colour-guide':selectors[recommend].startsWith('#')?selectors[recommend]:recommend==='proof'?'#proof-puzzle':'#main');
+ const legend=course?.scenes?.[key];
  const outline=steps.map(s=>'<li>'+s+'</li>').join('');
  const anchor=key==='colour'?'colour-guide':key==='proof'?'proof-puzzle':target.id||'main';
  const origin=embedded?new URL(document.baseURI).origin:location.origin;
@@ -896,19 +898,22 @@ for(const [key,selector] of Object.entries(current)){
  root.innerHTML=`<style>${css}</style><aside aria-label="${title} student guide">
  <header><span>START HERE · ${title}</span><span>${meta}</span></header>
  <p>${goal}</p><p class="first"><b>First move</b> · ${one}</p>
- <div class="row"><button class="go" id="start" aria-expanded="false" aria-controls="guide">Start guided lab</button><button id="explore">Explore</button><button id="challenge">Challenge</button></div>
+ <div class="row"><button class="go" id="start" aria-expanded="false" aria-controls="guide">Start guided lab</button><button id="explore">Explore</button></div>
  <div id="guide" hidden><p><b>Before you start</b> · ${prior}</p><p>${idea}</p>
  <label>Predict · ${predict}<input id="guess" placeholder="Your prediction (optional)"></label>
  <h3>How to use the lab</h3><ol>${outline}</ol><button class="go" id="try">Go to the activity ↓</button></div>
+ ${legend?'<details><summary>How to read this graph</summary><p>'+legend+'</p></details>':''}
+ <details id="resources"><summary>Trials, challenge &amp; manual</summary>
+ <button id="challenge">Challenge</button>
  <details id="notes"><summary>Record a trial</summary><label>What did you change?<input id="setting" placeholder="Setting, case or input"></label>
  <label>What happened?<textarea id="seen" rows="2" placeholder="Result and your explanation"></textarea></label><button id="save">Record trial</button>
  <p class="status" role="status" id="status"></p><ol id="list"></ol>
- <p>${embedded?'Keep trial adds readings to this manual. Reset clears the player display only. Download before closing.':'Trials stay on this page until you reload or leave.'} Download the manual to keep your notes.</p></details>
- <details id="test"><summary>Challenge &amp; self-check</summary><h3>Try a new case</h3><p>${challenge}</p>
+ <p>${embedded?'Keep trial adds readings to this manual. Reset experiment keeps all trials. Clear records removes them. Download before closing.':'Trials stay on this page until you reload or leave.'} Download the manual to keep your notes.</p></details>
+ <details id="test"><summary>Challenge &amp; self-check</summary><h3>Apply · Try a new case</h3><p>${challenge}</p>
  <details><summary>Show the mathematical idea</summary><p>${idea}</p></details>
  <div id="questions"></div><label>Reflect · What evidence changed or confirmed your prediction?<textarea id="reflect" rows="2"></textarea></label>
  <button id="again">Retry self-check</button></details>
- <footer><a href="${next}">Next · ${lessons[recommend][0]} →</a><a id="manual" href="#" download="${key}-lab-manual.html">Download manual</a><a href="/tutor.html">MathAI Tutor</a><a href="${related}">${related.includes('courses')?'Course lessons':'More practice'}</a></footer>
+ <footer><a href="${next}">Next · ${lessons[recommend][0]} →</a><a id="manual" href="#" download="${key}-lab-manual.html">Download manual</a><a href="/tutor.html">MathAI Tutor</a><a href="${related}">${related.includes('courses')?'Course lessons':'More practice'}</a></footer></details>
  </aside>`;
  if(embedded)root.querySelectorAll('footer a:not([download])').forEach(a=>a.target='_top');
  const el=id=>root.getElementById(id);
@@ -928,7 +933,7 @@ for(const [key,selector] of Object.entries(current)){
  back.style.cssText='grid-column:1/-1;margin:.7rem 0;clear:both';
  const backUI=back.attachShadow({mode:'open'});
  backUI.innerHTML='<style>'+css+'</style><button>↑ Record a trial or review the guide</button>';
- backUI.querySelector('button').onclick=()=>{el('notes').open=true;el('setting').focus();el('notes').scrollIntoView({block:'center'})};
+ backUI.querySelector('button').onclick=()=>{el('resources').open=true;el('notes').open=true;el('setting').focus();el('notes').scrollIntoView({block:'center'})};
  if(key==='colour')document.querySelector('section.work').after(back);
  else if(modes[key])document.getElementById(modes[key]+'-controls').append(back);
  else if(key==='prime')document.querySelector('.story-foot').after(back);
@@ -937,6 +942,20 @@ for(const [key,selector] of Object.entries(current)){
  el('explore').onclick=()=>{show(false);activity()};
  el('try').onclick=activity;
  el('challenge').onclick=()=>{el('test').open=true;el('test').querySelector('summary').focus();el('test').scrollIntoView({block:'center'})};
+ if(legend){
+  const capture=document.createElement('button');capture.type='button';capture.textContent='Record current reading';
+  backUI.querySelector('button').before(capture);
+  capture.onclick=()=>{
+   const read=id=>target.querySelector('#'+id);
+   const surface=!!read('shape');
+   const choice=id=>read(id).selectedOptions[0].textContent;
+   const setting=surface?choice('shape')+' · x '+read('cx').value+', y '+read('cy').value+', direction '+read('theta').value+'°':
+    key==='studiod10'?'Threshold '+read('threshold').value+' cm, miss cost '+read('cost').value:choice('pair')+' · '+choice('group')+' · line '+(read('fit').checked?'on':'off');
+   const output=(surface?['point','values','meaning']:['metrics','interpret']).map(id=>read(id).textContent).join(' · ');
+   const item=document.createElement('li');item.textContent=setting+' → '+output;records.push(item.textContent);el('list').append(item);
+   capture.textContent='Saved '+records.length+' · Record another reading';capture.setAttribute('aria-live','polite');
+  };
+ }
  const presets=course?.trials[key];
  if(presets){
   const slider=target.querySelector('#vary');
@@ -954,6 +973,11 @@ for(const [key,selector] of Object.entries(current)){
  }
  const records=[];
  if(embedded){
+  document.getElementById('clearRecords').onclick=()=>{
+   if(records.length&&!confirm('Remove every recorded trial from the player and the manual?'))return;
+   records.length=0;el('list').replaceChildren();document.getElementById('trials').replaceChildren();
+   el('status').textContent='All trial records cleared.';
+  };
   const keep=document.getElementById('keep');
   keep.addEventListener('click',()=>{
    const saved=[el('setting').value,el('seen').value];
@@ -989,14 +1013,14 @@ for(const [key,selector] of Object.entries(current)){
  quiz();el('again').onclick=()=>{quiz();el('questions').querySelector('button').focus()};
  el('manual').onclick=()=>{
   const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · Math &amp; AI Lab</title><style>${css}body{max-width:740px;margin:1rem auto;padding:1rem}li{break-inside:avoid}h3{margin-top:1.2rem}</style><aside>
-  <header>Math &amp; AI Lab · Student manual · ${meta}</header><h1>${title}</h1><a href="${link}">Open the activity online</a>
+  <header>Math &amp; AI Lab · Student manual · ${meta}</header><h1>${title}</h1><p>Name ___________________ &nbsp; Registration no. ______________</p><a href="${link}">Open the activity online</a>
   <p>${goal}</p><p>Prerequisite · ${prior}</p><h3>Mathematical idea</h3><p>${idea}</p><h3>Predict</h3><p>${predict}</p><p>${esc(el('guess').value)||'________________________'}</p>
-  <h3>Procedure</h3><ol>${outline}</ol><h3>Trials · Input → observation</h3><ol>${records.map(r=>'<li>'+esc(r)+'</li>').join('')}<li>________ → ____________________</li><li>________ → ____________________</li></ol>
-  <h3>Challenge</h3><p>${challenge}</p><h3>Check your understanding</h3><ol>${questions.map(q=>'<li>'+q[0]+'</li>').join('')}</ol>
-  <h3>What evidence supports your conclusion?</h3><p>${esc(el('reflect').value)||'____________________________'}</p>
-  <details><summary>Answer check</summary><ol>${questions.map(q=>'<li>'+q[1]+'. '+q[4]+'</li>').join('')}</ol></details>
+  ${legend?'<h3>How to read this graph</h3><p>'+legend+'</p>':''}<h3>Procedure</h3><ol>${outline}</ol><h3>Trials · Input → observation</h3><ol>${records.map(r=>'<li>'+esc(r)+'</li>').join('')}<li>________ → ____________________</li><li>________ → ____________________</li></ol>
+  <h3>Challenge</h3><p>${challenge}</p><h3>Understand · Check your reasoning</h3><ol>${questions.map(q=>'<li>'+q[0]+'</li>').join('')}</ol>
+  <h3>Calculations</h3><p>__________________________________</p><h3>Conclusion · What evidence supports your conclusion?</h3><p>${esc(el('reflect').value)||'____________________________'}</p>
+  <h3>Instructor remarks</h3><p>__________________________________</p><details><summary>Answer check</summary><ol>${questions.map(q=>'<li>'+q[1]+'. '+q[4]+'</li>').join('')}</ol></details>
   <p><a href="${origin+next}">Next · ${lessons[recommend][0]}</a> · <a href="${origin}/tutor.html">MathAI Tutor</a></p>
-  <p>Open this file in a browser to read it offline or use Print to save a PDF.</p></aside></html>`;
+  <button onclick="window.print()">Print / save PDF</button><p>Open this file in a browser to read it offline or use Print to save a PDF.</p></aside></html>`;
   const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));el('manual').href=url;setTimeout(()=>URL.revokeObjectURL(url),60000);
  };
 }

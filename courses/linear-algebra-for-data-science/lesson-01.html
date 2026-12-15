@@ -15,7 +15,7 @@
 <meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
 <meta name="twitter:image:alt" content="Math &amp; AI Lab: Mathematical Foundations. Intelligent Future.">
 <link rel="stylesheet" href="https://mathailab.pk/footer.css?v=shared-1">
-<script defer src="/course-guides.js?v=1"></script><script defer src="/discrete-guide.js?v=2"></script></head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Linear Algebra for Data Science</a></nav>
+<script defer src="/course-guides.js?v=2"></script><script defer src="/discrete-guide.js?v=3"></script></head><body><nav class="course-nav" style="padding:.65rem 5%;background:#17304b"><a style="color:white" href="./">← Linear Algebra for Data Science</a></nav>
 <header class="cover"><div class="eyebrow">Data science · Undergraduate · Lesson 01</div><h1>Linear Algebra for Data Science</h1><h2>Building the observation matrix</h2>
 <p class="meta"><strong>Dr. Muhammad Asad Iqbal</strong> · Original instructor<br>Course revision in collaboration with Dr. Hira Benish</p><p class="lab">Math &amp; AI Lab</p><a class="lesson-guide-cover-link" href="#lesson-guide">Go to the lesson guide</a></header>
 <div class="toolbar"><div class="toolbar-inner"><strong>Lesson 01 · Data audit</strong><span><a href="#opening">Begin reading</a><a href="guide-01.pdf">Study PDF ↓</a><button onclick="window.print()">Print / save</button></span></div></div>
@@ -28,7 +28,7 @@
 <section class="chapter" id="definitions"><h2>06 · Definitions and notation</h2><div class="lens">The entry Xᵢⱼ records measurement j for specimen i.</div><b>Observation</b> · One measured specimen.<br><b>Feature</b> · One recorded attribute, such as petal length.</section>
 <section class="chapter" id="visual"><h2>07 · Visual explanation</h2><pre class="diagram">ID   Sepal L   W   Petal L   W
  1     5.1    3.5    1.4    0.2
- 2     4.9    3.0    1.4    0.2</pre><div id="explorer" class="lens"><h3>Iris data explorer</h3><p>Select a feature pair, then compare the pooled trend with one species.</p>
+ 2     4.9    3.0    1.4    0.2</pre><div id="explorer" class="lens"><h3>Iris · Reading a scatter plot</h3><p>Select a feature pair, then compare the pooled trend with one species.</p>
 <canvas id="plot" width="720" height="540" aria-label="Iris scatter plot. Measurements are in centimetres. Numerical results are below."></canvas>
 <p>● Setosa &nbsp; ■ Versicolor &nbsp; ▲ Virginica<br>Identical coordinates overlap.</p>
 <div id="controls"><div ><label>Feature pair <select id="pair"><option value="2">Petals</option><option value="0">Sepals</option></select></label><label>Species <select id="group"><option value="-1">All species</option><option value="0">Setosa</option><option value="1">Versicolor</option><option value="2">Virginica</option></select></label><label><input type="checkbox" id="fit"> Show regression line</label></div>

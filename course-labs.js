@@ -80,7 +80,7 @@
    frame.title=get('name').textContent+' controls';
    frame.srcdoc=`<!doctype html><html lang="en"><meta charset="utf-8"><style>
    *{box-sizing:border-box}body{margin:0;color:#173451;font:16px/1.45 system-ui}main{padding:5px 2px 14px}label{display:block;font-weight:650}#parameter{margin-left:.6em;color:#006d67}input{width:98%;height:42px;accent-color:#08786e}#result{display:block;background:#153858;color:white;padding:.8em;border-radius:10px}button{font:inherit;font-weight:600;border:1px solid #91acc4;background:white;border-radius:9px;color:#1b4786;min-height:44px;padding:5px 10px;margin-top:10px}#trials{padding-left:24px;font-size:15px}p{margin:.3em 0 .8em}</style>
-   <main id="activity" data-course-path="${lesson.pathname}" data-lesson="${n}"><p><strong>Try this. </strong>${esc(task)}</p><label for="vary">${esc(label)}<output id="parameter"></output></label><input type="range" id="vary"><output id="result" for="vary" aria-live="polite">Loading…</output><button id="keep">Keep trial</button> <button id="reset">Reset</button><ol id="trials" aria-live="polite"></ol></main><script src="${source.href}"><\/script><script src="/course-guides.js?v=1"><\/script><script src="/discrete-guide.js?v=2"><\/script></html>`;
+   <main id="activity" data-course-path="${lesson.pathname}" data-lesson="${n}"><p><strong>Try this. </strong>${esc(task)}</p><label for="vary">${esc(label)}<output id="parameter"></output></label><input type="range" id="vary"><output id="result" for="vary" aria-live="polite">Loading…</output><button id="keep">Keep trial</button> <button id="reset">Reset experiment</button> <button id="clearRecords">Clear records</button><ol id="trials" aria-live="polite"></ol></main><script src="${source.href}"><\/script><script src="/course-guides.js?v=2"><\/script><script src="/discrete-guide.js?v=3"><\/script></html>`;
    frame.onload=()=>{
     const page=frame.contentDocument,slider=page.getElementById('vary');
     if(!slider)return;
@@ -88,9 +88,8 @@
     if(!slider.oninput)result.textContent='Could not load controls. Open the full lesson below.';
     page.getElementById('keep').onclick=()=>{
      const li=page.createElement('li');li.textContent=slider.value+' → '+result.textContent;list.append(li);
-     if(list.children.length>3)list.firstChild.remove();
     };
-    page.getElementById('reset').onclick=()=>{list.replaceChildren();slider.value=value;slider.dispatchEvent(new Event('input'))};
+    page.getElementById('reset').onclick=()=>{slider.value=value;slider.dispatchEvent(new Event('input'))};
     const resize=()=>frame.style.height=Math.ceil(page.querySelector('main').getBoundingClientRect().height+3)+'px';
     const observer=new ResizeObserver(resize);observer.observe(page.querySelector('main'));resize();
     dialog.addEventListener('close',()=>observer.disconnect(),{once:true});
