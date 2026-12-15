@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/artifact-shell.css?v=1">
 <link rel="stylesheet" href="menu.css">
 <script defer src="menu.js"></script>
-<link rel="stylesheet" href="prime-story.css">
+<link rel="stylesheet" href="prime-story.css?v=2">
 
 <link rel="canonical" href="https://mathailab.pk/prime-lock.html">
 <meta property="og:type" content="website">
@@ -90,7 +90,7 @@
   ]
 }
 </script>
-<script defer src="prime-story.js"></script></head>
+<script defer src="prime-story.js?v=2"></script></head>
 <body class="artifact-site"><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="https://mathailab.pk/">Home</a><a href="about.html">About</a><a href="courses.html">Learning</a><a aria-current="location" href="artifacts.html">Interactive Labs</a><a href="youtube.html">Video Library</a><a href="research.html">Research</a><a href="blogs.html">Blogs</a><a href="collaborations.html">Collaborations</a><a href="contact.html">Contact</a></nav></header>
 <main id="main" class="artifact-main">
@@ -100,7 +100,8 @@
 <nav aria-label="Story progress" class="tabs"><a href="#rsa-finale">1 · Send</a><a href="#more-locks">2 · Factor</a><a href="#story-dial">3 · Repeat</a></nav>
 <section id="rsa-finale">
 <small>Scene 1 of 3 · Toy RSA</small><h2>Send a private message</h2>
-<p><b>Predict</b> · Mira sends Ali the number 2. What should Ali recover?</p>
+<label>Compare two locks <select id="rsa"><option value="21">21 · Guided</option><option value="33">33 · Compare</option></select></label>
+<p><b>Predict</b> · Mira sends Ali the number <strong id="plain">2</strong>. If someone intercepts the transmission, will they see that same number or a different one?</p>
 <div class="art" id="mail">
 <svg viewBox="0 0 360 136" aria-hidden="true">
 <path d="M50 66H310" stroke="#8ceadb" stroke-dasharray="4 5" stroke-width="2"/>
@@ -112,8 +113,13 @@
 <div class="line"><button id="encrypt" class="go">Encrypt</button><button id="decrypt" disabled>Decrypt</button><button id="rsa-reset">Replay</button></div>
 <p id="sent" role="status">Try · Use Ali’s public key to lock the message.</p>
 <p><b>Explain</b> · Anyone can use Ali’s public key to encrypt. Ali uses his private key to decrypt. This tiny example provides no real privacy.</p>
-<details><summary>Show the math</summary>Primes 3 and 7 give modulus n = 21. Public exponent e = 5 and private exponent d = 5. Matching exponents are a quirk of this tiny example, not a general RSA rule. Here the public numbers even reveal the private operation.<p>Encrypt · 2⁵ = 32, remainder 11 after division by 21.</p>Decrypt · 11⁵ = 161051, remainder 2 after division by 21.</details>
-<a class="next" href="#more-locks">Find the primes →</a>
+<details id="keys"><summary>Show the math</summary>
+<p>Multiply two primes to get the lock number n. For distinct primes p and q, count the numbers from 1 to n that share no factor greater than 1 with n using φ(n) = (p − 1)(q − 1).</p>
+<p>Here we choose the private exponent d so that <b>ed ≡ 1 (mod φ(n))</b>. In other words, divide e × d by φ(n) and the remainder must be 1.</p>
+<div id="keycalc"></div>
+<p>Try both locks. With 21 the matching exponents are a quirk of the example. Anyone can use the public operation to undo it. With 33 the exponents have different values.</p></details>
+<details><summary>Real-world RSA</summary><p>Even with large primes, this textbook rule always encrypts the same number the same way under a given key. Someone who knows the public key can encrypt likely guesses and compare them with the intercepted number.</p><p>RSA encryption schemes such as <a href="https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1">RSA-OAEP</a> add randomness before encryption, so repeated messages can look different. Neither toy lock is suitable for protecting data.</p></details>
+<a class="next" href="#more-locks">Investigate lock 21 →</a>
 </section>
 <section hidden id="more-locks">
 <small>Scene 2 of 3 · Factor pairs</small><h2>Find what made the lock</h2>
@@ -128,14 +134,19 @@
 </section>
 <section hidden id="story-dial">
 <small>Scene 3 of 3 · Classical visual demonstration of period finding</small><h2>Spot the rhythm</h2>
-<p>Start at step 0 with 1. Double each number and keep the remainder after division by 21.</p>
-<form id="guess"><label>Predict · At which positive step will 1 first return?<input id="prediction" type="number" min="1" step="1" required></label><button class="go">Save prediction</button></form>
+<label>Choose a base <select id="base"><option>2</option><option>5</option><option>4</option><option>3</option><option>6</option><option>7</option></select></label>
+<p>Keep the lock at 21. First check for a shared factor. If there is none, start at 1, multiply by <b id="mult">2</b> each turn and keep the remainder after division by 21.</p>
+<form id="guess"><label>Predict · When will 1 first return?<input placeholder="Positive step" id="prediction" type="number" min="1" step="1" required></label><button class="go">Save prediction</button><button type="button" id="direct">I predict a shared factor</button></form>
 <div class="art"><div class="clock"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="65" fill="none" stroke="#8198cc" stroke-width="3"/><g id="marks"></g><path id="hand" d="M80 52V18" stroke="#ffd678" stroke-width="5" stroke-linecap="round"/><text id="rem" x="80" y="89" font-size="32" fill="white">1</text></svg><div><strong id="counter">Step 0</strong><br>Remainder dial<br>0 through 20</div></div><div id="trail"></div></div>
 <div class="line"><button id="step" class="go" disabled>Next step</button><button id="again">Try again</button></div>
 <p id="rhythm" role="status"></p>
-<div id="answer" hidden><p><b>Explain</b> · The first return to 1 takes six steps. That repeat length is the <b>period</b>. The halfway value is 8. Look one below and one above it. The factors those neighbours share with 21 reveal the primes from scene 2. Open Show the math to check them.</p></div>
-<details id="math"><summary>Show the math</summary><div id="powers"></div><p id="proof" hidden>2⁶ ≡ 1 (mod 21). Halfway, 2³ = 8. So 8² − 1 = (8 − 1)(8 + 1) = 63, a multiple of 21. The greatest common divisors are gcd(8 − 1, 21) = 7 and gcd(8 + 1, 21) = 3. An even period helps when the halfway value is neither 1 nor −1 modulo the lock.</p></details>
-<h3>Where Shor’s algorithm enters</h3><p>Shor’s algorithm uses a quantum computer to obtain clues to the period, then classical calculations recover and check it. Here we count one step at a time. This animation neither simulates the quantum computation nor breaks real-world RSA.</p>
+<div id="answer" hidden></div>
+<details id="math"><summary>Show the math</summary><div id="powers"></div><p id="proof" hidden></p></details>
+<div id="history" hidden><h3>Compare your trials</h3><ul id="results"></ul><p id="compare"></p></div>
+<h3>Where Shor’s algorithm enters</h3>
+<div class="paths"><div><b>Here · Classical</b><p>Follow one remainder at a time until 1 returns. The number of steps to the first return is the period.</p></div><div><b>Shor · Quantum step</b><p>A quantum circuit produces measurement clues about the period. Classical calculations turn them into a candidate period and verify it.</p></div></div>
+<p>In both approaches, the initial shared-factor test and the final greatest common divisor (GCD) calculations are classical. A randomly chosen base may fail, and a quantum measurement may give too little information. The algorithm may need another attempt.</p>
+<p>This animation neither simulates quantum computation nor breaks real-world RSA.</p>
 <label>What does the repeating pattern tell you that trial division doesn’t?<textarea id="reflection" rows="3"></textarea></label>
 </section>
 <details id="book"><summary>Lab manual &amp; trial notes</summary><p>First semester · You need multiplication and remainders. Your work stays here until you reset or leave.</p><label>Trial notes<textarea id="notes"></textarea></label><button id="download">Download manual</button> <button id="print">Print / save PDF</button> <a href="/tutor.html">MathAI Tutor</a></details>

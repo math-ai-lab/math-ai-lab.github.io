@@ -39,3 +39,11 @@
 #trail span:last-child{animation:snap .35s}
 }
 #app [hidden]{display:none!important}
+
+#app .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.75rem}
+.paths>div,#history,#keycalc{padding:.8rem 1rem;background:#ebf6f5;border-radius:12px;margin:.5rem 0}
+.paths>div:last-child{background:#f2efff}
+#history ul{padding-left:1.2rem}
+#app #guess label{flex-basis:225px}
+#app #direct{font-size:.95rem}
+#app #keys,#app #math{font-variant-numeric:tabular-nums}

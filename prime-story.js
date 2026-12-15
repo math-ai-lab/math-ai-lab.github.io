@@ -21,18 +21,28 @@ const legacy={"fair-table": 0, "fair-glow": 0, "story-box-art": 0, "story-box-st
 addEventListener('hashchange',()=>show(true));
 show(true);
 const speak=(id,t)=>{$(id).textContent=t};
+const solved=new Set(),log=[];
+const examples={21:{q:7,e:5,d:5,m:2},33:{q:11,e:3,d:7,m:5}};
 function mail(state){
+ const n=+$('rsa').value,{q,e,d,m}=examples[n],phi=2*(q-1);
+ const c=m**e%n,original=c**d%n;
+ speak('plain',m);
+ speak('keycalc','n = 3 × '+q+' = '+n+'. φ(n) = 2 × '+(q-1)+' = '+phi+'. Public exponent e = '+e+'. Choose d = '+d+' because '+e+' × '+d+' = '+(e*d)+' = '+((e*d-1)/phi)+' × '+phi+' + 1.');
+ for(const line of ['Encrypt · '+m+'^'+e+' = '+m**e+' ≡ '+c+' (mod '+n+')','Decrypt · '+c+'^'+d+' ≡ '+original+' (mod '+n+')']){
+  const row=document.createElement('p');row.textContent=line;$('keycalc').append(row);
+ }
  $('mail').className='art '+state;
- speak('digit',state==='locked'?11:2);
+ speak('digit',state==='locked'?c:original);
  speak('caption',state==='locked'?'Locked':state?'Recovered':'Message');
  $('encrypt').disabled=!!state;$('decrypt').disabled=state!=='locked';
- speak('sent',state==='locked'?'2 became 11. Ali receives the locked number. Press Decrypt.':state?'11 became 2. Ali recovered the original message.':'Try · Use Ali’s public key to lock the message.');
- if(state==='locked')$('decrypt').focus();else if(state)$('rsa-reset').focus();
+ speak('sent',state==='locked'?'An observer sees '+c+' instead of '+m+'. Press Decrypt.':state?'Ali recovered '+original+'. '+(n===21?'Try lock 33 to compare the keys.':'Compare the public and private exponents under Show the math.'):'Try · Use Ali’s public key to lock the message.');
+ if(state==='locked')$('decrypt').focus();else if(state){log.push('RSA '+n+' · '+m+' → '+c+' → '+original);$('rsa-reset').focus()}
 }
+$('rsa').onchange=()=>{ $('keys').open=false;mail('') };
+mail('');
 $('encrypt').onclick=()=>mail('locked');
 $('decrypt').onclick=()=>mail('opened');
 $('rsa-reset').onclick=()=>{mail('');$('encrypt').focus()};
-const solved=new Set(),log=[];
 const tiles=document.querySelector('.tiles');
 function preview(){
  tiles.classList.remove('snapped');
@@ -60,7 +70,9 @@ $('pair').onsubmit=e=>{
  if(ok){solved.add(n);tiles.classList.add('snapped');speak('solved','Locks solved · '+[...solved].join(', ')+' ('+solved.size+'/3)')}
 };
 choose();
-let k=0,r=1,guess=0;
+let k=0,r=1,guess=0,base=2,position=1;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const tried=new Map();
 for(let j=0;j<21;j++){
  const angle=j*2*Math.PI/21;
  const t=document.createElementNS('http://www.w3.org/2000/svg','text');
@@ -68,36 +80,62 @@ for(let j=0;j<21;j++){
 }
 function draw(){
  speak('counter','Step '+k);speak('rem',r);
- $('hand').style.transform='rotate('+((k===6?r+42:k===5?r+21:r)*360/21)+'deg)';
+ position+=(r-position%21+21)%21;
+ $('hand').style.transform='rotate('+(position*360/21)+'deg)';
  const chip=document.createElement('span');chip.textContent=r;chip.setAttribute('aria-label','Step '+k+', remainder '+r);$('trail').append(chip);
- const row=document.createElement('div');row.textContent='2^'+k+' = '+2**k+' · remainder '+r+' modulo 21';$('powers').append(row);
+ const row=document.createElement('div');row.textContent=base+'^'+k+' = '+base**k+' · remainder '+r+' modulo 21';$('powers').append(row);
 }
 function restart(){
- k=0;r=1;guess=0;
+ k=0;r=1;guess=0;position=1;base=+$('base').value;speak('mult',base);
  $('guess').reset();$('guess').hidden=false;$('step').disabled=true;
  $('trail').replaceChildren();$('powers').replaceChildren();$('math').open=false;
  $('answer').hidden=$('proof').hidden=true;
- speak('rhythm','Save your prediction to start the dial.');draw();
+ speak('rhythm','Predict a step or choose a shared factor to test this base.');draw();
+}
+function record(result,why,math){
+ speak('answer',why);speak('proof',math);
+ $('history').hidden=$('answer').hidden=$('proof').hidden=false;
+ const line='Base '+base+' · '+result;
+ log.push('Prediction · '+guess+' · '+line);
+ tried.set(base,line);$('results').replaceChildren();
+ for(const text of tried.values()){const li=document.createElement('li');li.textContent=text;$('results').append(li)}
+ speak('compare',tried.has(2)&&tried.has(5)?'Bases 2 and 5 both return at step 6. Why does only one split the lock? Compare their halfway remainders.':'Try bases 2 and 5. Compare their first returns and halfway values.');
+ $('step').disabled=true;$('again').focus();
 }
 restart();
+$('base').onchange=restart;
 $('again').onclick=()=>{restart();$('prediction').focus()};
-$('guess').onsubmit=e=>{
- e.preventDefault();guess=+$('prediction').value;
- $('guess').hidden=true;$('step').disabled=false;$('step').focus();
- speak('rhythm','Your prediction is step '+guess+'. Press Next step once per turn.');
-};
+function start(prediction){
+ guess=prediction;$('guess').hidden=true;
+ const g=gcd(base,21);
+ if(g>1){
+  speak('rhythm',(guess==='shared factor'?'Correct! ':'A shortcut! ')+base+' shares a factor with 21. No dial turns needed.');
+  record('Direct factor '+g,'The shared factor splits 21 immediately. Powers of this base cannot return to 1 modulo 21.','gcd('+base+', 21) = '+g+'. The other factor is 21 ÷ '+g+' = '+21/g+'.');return;
+ }
+ $('step').disabled=false;$('step').focus();
+ speak('rhythm',(guess==='shared factor'?'No shared factor greater than 1.':'Your prediction is step '+guess+'.')+' Press Next step once per turn.');
+}
+$('guess').onsubmit=e=>{e.preventDefault();start(+$('prediction').value)};
+$('direct').onclick=()=>start('shared factor');
 $('step').onclick=()=>{
- if(k>=6||!guess)return;
- k++;r=r*2%21;draw();
+ if($('step').disabled)return;
+ k++;r=r*base%21;draw();
  if(r!==1){speak('rhythm','Step '+k+' · remainder '+r+'. '+(k===guess?'No return yet. Keep going.':'Try the next step.'));return}
- $('step').disabled=true;$('again').focus();
- $('answer').hidden=$('proof').hidden=false;
- $('trail').children[3].className='half';
- speak('rhythm',(guess===k?'Correct!':'You predicted '+guess+'.')+' First return at step 6. Period 6 · halfway at step 3, remainder 8.');
- log.push('Prediction '+guess+' · period 6 · halfway remainder 8');
+ const result='Period '+k;
+ speak('rhythm',(guess===k?'Correct!':'You predicted '+guess+'.')+' First return at step '+k+'. '+result+'.');
+ if(k%2){
+  record(result+' · odd','There is no whole halfway step. The period is valid, but this method needs an even one. Try another base.',base+'^'+k+' ≡ 1 (mod 21), but '+k+' ÷ 2 is not an integer.');return;
+ }
+ const mid=base**(k/2)%21,lo=gcd(mid-1,21),hi=gcd(mid+1,21);
+ $('trail').children[k/2].className='half';
+ const useful=lo>1&&lo<21;
+ const math=base+'^'+k+' ≡ 1 (mod 21). Halfway, '+base+'^'+k/2+' ≡ '+mid+' (mod 21). Since '+mid+'² − 1 is divisible by 21, test its two factors. gcd('+mid+' − 1, 21) = '+lo+' and gcd('+mid+' + 1, 21) = '+hi+'.';
+ record(result+' · halfway '+mid+' · '+(useful?'factors '+lo+' and '+hi:'no split'),
+  'Step '+k/2+' is halfway. '+(useful?'The neighbours of '+mid+' share useful factors with 21. Open Show the math to see how they reveal the primes.':'The remainder is 20, one below 21, equivalent to −1. The two GCDs give only 1 and 21. An even period alone is not enough.'),math);
 };
 $('reset').onclick=()=>{
  if((log.length||$('notes').value||$('reflection').value||guess)&&!confirm('Clear all lab progress, trial notes and reflection?'))return;
+ $('rsa').value='21';$('base').value='2';tried.clear();$('results').replaceChildren();$('history').hidden=true;
  mail('');solved.clear();log.length=0;speak('solved','');$('lock').value='21';choose();restart();
  $('notes').value=$('reflection').value='';
  document.querySelectorAll('#app details').forEach(d=>d.open=false);
@@ -112,10 +150,10 @@ function manual(print){
  add('h1','Math & AI Lab · The Prime Lock');
  add('p','Name __________________   Registration no. ______________');
  add('p','Predict → Try → Explain · Learn how a private message, two primes and a period connect.');
- add('h2','1 · Send a private message');add('p','Predict the recovered number. Press Encrypt, then Decrypt. What did each key do? Current display · '+$('caption').textContent+' '+$('digit').textContent);
+ add('h2','1 · Send a private message');add('p','Predict what an observer sees. Encrypt and decrypt with locks 21 and 33. Compare e and d using ed ≡ 1 (mod φ(n)). Current lock · '+$('rsa').value+' · '+$('caption').textContent+' '+$('digit').textContent);
  add('h2','2 · Find the primes');add('p','Test pairs for 21, 35 and 77. Explain why a correct product alone is insufficient.');
- add('h2','3 · Spot the rhythm');add('p','Predict the first return to 1. Double and keep the remainder after dividing by 21. Record the halfway value. This is classical counting. Shor’s algorithm uses quantum period finding.');
- add('p','Prediction · '+(guess||'____')+'   Remainders · '+[...$('trail').children].map(c=>c.textContent).join(' → '));
+ add('h2','3 · Spot the rhythm');add('p','Predict the first return to 1. Check for a shared factor first. Otherwise multiply by the base and keep the remainder modulo 21. Compare 2, 5, 4, 3, 6 and 7. Why do equal periods sometimes give different outcomes? Which part uses a quantum computer?');
+ add('p','Base '+base+' · Prediction · '+(guess||'____')+'   Remainders · '+[...$('trail').children].map(c=>c.textContent).join(' → '));
  add('h2','Trial record');add('p',log.join('\n')+'\n'+$('notes').value+'\nCalculations ____________________________________');
  add('h2','What does the repeating pattern tell you that trial division doesn’t?');add('p',$('reflection').value||'__________________________________________');
  add('p','Instructor remarks __________________________________');
