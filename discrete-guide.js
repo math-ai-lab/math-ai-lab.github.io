@@ -849,7 +849,17 @@ a{display:inline-flex;align-items:center;text-underline-offset:3px}
 @media print{aside{border:none;padding:0}button,footer{display:none}}
 `;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const route=location.pathname;
+const embedded=document.querySelector('main[data-course-path]');
+const route=embedded?.dataset.coursePath||location.pathname;
+const course=window.courseGuides;
+if(course){
+ Object.assign(lessons,course.lessons);
+ Object.assign(controls,course.controls);
+ for(const [url,items] of Object.entries(course.pages))pages[url]={...pages[url],...items};
+}
+const modes={work:'connect',studiofit:'fit',studioclassify:'classify'};
+const requested=new URLSearchParams(location.search).get('mode');
+if(Object.values(modes).includes(requested))document.querySelector('[data-mode="'+requested+'"]')?.click();
 const current=pages[route];
 if(!current)return;
 for(const [key,selector] of Object.entries(current)){
@@ -866,13 +876,13 @@ for(const [key,selector] of Object.entries(current)){
  if(key==='colour'){target.before(host);host.id='colour-guide'}
  else if(key==='gnn')target.querySelector('.gr-disclosure').after(host);
  else if(first)first.after(host);else target.prepend(host);
- if(key==='work'){
-  const tab=document.querySelector('[data-mode="connect"]');
+ if(modes[key]){
+  const tab=document.querySelector('[data-mode="'+modes[key]+'"]');
   const sync=()=>{host.hidden=tab.getAttribute('aria-pressed')!=='true'};
   new MutationObserver(sync).observe(tab,{attributes:true,attributeFilter:['aria-pressed']});sync();
  }
- const related=route.includes('/lectures/')?'/courses/discrete-mathematics-for-ai/':route.includes('/discrete-structures/')?'/courses/discrete-structures/':'/math-mini-labs.html?type=practice#course-labs';
- const recommend={
+ const related=course?.recs[key] && route.startsWith("/courses/")?route.slice(0,route.lastIndexOf("/")+1):route.includes('/lectures/')?'/courses/discrete-mathematics-for-ai/':route.includes('/discrete-structures/')?'/courses/discrete-structures/':'/math-mini-labs.html?type=practice#course-labs';
+ const recommend=course?.recs[key]||{
   logic:'portal',quant:'proof',infer:'argument',equiv:'alert',induct:'proof',function:'adviser',relation:'chain',number:'pack',reading:'sim',camera:'sim',recurrence:'growth',count:'panel',rank:'panel',route:'fault',schedule:'colour',tree:'network',
   network:'fault',portal:'logic',alert:'equiv',argument:'infer',sets2:'dinner',chain:'relation',adviser:'function',growth:'reading',retention:'sim',panel:'rank',
   fault:'land',colour:'schedule',pack:'scan',scan:'number',sim:'reading',dinner:'sets2',prime:'number',period:'prime',message:'prime',edge:'gnn',proof:'induct',land:'fault',sample:'colour',work:'network',gnn:'edge'
@@ -881,7 +891,8 @@ for(const [key,selector] of Object.entries(current)){
  const next=nextPage+(recommend==='colour'?'#colour-guide':selectors[recommend].startsWith('#')?selectors[recommend]:recommend==='proof'?'#proof-puzzle':'#main');
  const outline=steps.map(s=>'<li>'+s+'</li>').join('');
  const anchor=key==='colour'?'colour-guide':key==='proof'?'proof-puzzle':target.id||'main';
- const link=location.origin+route+'#'+anchor;
+ const origin=embedded?new URL(document.baseURI).origin:location.origin;
+ const link=origin+route+(modes[key]?'?mode='+modes[key]:'')+'#'+anchor;
  root.innerHTML=`<style>${css}</style><aside aria-label="${title} student guide">
  <header><span>START HERE · ${title}</span><span>${meta}</span></header>
  <p>${goal}</p><p class="first"><b>First move</b> · ${one}</p>
@@ -892,13 +903,14 @@ for(const [key,selector] of Object.entries(current)){
  <details id="notes"><summary>Record a trial</summary><label>What did you change?<input id="setting" placeholder="Setting, case or input"></label>
  <label>What happened?<textarea id="seen" rows="2" placeholder="Result and your explanation"></textarea></label><button id="save">Record trial</button>
  <p class="status" role="status" id="status"></p><ol id="list"></ol>
- <p>Trials stay on this page until you reload or leave. Download the manual to keep your notes.</p></details>
+ <p>${embedded?'Keep trial adds readings to this manual. Reset clears the player display only. Download before closing.':'Trials stay on this page until you reload or leave.'} Download the manual to keep your notes.</p></details>
  <details id="test"><summary>Challenge &amp; self-check</summary><h3>Try a new case</h3><p>${challenge}</p>
  <details><summary>Show the mathematical idea</summary><p>${idea}</p></details>
  <div id="questions"></div><label>Reflect · What evidence changed or confirmed your prediction?<textarea id="reflect" rows="2"></textarea></label>
  <button id="again">Retry self-check</button></details>
  <footer><a href="${next}">Next · ${lessons[recommend][0]} →</a><a id="manual" href="#" download="${key}-lab-manual.html">Download manual</a><a href="/tutor.html">MathAI Tutor</a><a href="${related}">${related.includes('courses')?'Course lessons':'More practice'}</a></footer>
  </aside>`;
+ if(embedded)root.querySelectorAll('footer a:not([download])').forEach(a=>a.target='_top');
  const el=id=>root.getElementById(id);
  const show=open=>{el('guide').hidden=!open;el('start').textContent=open?'Hide guide':'Start guided lab';el('start').setAttribute('aria-expanded',String(open))};
  el('start').onclick=()=>show(el('guide').hidden);
@@ -918,19 +930,43 @@ for(const [key,selector] of Object.entries(current)){
  backUI.innerHTML='<style>'+css+'</style><button>↑ Record a trial or review the guide</button>';
  backUI.querySelector('button').onclick=()=>{el('notes').open=true;el('setting').focus();el('notes').scrollIntoView({block:'center'})};
  if(key==='colour')document.querySelector('section.work').after(back);
- else if(key==='work')document.getElementById('connect-controls').append(back);
+ else if(modes[key])document.getElementById(modes[key]+'-controls').append(back);
  else if(key==='prime')document.querySelector('.story-foot').after(back);
  else if(key==='proof')document.querySelector('[aria-labelledby="proof-control"]').append(back);
  else target.append(back);
  el('explore').onclick=()=>{show(false);activity()};
  el('try').onclick=activity;
  el('challenge').onclick=()=>{el('test').open=true;el('test').querySelector('summary').focus();el('test').scrollIntoView({block:'center'})};
+ const presets=course?.trials[key];
+ if(presets){
+  const slider=target.querySelector('#vary');
+  const panel=document.createElement('div');
+  const ui=panel.attachShadow({mode:'open'});
+  ui.innerHTML='<style>'+css+'</style><div class="row" role="group" aria-label="Guided trials"><b>Guided trials</b></div>';
+  for(const value of presets){
+   const button=document.createElement('button');
+   button.type='button';button.textContent=value;
+   button.onclick=()=>{slider.value=value;slider.dispatchEvent(new Event('input',{bubbles:true}))};
+   ui.querySelector('.row').append(button);
+  }
+  target.querySelector('label[for="vary"]').before(panel);
+  if(embedded)target.querySelector('p').hidden=true;
+ }
  const records=[];
+ if(embedded){
+  const keep=document.getElementById('keep');
+  keep.addEventListener('click',()=>{
+   const saved=[el('setting').value,el('seen').value];
+   el('setting').value=document.getElementById('vary').value;
+   el('seen').value=document.getElementById('result').textContent;
+   el('save').click();[el('setting').value,el('seen').value]=saved;keep.focus();
+  });
+ }
  el('save').onclick=()=>{
   const setting=el('setting').value.trim(),seen=el('seen').value.trim();
   if(!setting||!seen){el('status').textContent='Enter a setting and an observation first.';el(!setting?'setting':'seen').focus();return}
   const item=document.createElement('li');item.textContent=setting+' → '+seen;records.push(item.textContent);el('list').append(item);
-  el('setting').value=el('seen').value='';el('status').textContent='Trial '+records.length+' recorded.';el('setting').focus();
+  el('setting').value=el('seen').value='';el('status').textContent='Trial '+records.length+' recorded.';if(!embedded)el('setting').focus();
  };
  function quiz(){
   el('questions').replaceChildren();
@@ -959,7 +995,7 @@ for(const [key,selector] of Object.entries(current)){
   <h3>Challenge</h3><p>${challenge}</p><h3>Check your understanding</h3><ol>${questions.map(q=>'<li>'+q[0]+'</li>').join('')}</ol>
   <h3>What evidence supports your conclusion?</h3><p>${esc(el('reflect').value)||'____________________________'}</p>
   <details><summary>Answer check</summary><ol>${questions.map(q=>'<li>'+q[1]+'. '+q[4]+'</li>').join('')}</ol></details>
-  <p><a href="${location.origin+next}">Next · ${lessons[recommend][0]}</a> · <a href="${location.origin}/tutor.html">MathAI Tutor</a></p>
+  <p><a href="${origin+next}">Next · ${lessons[recommend][0]}</a> · <a href="${origin}/tutor.html">MathAI Tutor</a></p>
   <p>Open this file in a browser to read it offline or use Print to save a PDF.</p></aside></html>`;
   const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));el('manual').href=url;setTimeout(()=>URL.revokeObjectURL(url),60000);
  };
