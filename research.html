@@ -19,7 +19,7 @@
 </head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="https://mathailab.pk/">Home</a><a href="about.html">About</a><a href="courses.html">Learning</a><a href="artifacts.html">Interactive Labs</a><a href="youtube.html">Video Library</a><a aria-current="page" href="research.html">Research</a><a href="blogs.html">Blogs</a><a href="collaborations.html">Collaborations</a><a href="contact.html">Contact</a></nav></header><main id="main"><link rel="stylesheet" href="lab-grid.css?v=research-contours">
 <link rel="stylesheet" href="research-hub.css?v=paper-reviews-3">
 <article class="research-notes hub"><section class="rh-head"><small>Math &amp; AI Lab · Independent research</small><h1>Research</h1><p>Can a few distances identify every station in a network? Explore how graph theory helps us test mathematical reasoning in AI.</p>
-<div class="rh-links"><a href="#paper-reviews">Paper Reviews</a><a href="#investigation">Projects</a><a href="#publications">Publications</a><a href="landmark-data.html">Data &amp; code</a><a href="#participate">Participate</a></div></section>
+<div class="rh-links"><a href="#paper-reviews">Paper Reviews</a><a href="#research-tools">Research Tools</a><a href="#investigation">Projects</a><a href="#publications">Publications</a><a href="landmark-data.html">Data &amp; code</a><a href="#participate">Participate</a></div></section>
 <div class="rh-grid">
 <div><small>Graph theory</small><h3>Distance and symmetry</h3><p>Which vertices look identical to a sensor?</p><a href="landmark-data.html#explore">Test a placement →</a></div>
 <div><small>AI reasoning</small><h3>Proof and evidence</h3><p>Can a language model find a counterexample?</p><a href="graph-reasoning.html">Read the study plan →</a></div>
@@ -35,6 +35,43 @@
     <h3>The Missing Edge: When Can a GNN Still Tell Two Graphs Apart?</h3>
     <p>A review of Zhang, Cucuringu and Dong’s preprint on noisy isomorphism. Explore what the theorems guarantee, what the experiments show, and why one missing edge can matter.</p>
     <a class="rh-button" href="blogs/gnn-robust-expressivity.html" aria-label="Read The Missing Edge paper review">Read the review →</a></div>
+  </div>
+</section>
+<section id="research-tools" aria-labelledby="research-tools-heading">
+  <small>Research resources · 16 December 2026</small>
+  <h2 id="research-tools-heading">Tools for computational research</h2>
+  <div class="rh-record" id="google-or-tools">
+    <small>Open source · Optimization · Python</small>
+    <h3>Google OR-Tools: Turn mathematical models into solutions</h3>
+    <p>Google OR-Tools is a free, open-source optimization suite for problems in integer and linear programming, constraint programming, routing and scheduling. It helps students and researchers test mathematical models, compare solutions and explore real-world decisions.</p>
+    <p><strong>Graph theory application:</strong> Find a minimum resolving set by selecting the fewest landmarks such that every pair of distinct vertices has different distances to at least one selected landmark.</p>
+    <details>
+      <summary>Try a small research example · Metric dimension of C₆</summary>
+      <p>For each vertex s, let x<sub>s</sub> be 1 if it is selected and 0 otherwise. Minimize the sum of these variables. For every pair u, v, require the sum over vertices s with d(u,s) ≠ d(v,s) to be at least 1. Raising the requirement to 2 models tolerance of one landmark failure. Alternatively, relaxing the original binary variables to the interval [0,1] yields fractional metric dimension; use a linear programming solver for this relaxation.</p>
+      <p>In Google Colab, install the package in a notebook cell with <code>%pip install ortools</code>. Then run:</p>
+      <pre style="overflow-x:auto;max-width:100%;font-size:.88rem;line-height:1.6"><code>from ortools.sat.python import cp_model
+from itertools import combinations
+
+V = range(6)
+def d(u, v):
+    return min(abs(u-v), 6-abs(u-v))
+
+model = cp_model.CpModel()
+x = [model.new_bool_var(f"x{s}") for s in V]
+for u, v in combinations(V, 2):
+    model.add(sum(x[s] for s in V
+                  if d(u,s) != d(v,s)) &gt;= 1)
+model.minimize(sum(x))
+
+solver = cp_model.CpSolver()
+if solver.solve(model) == cp_model.OPTIMAL:
+    print([s for s in V if solver.value(x[s])])
+    print("Metric dimension:", int(solver.objective_value))</code></pre>
+      <p><strong>Expected result:</strong> An optimal set of two non-antipodal vertices and metric dimension 2. Change the lower bound to 2 to investigate fault tolerance. This is an illustrative computational exercise, not a new research finding.</p>
+    </details>
+    <p><strong>Other applications:</strong> Timetabling, resource allocation, vehicle routing and network design.</p>
+    <div class="rh-links"><a href="https://developers.google.com/optimization">Explore official OR-Tools documentation ↗</a><a href="https://github.com/google/or-tools">Source code and examples ↗</a><a href="https://colab.research.google.com/">Try in Google Colab ↗</a></div>
+    <p><small>Source: Google for Developers · Independent educational resource from Math &amp; AI Lab</small></p>
   </div>
 </section>
 <section id="investigation">
