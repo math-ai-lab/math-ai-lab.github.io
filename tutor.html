@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MathAI Tutor | Math &amp; AI Lab</title>
 <meta name="description" content="Explore mathematics, Python, data science, AI and research with guided examples, practice questions and interactive Lab activities.">
-<link rel="stylesheet" href="/lab-tutor.css">
+<link rel="stylesheet" href="/lab-tutor.css?v=2">
 <script>if(top!==self)document.documentElement.className='panel'</script>
 <script defer src="/courses/discrete-mathematics-for-ai/tutor-data.js"></script>
-<script defer src="/lab-topics.js"></script><script defer src="/lab-tutor.js"></script>
+<script defer src="/lab-topics.js"></script><script defer src="/tutor-extended.js"></script><script defer src="/tutor-practice.js"></script><script defer src="/lab-tutor.js?v=2"></script>
 <link rel="canonical" href="https://mathailab.pk/tutor.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Math &amp; AI Lab">
@@ -25,18 +25,18 @@
 <body><main>
 <nav><a href="https://mathailab.pk/">Math &amp; AI Lab</a><a href="/courses.html">All courses ↗</a></nav>
 <header><small>Learning studio</small><h1>MathAI Tutor</h1>
-<form><input type="search" placeholder="Try gradients, Python or graph colouring" aria-label="Find a concept" required maxlength="180"><button>Find</button></form>
-<p id="notice" role="status">Search 41 guided topics. Questions stay in your browser.</p><div id="results"></div></header>
+<p class="intro">Understand a concept, solve a problem with hints, then practise independently. Choose mathematics, programming, AI, data science or research.</p>
+<form id="search-form"><input type="search" placeholder="Search e.g. eigenvalues, Python, metric dimension" aria-label="Find a concept" required maxlength="180"><button>Find</button></form>
+<div id="quick-topics" aria-label="Popular topics"></div><p id="notice" role="status">Loading guided topics…</p><div id="results"></div></header>
 <noscript>Enable JavaScript to practise or visit All courses above.</noscript>
 <div class="layout"><aside>
-<label for="topics">Explore by subject</label><select id="topics"></select>
-<details><summary>My practice</summary><div id="history"></div><button id="clear">Clear tutor history</button></details>
+<label for="subject">Subject</label><select id="subject"></select><label for="topics">Topic</label><select id="topics"></select><div id="progress-summary" aria-live="polite"></div><button id="recommend" type="button">Recommend next topic</button><details><summary>My practice record</summary><div id="history"></div><button id="clear" type="button">Clear tutor history</button></details>
 <a href="/courses/discrete-mathematics-for-ai/tutor.html" target="_blank" rel="noopener">Discrete course checkpoints ↗</a>
-</aside><article><small id="area"></small><h2></h2>
+</aside><article><small id="area"></small><h2 id="topic-title" tabindex="-1"></h2>
 <div id="modes"><button>Explain to Me</button><button>Guide Me</button><button>Test Me</button><button>Explore with Me</button></div>
-<section id="lesson" aria-live="polite"></section>
+<p id="mode-help"></p><section id="lesson"></section><p id="lesson-status" role="status"></p>
 </article></div>
-<p>Practice is ungraded. This tutor uses prepared examples and feedback. It can’t evaluate free-form solutions.</p></main>
+<p>This is a guided, browser-based tutor with curated explanations and generated practice for selected topics. It does not use a live language model or grade free-form proofs. Practice records stay on this device.</p></main>
 <p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
 <footer class="lab-colophon" id="contact">
   <div class="colophon-inner">
