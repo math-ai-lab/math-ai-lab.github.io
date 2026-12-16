@@ -7,7 +7,10 @@
   function current(href) {
     if (page === '/research.html' && location.hash === '#publications') return href === '/research.html#publications';
     if (page.startsWith('/courses/')) return href === '/courses.html';
-    if (page.startsWith('/research-mini-labs/')) return href === '/artifacts.html';
+    if (page.startsWith('/research-mini-labs/') || ["/math-mini-labs.html","/locate-the-fault.html","/mathematical-workbench.html","/prime-lock.html","/number-theory-arcade.html","/sequence-labs.html","/two-step-colour-challenge.html","/thinkxp.html","/what-does-gpt-learn.html","/ai-voice-scam-test.html"].includes(page)) return href === '/artifacts.html';
+    if (['/weekly-challenge.html','/educator-toolkit.html','/student-gallery.html','/tutor.html','/youtube.html'].includes(page)) return href === '/courses.html';
+    if (['/graph-reasoning.html','/landmark-data.html','/blogs.html'].includes(page)) return href === '/research.html';
+    if (page === '/about.html' || page.startsWith('/people/')) return href === '/collaborations.html';
     return href === page;
   }
   const existing = Array.from(nav.querySelectorAll('a'));
