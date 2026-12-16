@@ -95,4 +95,4 @@ export async function handle(request,env,upstream=fetch){
   return json({answer:answer.slice(0,8000)+(result.status==="incomplete"?"\n\n[Response may be incomplete. Ask a follow-up.]":""),resources:resources.map(({title,path})=>({title,path}))},200,true);
  }catch{return json({error:"AI tutor temporarily unavailable."},503,true);}
 }
-export default {fetch:handle};
+export default {fetch(request,env){return handle(request,env);}};
