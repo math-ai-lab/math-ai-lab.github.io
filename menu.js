@@ -24,4 +24,5 @@
   nav.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false);});
   document.addEventListener('click',event=>{if(!event.target.closest('header'))setMenu(false);});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){setMenu(false);button.focus();}});
+  button.closest('header')?.classList.add('menu-enhanced');
 })();

@@ -2,6 +2,7 @@
   const canvas=document.querySelector('#film');
   if(!canvas)return;
   const ctx=canvas.getContext('2d'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!ctx)return;
   const titles=['Image → RGB matrices','City → street graph','Observations → nearest-class regions'];
   let w,h,span,card,offset=0,frame=0,last=0,drag=null,visible=true,playing=!motion.matches;
   const mod=(x,n)=>(x%n+n)%n;
@@ -75,7 +76,7 @@
     card=Math.min(650,w*.87,h*540/260*.95);span=card+Math.min(48,w*.05);paint();
   }
   function tick(now){if(last)offset+=Math.min(50,now-last)/10500;last=now;paint();frame=requestAnimationFrame(tick)}
-  function sync(){cancelAnimationFrame(frame);last=0;document.querySelector('#play').textContent=playing?'Pause motion':'Play motion';document.body.classList.toggle('trail-paused',!playing);if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
+  function sync(){cancelAnimationFrame(frame);last=0;document.querySelector('#play').textContent=playing?'Pause motion':'Play motion';document.querySelector('#play').setAttribute('aria-pressed',String(playing));document.body.classList.toggle('trail-paused',!playing);if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
   function step(d){playing=false;sync();offset=Math.round(offset)+d;paint()}
   document.querySelector('#back').onclick=()=>step(-1);document.querySelector('#next').onclick=()=>step(1);
   document.querySelector('#play').onclick=()=>{playing=!playing;sync()};
