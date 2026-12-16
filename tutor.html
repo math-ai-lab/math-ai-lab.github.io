@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MathAI Tutor | Math &amp; AI Lab</title>
 <meta name="description" content="Explore mathematics, Python, data science, AI and research with guided examples, practice questions and interactive Lab activities.">
-<link rel="stylesheet" href="/lab-tutor.css?v=2">
+<link rel="stylesheet" href="/lab-tutor.css?v=3">
 <script>if(top!==self)document.documentElement.className='panel'</script>
 <script defer src="/courses/discrete-mathematics-for-ai/tutor-data.js"></script>
-<script defer src="/lab-topics.js"></script><script defer src="/tutor-extended.js"></script><script defer src="/tutor-practice.js"></script><script defer src="/lab-tutor.js?v=2"></script>
+<script defer src="/lab-topics.js"></script><script defer src="/tutor-extended.js"></script><script defer src="/tutor-practice.js"></script><script defer src="/lab-tutor.js?v=2"></script><script defer src="/tutor-ai-config.js"></script><script defer src="/tutor-ai.js?v=3"></script>
 <link rel="canonical" href="https://mathailab.pk/tutor.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Math &amp; AI Lab">
@@ -29,6 +29,15 @@
 <form id="search-form"><input type="search" placeholder="Search e.g. eigenvalues, Python, metric dimension" aria-label="Find a concept" required maxlength="180"><button>Find</button></form>
 <div id="quick-topics" aria-label="Popular topics"></div><p id="notice" role="status">Loading guided topics…</p><div id="results"></div></header>
 <noscript>Enable JavaScript to practise or visit All courses above.</noscript>
+<section class="ai-tutor" aria-labelledby="ai-heading"><div class="ai-tutor-heading"><div><small>MathAI Tutor · AI pilot</small><h2 id="ai-heading">Ask your own question</h2><p>Get a concept explanation, step-by-step hints or feedback on your attempted solution.</p></div><span id="ai-state" role="status">Checking setup</span></div>
+<details id="ai-panel"><summary>Open AI tutor</summary><p id="ai-notice">The guided tutor below remains available without an access code.</p>
+<form id="ai-form"><div class="ai-options"><div><label for="ai-mode">Learning mode</label><select id="ai-mode"><option value="guide">Guide me with hints</option><option value="explain">Explain the concept</option><option value="review">Check my solution</option><option value="challenge">Give a similar problem</option></select></div><div><label for="ai-level">Level</label><select id="ai-level"><option value="beginner">Beginner</option><option value="undergraduate" selected>Undergraduate</option><option value="advanced">Advanced / research</option></select></div></div>
+<label for="ai-question">Your mathematical question</label><textarea id="ai-question" required maxlength="1800" rows="4" placeholder="For example: Why can a single endpoint resolve a path graph?"></textarea>
+<label for="ai-solution">Your attempt (optional)</label><textarea id="ai-solution" maxlength="1800" rows="4" placeholder="Show your working or explain where you are stuck."></textarea>
+<label for="ai-code">Pilot access code</label><input id="ai-code" type="password" required maxlength="128" autocomplete="off" placeholder="Enter the code issued by the lab">
+<p class="ai-privacy">Do not include names, IDs, private assessment materials or confidential data. When connected, your submitted question, attempt and recent tutor exchange are sent to the model provider. The lab app does not save the conversation. AI answers may be wrong; verify the mathematics.</p>
+<div class="ai-actions"><button id="ai-submit" type="submit" disabled>Ask AI Tutor</button><button id="ai-clear" type="button">New conversation</button></div></form>
+<p id="ai-feedback" role="status"></p><div id="ai-transcript" aria-label="AI tutor conversation" aria-live="polite"></div><div id="ai-resources"></div></details></section>
 <div class="layout"><aside>
 <label for="subject">Subject</label><select id="subject"></select><label for="topics">Topic</label><select id="topics"></select><div id="progress-summary" aria-live="polite"></div><button id="recommend" type="button">Recommend next topic</button><details><summary>My practice record</summary><div id="history"></div><button id="clear" type="button">Clear tutor history</button></details>
 <a href="/courses/discrete-mathematics-for-ai/tutor.html" target="_blank" rel="noopener">Discrete course checkpoints ↗</a>
@@ -36,7 +45,7 @@
 <div id="modes"><button>Explain to Me</button><button>Guide Me</button><button>Test Me</button><button>Explore with Me</button></div>
 <p id="mode-help"></p><section id="lesson"></section><p id="lesson-status" role="status"></p>
 </article></div>
-<p>This is a guided, browser-based tutor with curated explanations and generated practice for selected topics. It does not use a live language model or grade free-form proofs. Practice records stay on this device.</p></main>
+<p>The guided tutor uses prepared explanations and generated practice. Its practice records stay on this device. The separate AI pilot requires a configured backend and access code; it offers formative feedback, not certified grading.</p></main>
 <p class="lab-closing"><q>A mathematical idea takes on a new life when someone can experiment with it.</q></p>
 <footer class="lab-colophon" id="contact">
   <div class="colophon-inner">

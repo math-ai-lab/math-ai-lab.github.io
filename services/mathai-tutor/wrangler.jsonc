@@ -1,0 +1,36 @@
+{
+  "name": "mathai-tutor-api",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    "OPENAI_MODEL": "",
+    "DAILY_REQUEST_LIMIT": "30"
+  },
+  "ratelimits": [
+    {
+      "name": "AI_RATE",
+      "namespace_id": "28671041",
+      "simple": {
+        "limit": 6,
+        "period": 60
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "DAILY_QUOTA",
+        "class_name": "DailyQuota"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "DailyQuota"
+      ]
+    }
+  ]
+}
