@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mathailab.pk/</loc></url>
-  <url><loc>https://mathailab.pk/about.html</loc></url>
-  <url><loc>https://mathailab.pk/artifacts.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://mathailab.pk/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mathailab.pk/about.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mathailab.pk/artifacts.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/locate-the-fault.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mathailab.pk/mathematical-workbench.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mathailab.pk/math-mini-labs.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mathailab.pk/research.html</loc></url>
-  <url><loc>https://mathailab.pk/collaborations.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://mathailab.pk/courses.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://mathailab.pk/contact.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://mathailab.pk/blogs.html</loc></url>
-  <url><loc>https://mathailab.pk/youtube.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://mathailab.pk/research.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mathailab.pk/collaborations.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mathailab.pk/courses.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mathailab.pk/contact.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mathailab.pk/blogs.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mathailab.pk/youtube.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/thinkxp.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mathailab.pk/what-does-gpt-learn.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mathailab.pk/ai-voice-scam-test.html</loc></url>
@@ -21,7 +21,7 @@
   <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/assignments/assignment-04.html</loc></url>
   <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/case-study/case-study-01.html</loc></url>
   <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/case-study/case-study-02.html</loc></url>
-  <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/</loc></url>
+  <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/lectures/lecture-01.html</loc></url>
   <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/lectures/lecture-02.html</loc></url>
   <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/lectures/lecture-03.html</loc></url>
@@ -102,13 +102,13 @@
   <url><loc>https://mathailab.pk/courses/linear-algebra-for-data-science/lesson-08.html</loc></url>
   <url><loc>https://mathailab.pk/courses/linear-algebra-for-data-science/lesson-09.html</loc></url>
   <url><loc>https://mathailab.pk/courses/linear-algebra-for-data-science/lesson-10.html</loc></url>
-  <url><loc>https://mathailab.pk/courses/python-for-beginners/index.html</loc></url>
+  <url><loc>https://mathailab.pk/courses/python-for-beginners/index.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/courses/python-for-beginners/lessons/lesson-01.html</loc></url>
   <url><loc>https://mathailab.pk/courses/python-for-beginners/lessons/lesson-02-split-the-bill.html</loc></url>
   <url><loc>https://mathailab.pk/courses/python-for-beginners/lessons/lesson-03-will-it-fit.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://mathailab.pk/research-mini-labs/forecast-coverage.html</loc></url>
-  <url><loc>https://mathailab.pk/research-mini-labs/pattern-or-proof.html</loc></url>
-  <url><loc>https://mathailab.pk/research-mini-labs/missing-edge.html</loc></url>
+  <url><loc>https://mathailab.pk/research-mini-labs/forecast-coverage.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mathailab.pk/research-mini-labs/pattern-or-proof.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mathailab.pk/research-mini-labs/missing-edge.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/blogs/gnn-robust-expressivity.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mathailab.pk/blogs/conformal-forecast-coverage.html</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>
