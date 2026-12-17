@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Up a Workshop Sign-up List · Python for Beginners | Math &amp; AI Lab</title><meta name="description" content="Clean messy workshop RSVPs with Python, check seat availability, and flag ambiguous replies without guessing.">
+<link rel="canonical" href="https://mathailab.pk/courses/python-for-beginners/lessons/lesson-04-workshop-signups.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Math &amp; AI Lab"><meta property="og:title" content="Clean Up a Workshop Sign-up List · Python for Beginners | Math &amp; AI Lab"><meta property="og:description" content="Clean messy workshop RSVPs with Python, check seat availability, and flag ambiguous replies without guessing."><meta property="og:url" content="https://mathailab.pk/courses/python-for-beginners/lessons/lesson-04-workshop-signups.html"><meta property="og:image" content="https://mathailab.pk/assets/share-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/menu.css"><link rel="stylesheet" href="/footer.css?v=shared-1"><link rel="stylesheet" href="/courses/python-for-beginners/python.css"><script defer src="/menu.js"></script>
+<style>
+@media (max-width: 640px) {
+  .py-panel pre { box-sizing: border-box; max-width: 100%; padding: .75rem; }
+  .py-panel pre, .py-panel pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="https://mathailab.pk/">Home</a><a href="/about.html">About</a><a aria-current="page" href="/courses.html">Learning</a><a href="/artifacts.html">Interactive Labs</a><a href="/youtube.html">Video Library</a><a href="/research.html">Research</a><a href="/blogs.html">Blogs</a><a href="/collaborations.html">Collaborations</a><a href="/contact.html">Contact</a></nav></header>
+<main id="main" class="py-page">
+<nav class="py-breadcrumb" aria-label="Breadcrumb"><a href="/courses.html">Courses &amp; Learning</a> / <a href="../index.html">Python for Beginners</a> / <span aria-current="page">Lesson 4</span></nav>
+<section class="py-hero"><p class="py-kicker">Lesson 04 · About 25 min · Strings and data cleaning</p><h1>Clean Up a Workshop Sign-up List</h1><p>Your workshop has <strong>12 seats</strong>. People replied with <code>YES</code>, <code> yes </code>, and even <code>Yse</code>. Before sending confirmations, build a Python checker that counts clear replies and flags the ones you need to review.</p><div class="py-actions"><a class="py-btn" href="#try">Try the puzzle</a><a class="py-btn py-outline" href="../workbooks/lesson-04-workshop-signups-colab.ipynb" download>Download Google Colab workbook</a></div></section>
+<section class="py-panel" id="try"><h2>Predict before you run</h2><p>Look at these five replies: <code>"YES"</code>, <code>" yes "</code>, <code>"No"</code>, <code>"   "</code>, <code>"Yse"</code>. How many seats should you hold? Which replies need review?</p><details class="py-check"><summary>Check your prediction</summary><p>Hold two seats. The third reply is a no, the fourth is missing, and the fifth needs a check.</p></details></section>
+<section class="py-panel" id="syntax-guide"><h2>Learn the syntax you need</h2><pre><code>raw = "  YeS  "
+trimmed = raw.strip()
+clean = trimmed.lower()
+print(repr(raw), repr(trimmed), repr(clean))</code></pre><ul><li><code>.strip()</code> removes whitespace at the ends, not inside the text.</li><li><code>.lower()</code> makes letters lowercase. Both methods return new text; the original is unchanged.</li><li><code>repr()</code> makes the spaces visible. The output here is <code>'  YeS  ' 'YeS' 'yes'</code>.</li></ul></section>
+<section class="py-panel" id="lab"><h2>Build and test your checker</h2><p>Download the <a href="../workbooks/lesson-04-workshop-signups-colab.ipynb" download>Google Colab workbook</a>, upload it in <a href="https://colab.research.google.com/">Google Colab</a>, and run the cells in order. No installation is needed.</p><p>Complete <code>classify_reply(raw)</code>. After cleaning, return <code>"yes"</code>, <code>"no"</code>, or <code>"maybe"</code> for exact matches. Return <code>"missing"</code> for an empty string and <code>"check"</code> for everything else. Why should <code>"   "</code> and <code>"y es"</code> get different labels?</p></section>
+<section class="py-panel" id="case-study"><h2>Case study: the last workshop seat</h2><p>An organizer has 12 seats and these 16 fictional replies. Your job is to prepare the list before confirmations go out.</p><pre><code>replies = [
+    "YES", " yes ", "Yes", "YeS", "yes ", " YES",
+    "yes", "Yes", "yes", "YES", "yEs", "No",
+    "maybe", "   ", "Yse", "y es"
+]</code></pre><ol><li>Count confirmed places and free seats. Keep maybe, missing and ambiguous replies separate.</li><li>Use a loop to list the one-based row numbers marked missing or check. Leave the original replies unchanged.</li><li>Rows 15 and 16 then confirm, in that order. Make a copy, record both changes, and rerun your report. If the last seat goes to the first of these two to confirm, who gets it and who goes on the waitlist?</li></ol><details class="py-check"><summary>Reveal the organizer’s decision</summary><p>Initially: 11 confirmed, 1 no, 1 maybe, 1 missing and 2 to check. One seat is free. Rows 14–16 need review. After the two new confirmations, 13 people want seats. Row 15 gets the last seat and row 16 goes on the waitlist. Row 14 still has no reply.</p></details><p><strong>Stretch:</strong> Try a capacity of 10 after both confirmations. Explain why the report should show zero free seats and three waitlisted, rather than negative free seats.</p><p><a href="../index.html">Back to all lessons</a></p></section>
+</main>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/youtube.html">Video lessons</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer></body></html>
