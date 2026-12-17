@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which Way Should the Robot Turn? | Math &amp; AI Lab</title>
+<link rel="canonical" href="https://mathailab.pk/blogs/which-way-should-the-robot-turn.html">
+<meta name="description" content="A campus rover loses its camera feed. Play the two route previews and discover how a well-chosen landmark gives it the clue it needs.">
+<link rel="stylesheet" href="/footer.css?v=shared-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Math &amp; AI Lab">
+<meta property="og:title" content="Which Way Should the Robot Turn? | Math &amp; AI Lab">
+<meta property="og:description" content="A campus rover loses its camera feed. Play the two route previews and discover how a well-chosen landmark gives it the clue it needs.">
+<meta property="og:url" content="https://mathailab.pk/blogs/which-way-should-the-robot-turn.html">
+<meta property="og:image" content="https://mathailab.pk/assets/blogs/rover-campus-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A delivery rover puzzle on an illustrated campus map">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which Way Should the Robot Turn? | Math &amp; AI Lab">
+<meta name="twitter:description" content="A campus rover loses its camera feed. Play the two route previews and discover how a well-chosen landmark gives it the clue it needs.">
+<meta name="twitter:image" content="https://mathailab.pk/assets/blogs/rover-campus-cover.jpg">
+<style>
+:root{color-scheme:light;--ink:#17283d;--muted:#3c5265;--teal:#075a58;--paper:#fbf9f0;--line:#d1dace;--navy:#122b3d;--orange:#974513;--sun:#ffde9f;--jade:#a9e3ce}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#e7f3df,transparent 50%),#f6f7ef;color:var(--ink);font:1rem/1.6 system-ui,sans-serif}main{max-width:71rem;margin:auto;padding:clamp(.65rem,3vw,2.4rem)}.hero,.panel{border-radius:1.35rem;margin-bottom:1rem;padding:clamp(1rem,3.7vw,2.5rem)}.hero{color:#fff;background:linear-gradient(120deg,#122b3d,#174b50 85%);position:relative}.hero p{max-width:45rem}.mark{font-size:.79rem;letter-spacing:.1em;font-weight:800;color:#bbf4dc}.tag{font-size:.87rem;color:#e4f4e9}.panel{background:#fff;border:1px solid var(--line);box-shadow:0 8px 25px #1d43390a}h1,h2,h3{line-height:1.14;text-wrap:balance;margin:.4rem 0 .75rem}h1{font-size:clamp(2.1rem,6vw,4.6rem);max-width:16ch}h2{font-size:clamp(1.4rem,2.8vw,2.2rem)}h3{font-size:1.19rem}p{margin:.3rem 0 .9rem}a{color:var(--teal);text-underline-offset:.18em}.simgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:1rem;align-items:start}.mapbox{border-radius:1rem;overflow:hidden;border:1px solid #b7cec1;background:#dfeee0}.mapbox svg{display:block;width:100%;height:auto}.legend{padding:.7rem .8rem;margin:0;background:#f0f7ec;font-size:.87rem}.dash{background:#f5f9f5;padding:.85rem;border-radius:1rem;border:1px solid #d1ddd2}.controls,.choices{display:flex;gap:.5rem;flex-wrap:wrap;margin:.55rem 0}.controls label{display:grid;gap:.2rem;flex:1 1 10rem;font-size:.9rem;font-weight:700}button,select{font:inherit;min-height:44px;border-radius:.55rem;border:1px solid #63817d;background:#fff;color:var(--ink);padding:.48rem .72rem;max-width:100%}button{cursor:pointer;font-weight:690}button.action{background:var(--teal);color:#fff;border-color:var(--teal)}button:not(.action):hover,button[aria-pressed=true]{background:#d6f2e4}button:disabled{opacity:.58;cursor:default}:focus-visible{outline:3px solid #a24c0c;outline-offset:3px}.status{background:#e6f4ea;border-left:4px solid var(--teal);padding:.55rem .75rem;margin:.65rem 0;border-radius:.23rem}.status strong{display:block}.minor{font-size:.88rem;color:var(--muted)}details{margin:.6rem 0;padding:.65rem .85rem;background:#f2f6f2;border-radius:.65rem}summary{cursor:pointer;font-weight:700}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.55rem 0;table-layout:fixed}th,td{text-align:center;padding:.4rem .15rem;border-bottom:1px solid var(--line)}caption{text-align:left;font-weight:700}.candidate{background:#ffeed0}.signal{fill:#fff;stroke:#537064;stroke-width:2}.signal.online{fill:#b6edda;stroke:#056258;stroke-width:3}.signal.offline{fill:#fff6dc;stroke:#a34f1b;stroke-dasharray:4 3}.signal.candidate{stroke:#9e4f11;stroke-width:4}.path-ink{fill:none;stroke:#9a501d;stroke-width:7;stroke-linecap:round;stroke-dasharray:12 12;pointer-events:none}.robot{filter:drop-shadow(0 4px 3px #16332445)}.phase{color:var(--teal);font-size:.82rem;font-weight:800;letter-spacing:.08em}.readout{font-size:1.17rem;font-weight:800}.mathgrid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}.mathgrid div{background:#eef6ee;padding:.7rem 1rem;border-radius:.7rem}.mathgrid div:first-child{background:#fff2da}.noscript{background:#fff4db;padding:1rem}footer{padding:0 .5rem .8rem;color:var(--muted);font-size:.85rem}[hidden]{display:none!important}@media(max-width:760px){.simgrid,.mathgrid{grid-template-columns:1fr}.hero,.panel{border-radius:.95rem}}
+.simgrid>*{min-width:0}.rover-card{display:flex;align-items:center;gap:.7rem;margin:.35rem 0 .85rem;padding:.65rem;background:#17394b;color:#fff;border-radius:.8rem}.rover-card svg{width:3.1rem;height:2.75rem;flex:none}.rover-card strong,.rover-card small{display:block}.rover-card small{color:#ffd993}.compare{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.55rem 0}.compare div{padding:.55rem;background:#fff6de;border:1px solid #d6c39e;border-radius:.55rem}.compare.separated div{background:#e8f5ee;border-color:#add9c9}.compare strong,.compare span{display:block}.compare span{font-variant-numeric:tabular-nums;font-weight:780}.step{font-size:.75rem;letter-spacing:.08em;font-weight:850;color:var(--teal);text-transform:uppercase}.dash button{margin:.12rem 0}.finish{border:1px solid #add9c9;background:#edf7ee;padding:.75rem;border-radius:.75rem;margin:.65rem 0}
+.mobile-rover{display:none}.article-nav{max-width:71rem;margin:auto;padding:.7rem clamp(.65rem,3vw,2.4rem) 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.2rem;font-weight:720}.article-credit{margin-top:-.6rem}.lab-colophon a{color:inherit}@media(max-width:760px){.mobile-rover{display:block}.dash>.rover-card{display:none}}
+</style></head><body><nav class="article-nav" aria-label="Article navigation"><a href="https://mathailab.pk/">Math &amp; AI Lab</a><a href="/blogs.html">All articles</a></nav><main>
+<header class="hero"><div class="mark">MATH &amp; AI LAB · MATHEMATICS BEHIND AI</div><h1>Which Way Should the Robot Turn?</h1><p>The campus library is closing, and a delivery rover has one last book to return. Its camera feed drops out. It knows the library is at Corner C, but it can’t tell which corner it’s standing on. Its screen gives one clue: <strong>“One path from the Clock Tower.”</strong></p><p class="tag">An interactive story on a fictional campus. No location data or AI model is used.</p></header>
+<section class="panel" aria-labelledby="mission-heading"><div class="phase">01 · THE DELIVERY</div><h2 id="mission-heading">Find the rover before giving it directions</h2><p>The Clock Tower is at A. Count each walkway between neighbouring corners as one step. The drawing is not to scale. For this puzzle, the rover’s distance readings are exact and there are no diagonal paths.</p>
+<div class="mobile-rover"><div class="rover-card"><svg viewBox="-28 -24 56 48" aria-hidden="true"><use href="#bot"/></svg><div><strong>Book delivery in progress</strong><small>Camera offline · Location unknown</small></div></div></div><div class="simgrid"><div class="mapbox">
+<svg viewBox="0 0 600 430" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Illustrated campus map and delivery rover routes</title><desc id="map-desc">A square walkway connects the Clock Tower at top left, the Café at top right, the Library at bottom right, and the Garden at bottom left. The experiment also describes candidate corners and routes in text.</desc>
+<defs><pattern id="lawn" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M3 10l3 2m8-7l2-2" stroke="#bad9bc" opacity=".55" stroke-width="1.2"/></pattern><linearGradient id="grass" x2="1" y2="1"><stop stop-color="#dfefd1"/><stop offset="1" stop-color="#abd9bf"/></linearGradient><g id="tree"><ellipse cx="3" cy="5" rx="16" ry="12" fill="#225c4740"/><circle r="13" fill="#70b485" stroke="#4b9475" stroke-width="2"/><circle cx="-3" cy="-4" r="7" fill="#a3ce84"/></g><g id="bot"><rect x="-21" y="-15" width="42" height="30" rx="9" fill="#173748" stroke="#fff" stroke-width="2"/><rect x="-15" y="-9" width="30" height="14" rx="4" fill="#b4f3dd"/><circle cx="-6" cy="-2" r="3" fill="#173748"/><circle cx="6" cy="-2" r="3" fill="#173748"/><path d="M-14 15v4m28-4v4M0-15v-5" stroke="#173748" stroke-width="4" stroke-linecap="round"/><circle cy="-20" r="3" fill="#f3a747"/></g></defs>
+<rect width="600" height="430" fill="url(#grass)"/><rect width="600" height="430" fill="url(#lawn)"/>
+<path d="M126 116H474V316H126Z" stroke="#83a493" stroke-width="49" fill="none" stroke-linejoin="round"/><path d="M126 116H474V316H126Z" stroke="#f5dfb2" stroke-width="40" fill="none" stroke-linejoin="round"/><path d="M126 116H474V316H126Z" stroke="#bba077" stroke-width="2" stroke-dasharray="5 8" fill="none"/>
+<rect x="220" y="164" width="161" height="103" rx="22" fill="#c7e4c5" stroke="#88b9a0" stroke-width="2"/><ellipse cx="300" cy="214" rx="45" ry="26" fill="#8ec9d4" stroke="#5e9ba9" stroke-width="2"/><ellipse cx="300" cy="211" rx="22" ry="7" fill="none" stroke="#ceeef1" stroke-width="2"/><use href="#tree" x="225" y="172"/><use href="#tree" x="376" y="254"/><use href="#tree" x="375" y="171"/><use href="#tree" x="227" y="255"/><use href="#tree" x="54" y="211"/><use href="#tree" x="553" y="207"/><use href="#tree" x="29" y="335"/><use href="#tree" x="571" y="348"/><use href="#tree" x="287" y="48"/><use href="#tree" x="322" y="53"/>
+<!-- Clock tower -->
+<rect x="109" y="45" width="35" height="42" rx="3" fill="#c3835b"/><path d="M103 46l24-19 23 19z" fill="#694235"/><circle cx="127" cy="59" r="8" fill="#fff5d9"/><path d="M127 54v6l4 2" stroke="#62443a" fill="none" stroke-width="1.6"/>
+<!-- Café -->
+<rect x="445" y="45" width="58" height="40" rx="5" fill="#1e6a70"/><path d="M446 61h56" stroke="#faf5d8" stroke-width="8" stroke-dasharray="9 6"/><rect x="467" y="69" width="14" height="15" fill="#f9d48e"/>
+<!-- Garden -->
+<path d="M97 350h59v28H97z" fill="#6c9b68" stroke="#598052" stroke-width="2"/><path d="M106 358h40m-40 11h40" stroke="#e9dda6" stroke-width="4"/>
+<!-- Library -->
+<path d="M441 355l33-17 33 17z" fill="#785983"/><rect x="444" y="355" width="60" height="25" fill="#af8bb9"/><path d="M451 358v19m15-19v19m15-19v19m15-19v19" stroke="#f1dfe9" stroke-width="4"/>
+<g id="route-lines" aria-hidden="true"></g>
+<g fill="#17283d" font-size="21" font-family="system-ui" font-weight="850" text-anchor="middle">
+<circle id="node-A" class="signal online" cx="126" cy="116" r="19"/><text x="126" y="123">A</text>
+<circle id="node-B" class="signal" cx="474" cy="116" r="19"/><text x="474" y="123">B</text>
+<circle id="node-C" class="signal" cx="474" cy="316" r="19"/><text x="474" y="323">C</text>
+<circle id="node-D" class="signal" cx="126" cy="316" r="19"/><text x="126" y="323">D</text>
+<g font-size="17"><text x="126" y="162">Clock Tower</text><text x="474" y="162">Café</text><text x="474" y="408">Library · GOAL</text><text x="126" y="408">Garden</text></g></g>
+<g id="rovers" aria-hidden="true"></g></svg>
+<p class="legend">Walkways connect adjacent corners. Amber rings mark possible locations once you check the first clue.</p></div>
+<div class="dash"><div class="phase">ROVER CONSOLE</div><div class="rover-card"><svg viewBox="-28 -24 56 48" aria-hidden="true"><use href="#bot"/></svg><div><strong>Book delivery in progress</strong><small>Camera offline · Location unknown</small></div></div><p class="readout">Clock Tower: 1 step away</p>
+<div id="mission" hidden><div id="first"><div class="step">Step 1 · Read the clue</div><h3>Where could it be?</h3><div class="choices" aria-label="Predict possible rover locations"><button data-guess="BD">Café or Garden</button><button data-guess="BC">Café or Library</button><button data-guess="CD">Library or Garden</button></div><p id="guess-feedback" class="minor" role="status"></p></div>
+<div id="console" hidden><div id="predict" hidden><div class="step">Step 2 · Pick a landmark</div><h3>Which clue would break the tie?</h3><div class="choices"><button data-landmark="C" aria-pressed="false">Add the Library</button><button data-landmark="B" aria-pressed="false">Add the Café</button></div><div id="comparison" hidden><div id="compare-grid" class="compare"><div><strong>From the Café</strong><span id="cafe-vector"></span></div><div><strong>From the Garden</strong><span id="garden-vector"></span></div></div><p class="minor" id="compare-note" role="status"></p></div></div>
+<details id="extra" hidden><summary>Optional: Try a missing reading</summary><p class="minor">Start with the Café, then hide its reading. Can you still tell where the rover started?</p><div class="controls"><label>Add a landmark<select id="second"><option value="">A only</option><option value="C">C · Library (opposite)</option><option value="B">B · Café (adjacent)</option><option value="D">D · Garden (adjacent)</option></select></label><label>Hide a reading<select id="drop"><option value="">None</option></select></label></div></details>
+<p class="status" id="state" role="status"></p>
+<button class="action" id="move">Preview possible routes</button> <button id="reset">Reset</button>
+<p class="minor" id="route-status" role="status"></p><section class="finish" id="finish" hidden aria-labelledby="delivered"><h3 id="delivered">Book delivered!</h3><p>The Café reading confirmed the starting corner. The rover followed the south walkway straight to the library.</p><button id="challenge">Try the optional outage challenge</button></section></div></div></div></div>
+<noscript><p class="noscript">This viewer has JavaScript turned off, so you can read the puzzle but can’t play it here. B and D are both one path from A. From B, go south; from D, go east. Adding C leaves B and D tied at (1, 1). Adding B gives different readings: (1, 0) at B and (1, 2) at D.</p></noscript></section>
+<section class="panel"><div class="phase">02 · THE MATH BEHIND THE ROUTE</div><h2>A second clue can still tell you nothing new</h2>
+<div class="mathgrid"><div><h3>Across the square: A and C</h3><p>At B: <strong>(1, 1)</strong>. At D: <strong>(1, 1)</strong>. Both corners are one path from the tower and one from the library. Those two readings can’t distinguish them.</p></div><div><h3>Next door: A and B</h3><p>At B: <strong>(1, 0)</strong>. At D: <strong>(1, 2)</strong>. Zero means the rover is at the Café. The new clue gives it a reason to choose a direction.</p></div></div>
+<details id="distance-detail" hidden><summary>Show the live distance table</summary><table><caption>Shortest-path readings at every corner</caption><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table><p class="minor">Highlighted rows match the rover’s readings. A hidden value is removed; it is never treated as zero.</p></details>
+<p>A <strong>resolving set</strong> gives every location a different ordered list of distances. An adjacent pair works on this loop; one landmark cannot work because its two neighbours always tie. The <strong>metric dimension</strong> of this loop is therefore two. In the simulation, the readings resolve the starting corner; the known walkway map supplies the direction to the library.</p>
+<details><summary>Challenge: What if one landmark stops reporting?</summary><p>After delivery, open the optional outage challenge. Choose A and B, then hide B’s reading. The Café and Garden tie again for this rover. To protect <em>every</em> corner against any one missing reading on this particular map, all four landmarks are needed. Every choice of three contains an opposite pair, which can be left behind by an outage. Any three of the four contain an adjacent pair, so four survive any one missing reading.</p></details></section>
+<section class="panel"><div class="phase">03 · WHY IT MATTERS FOR AI</div><h2>Check what your inputs can distinguish</h2><p>If two locations produce the same input, a system that sees only that input cannot always tell them apart. Adding another input helps when it actually separates the cases. In graph learning, <a href="https://proceedings.mlr.press/v97/you19b.html">Position-aware Graph Neural Networks</a> use distances to sets of anchor nodes as part of learned representations. This toy rover uses exact distances and a shortest-path lookup, not a trained model.</p><p>For the next question, <a href="https://arxiv.org/abs/2612.06504">Metric Dimension and Minors of Graphs</a>, a December 2026 preprint, studies how editing a graph can change its metric dimension. That’s a different experiment: here the paths stay fixed and the landmarks change.</p></section>
+</main><footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/youtube.html">Video lessons</a><a href="https://mathailab.pk/blogs.html">Blogs</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), ns="http://www.w3.org/2000/svg", adj={A:["B","D"],B:["A","C"],C:["B","D"],D:["A","C"]}, loc={A:[126,116],B:[474,116],C:[474,316],D:[126,316]}, names={A:"Clock Tower",B:"Café",C:"Library",D:"Garden"}, actual="B", goal="C";
+function route(start,end){const q=[[start]],seen=new Set([start]);for(const trail of q){const u=trail.at(-1);if(u===end)return trail;for(const v of adj[u])if(!seen.has(v)){seen.add(v);q.push([...trail,v])}}}
+function snapshot(second,dropped){const anchors=["A",...(second?[second]:[])], active=anchors.filter(k=>k!==dropped);const vector=k=>active.map(a=>route(k,a).length-1);const reading=vector(actual);const matches=Object.keys(adj).filter(k=>vector(k).every((v,i)=>v===reading[i]));return {anchors,active,vector,reading,matches}}
+let animation=0, advanced=false;
+function clearRoutes(){if(animation)cancelAnimationFrame(animation);animation=0;$("route-lines").replaceChildren();$("rovers").replaceChildren()}
+function el(tag,attrs){const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);return x}
+function dropdown(){const prev=$("drop").value;const {anchors}=snapshot($("second").value,"");$("drop").replaceChildren(new Option("None",""),...anchors.map(k=>new Option("Hide "+k,k)));if(anchors.includes(prev))$("drop").value=prev}
+function hv(tag,t){const x=document.createElement(tag);x.textContent=t;return x}
+function draw(){
+ clearRoutes();$("route-status").textContent="";$("move").hidden=false;
+ const {anchors,active,vector,reading,matches}=snapshot($("second").value,$("drop").value), known=matches.length===1;
+ const th=["Corner",...active,"Match"].map(t=>{const x=hv("th",t);x.scope="col";return x});$("columns").replaceChildren(...th);
+ $("rows").replaceChildren(...Object.keys(adj).map(k=>{const x=hv("tr",""),r=hv("th",k);r.scope="row";const ok=matches.includes(k);if(ok)x.classList.add("candidate");x.append(r,...vector(k).map(n=>hv("td",n)),hv("td",ok?"Yes":"No"));$("node-"+k).setAttribute("class","signal"+(active.includes(k)?" online":anchors.includes(k)?" offline":"")+(ok&&!$("console").hidden?" candidate":""));return x}));
+ $("move").textContent=known?"Send the rover":"Preview possible routes";
+ $("state").textContent=(active.length?"Rover sees "+active.map((k,i)=>k+" = "+reading[i]).join(", ")+". ":"No distance reading is available. ")+(known?"Location confirmed: "+names[matches[0]]+".":"Possible: "+matches.map(k=>names[k]).join(", ")+".");
+}
+function direction(a,b){const [x,y]=loc[a],[u,v]=loc[b];return v>y?"south":v<y?"north":u>x?"east":"west"}
+function onDelivered(guide){
+ $("route-status").textContent="Delivered. "+guide.join("; ")+".";
+ if(!advanced){$("finish").hidden=false;$("move").hidden=true;$("predict").hidden=true;$("first").hidden=true;$("delivered").tabIndex=-1;$("delivered").focus();}
+}
+function move(){
+ clearRoutes();const {matches}=snapshot($("second").value,$("drop").value), certain=matches.length===1;
+ if(!certain&&!advanced)$("predict").hidden=false;
+ const paths=matches.map(k=>{const trail=route(k,goal);const coords=trail.map(key=>loc[key]);const line=el("polyline",{points:coords.map(p=>p.join(",")).join(" "),class:"path-ink",opacity:certain?1:.78});$("route-lines").append(line);const rover=el("use",{href:"#bot",class:"robot",opacity:certain?1:.48});$("rovers").append(rover);return {k,trail,coords,rover}});
+ const guide=paths.map(({k,trail})=>names[k]+(trail.length===1?" is the destination":": go "+trail.slice(1).map((b,i)=>direction(trail[i],b)).join(", then ")+" to "+names[goal]));
+ $("route-status").textContent=(certain?"Confirmed route. ":"Route previews only; the rover hasn’t chosen a direction. ")+guide.join("; ")+".";
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const position=(p,t)=>{const n=p.coords.length-1;if(n===0){p.rover.setAttribute("transform","translate("+p.coords[0].join(" ")+")");return}const w=t*n,i=Math.min(Math.floor(w),n-1),k=w-i,[x,y]=p.coords[i],[u,v]=p.coords[i+1];p.rover.setAttribute("transform","translate("+(x+(u-x)*k)+" "+(y+(v-y)*k)+")")};
+ paths.forEach(p=>position(p,0));
+ if(reduce){if(certain){paths.forEach(p=>position(p,1));onDelivered(guide)}return}
+ let begin;function frame(now){begin??=now;const t=Math.min(1,(now-begin)/1580);paths.forEach(p=>position(p,t));if(t<1)animation=requestAnimationFrame(frame);else{animation=0;if(!certain)paths.forEach(p=>position(p,0));else onDelivered(guide)}}animation=requestAnimationFrame(frame);
+}
+$("mission").hidden=false;$("distance-detail").hidden=false;
+const guesses=[...document.querySelectorAll("[data-guess]")], landmarks=[...document.querySelectorAll("[data-landmark]")];
+function select(buttons,b){buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)))}
+guesses.forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{
+ select(guesses,b);
+ if(b.dataset.guess!=="BD"){$("guess-feedback").textContent="Not quite. Follow one walkway from the Clock Tower in each direction, then try again.";return}
+ $("guess-feedback").textContent="Correct. The Café and Garden are both one step from the Clock Tower. Preview both routes to see why guessing could send the rover the wrong way.";
+ guesses.forEach(x=>x.disabled=true);
+ if($("console").hidden){$("console").hidden=false;draw();$("move").focus()}
+}});
+landmarks.forEach(b=>b.onclick=()=>{
+ select(landmarks,b);$("second").value=b.dataset.landmark;dropdown();draw();
+ const {vector,matches}=snapshot(b.dataset.landmark,""), split=matches.length===1;
+ $("cafe-vector").textContent="("+vector("B").join(", ")+")";
+ $("garden-vector").textContent="("+vector("D").join(", ")+")";
+ $("compare-grid").classList.toggle("separated",split);
+ $("compare-note").textContent=split?"Different readings. The rover reports (1, 0): it is at the Café. Now you can send it.":"Still tied. Both readings are (1, 1), in Clock Tower–Library order. Try the Café instead.";
+ $("comparison").hidden=false;
+});
+$("challenge").onclick=()=>{advanced=true;$("finish").hidden=true;$("extra").hidden=false;$("extra").open=true;draw();$("second").focus()};
+$("second").onchange=()=>{dropdown();draw()};$("drop").onchange=draw;$("move").onclick=move;
+$("reset").onclick=()=>{advanced=false;$("second").value="";$("drop").value="";for(const id of ["console","predict","comparison","finish","extra"])$(id).hidden=true;$("extra").open=false;$("first").hidden=false;dropdown();draw();$("guess-feedback").textContent="";select(guesses,null);guesses.forEach(x=>x.disabled=false);select(landmarks,null);guesses[0].focus()};
+dropdown();draw();
+</script></body></html>
