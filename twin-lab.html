@@ -1,0 +1,78 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Can AI discover new mathematics? | Math & AI Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#eff5f7;color:#102641;font:17px/1.5 system-ui;margin:auto;max-width:1080px;padding:4vw 18px}a{color:#00665f;font-weight:700}h1{font-size:clamp(34px,5vw,58px);line-height:1.07;letter-spacing:-.04em;margin:22px 0}main{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}section,details{min-width:0;background:white;padding:20px;border-radius:18px;margin:10px 0}section:first-child{background:#081b34;color:#f0faff}svg{display:block;width:100%;max-height:440px}button,select,input{font:inherit;padding:9px;border:1px solid #aabacb;border-radius:9px;background:white;color:#143255;margin:4px 0;max-width:100%;cursor:pointer}button:hover,button.active,.go{background:#6ae8d0;color:#07192d}small{letter-spacing:2px;font-size:12px;font-weight:bold}h2{margin:8px 0}summary{cursor:pointer;font-weight:bold}g{cursor:pointer}g:focus circle{stroke:white;stroke-width:4}#status{color:#ffcb6e}#answer{border-left:4px solid #14aa98;padding-left:12px}#sig{font:16px/1.55 monospace;overflow-wrap:anywhere}@media(max-width:720px){main{display:block}section{padding:14px}}
+</style>
+<a href="/">Math & AI Lab</a>　 /　 Research lab 01
+<h1>Can you break the AI’s rule?</h1>
+<p>A fault can occur at any vertex. Each sensor reports its distance to the fault. Find the fewest sensors that give every vertex a unique address.</p>
+<main><section><small>01　 BUILD A NETWORK</small><br>
+<select id=kind aria-label="Graph type"><option>Six-vertex puzzle</option><option>Stretched star</option><option>Star</option><option>Cycle</option><option>Path</option><option>Random connected</option></select>
+<label id=size hidden>Vertices <select id=num></select></label>
+<button onclick="build()">Reset / generate</button><br>
+<button class=active id=sensor onclick="mode(0)">Place sensors</button> <button id=edge onclick="mode(1)">Edit edges</button>
+<svg viewBox="0 0 360 320" id=graph aria-label="Interactive graph"></svg>
+<div id=status aria-live=polite></div>
+<button onclick="S=[];draw()">Clear sensors</button>
+</section><section><small>02　 MAKE A PREDICTION</small>
+<h2 id=stats></h2><div id=twins></div>
+<p>T is the number of vertices left after setting aside one representative per twin class. β is the minimum number of sensors.</p>
+<label>Your β <select id=guess></select></label> <button class=go onclick="reveal()">Test both rules</button>
+<div id=answer aria-live=polite>AI rule A　β ≤ max(2, T + 1)<br>AI rule B　β ≤ T + 2</div>
+<h3>Live distance signatures</h3><div id=sig></div></section></main>
+<details><summary>Challenges, hints and proof</summary><p>1. On the six-vertex puzzle select 1 and 4. Why do 2 and 3 collide? Try 0, 1 and 2. Swapping twins preserves distances to every outside vertex. At most one member of each twin class can go unmonitored.</p>
+<p>2. Try a stretched star. With k arms and fewer than k−1 sensors, two empty arms have indistinguishable inner vertices. Mark all but one tip. Marked tips have unique zero positions and their neighbours have a single 1 among 3s. The hub, unmarked inner vertex and unmarked leaf have constant readings 2, 3 and 4. So β = k−1 while T = 0.</p>
+<p>3. Join tips 2 and 4. Check whether every route from those arms still goes through the centre. A broken proof does not imply a false conclusion.</p></details>
+<details><summary>Experiment record and teacher notes</summary><p>Give pairs three minutes to predict, then ask for one collision and one resolving set. A working set gives an upper bound. Excluding all smaller sets gives a lower bound.</p><p>ChatGPT suggested rule A after 30 connected atlas graphs of orders 2–5. Nine of 112 six-vertex graphs refuted it. After revision, 131 of 853 seven-vertex graphs refuted B. The rules are fixed here. The browser uses breadth-first search and exhaustive subsets, without live AI. The tree result is a rediscovery. See the <a href="https://arxiv.org/abs/2505.11193">tree formula discussion</a>.</p></details>
+<p><a href="Discovery.ipynb" download>Download Python notebook ↓</a>　 ·　 Dr Hira Benish　 /　 Mathematics Behind AI</p>
+<script>
+const $=id=>document.getElementById(id),range=n=>Array.from({length:n},(_,i)=>i)
+let n,E,S,P,edit=0,pick=-1,R
+function solve(n,E){
+ let V=range(n),D=V.map(i=>V.map(j=>i===j?0:Infinity)),A=V.map(()=>[])
+ for(let [i,j] of E){A[i].push(j);A[j].push(i)}
+ for(let i of V){let Q=[i];for(let u of Q)for(let v of A[u])if(!isFinite(D[i][v])){D[i][v]=D[i][u]+1;Q.push(v)}}
+ if(D[0].includes(Infinity))return null
+ let C=[]
+ for(let i of V){let c=C.find(([j])=>V.every(k=>k===i||k===j||A[i].includes(k)===A[j].includes(k)));if(c)c.push(i);else C.push([i])}
+ let codes=s=>D.map(row=>s.map(j=>row[j]).join(', '))
+ function search(k,start,s){if(!k)return new Set(codes(s)).size===n?s:null
+ for(let j=start;j<=n-k;j++){let r=search(k-1,j+1,[...s,j]);if(r)return r}}
+ for(let k=1;k<n;k++){let B=search(k,0,[]);if(B)return {B,T:n-C.length,C,codes}}
+}
+function opts(a,b){return range(b-a+1).map(i=>'<option>'+(a+i)+'</option>').join('')}
+$('kind').onchange=()=>{let j=$('kind').selectedIndex;$('size').hidden=!j;$('num').innerHTML=j===1?'<option>7</option><option>9</option><option>11</option>':opts(3,11);$('num').value=j===1?9:6;build()}
+$('num').onchange=build
+function build(){
+ let j=$('kind').selectedIndex;n=j?+$('num').value:6;E=[];S=[];P=[]
+ if(!j){E=[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[2,3],[3,5]];P=[[105,160],[180,60],[180,260],[255,160],[28,160],[332,160]]}
+ else for(let i=0;i<n;i++){
+ let a=2*Math.PI*(j===1?Math.floor((i-1)/2)*2/(n-1):j===2?(i-1)/(n-1):i/n)-.79,r=j<=2&&!i?0:j===1&&i%2?68:135
+ P.push([180+r*Math.cos(a),160+r*Math.sin(a)])
+ if(i)E.push([j===1?(i%2?0:i-1):j===2?0:j===5?Math.floor(Math.random()*i):i-1,i])}
+ if(j===3)E.push([0,n-1])
+ if(j===5)for(let i=0;i<n;i++)for(let k=0;k<i;k++)if(Math.random()<.22&&!E.some(([a,b])=>a===k&&b===i))E.push([k,i])
+ $('guess').innerHTML=opts(1,n-1);mode(0);reset()
+}
+function reset(){R=solve(n,E);$('answer').innerHTML='AI rule A　β ≤ max(2, T + 1)<br>AI rule B　β ≤ T + 2';draw()}
+function mode(m){edit=m;pick=-1;$('edge').className=m?'active':'';$('sensor').className=m?'':'active';if(R)draw()}
+function tap(i){
+ if(!edit){S=S.includes(i)?S.filter(j=>j!==i):[...S,i];draw();return}
+ if(pick<0){pick=i;draw();return}
+ let j=pick;pick=-1;if(j===i)return draw()
+ let k=E.findIndex(e=>e.includes(i)&&e.includes(j));if(k<0)E.push([j,i]);else E.splice(k,1)
+ reset()
+}
+function draw(){
+ $('graph').innerHTML=E.map(([i,j])=>`<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}" stroke="#7493b4" stroke-width="2"/>`).join('')+P.map(([x,y],i)=>`<g role="button" tabindex="0" aria-label="Vertex ${i}" onclick="tap(${i})" onkeydown="if(event.key==='Enter')tap(${i})"><circle cx="${x}" cy="${y}" r="21" fill="${pick===i?'#ff917e':S.includes(i)?'#ffcf64':'#72e5d3'}"/><text x="${x}" y="${y+6}" text-anchor="middle">${i}</text></g>`).join('')
+ $('stats').textContent=n+' vertices · '+E.length+' edges'
+ $('twins').textContent=R?'T = '+R.T+' · Twin groups: '+(R.C.filter(c=>c.length>1).map(c=>'('+c+')').join(' ')||'none'):'Disconnected. Join components to continue.'
+ $('status').textContent=edit?(pick<0?'Tap two vertices to add or remove an edge.':'Choose another vertex to pair with '+pick):'Tap vertices to toggle gold sensors.'
+ $('sig').innerHTML=''
+ if(!R||!S.length)return
+ let c=R.codes(S),i=c.findIndex((v,j)=>c.indexOf(v)<j)
+ $('sig').innerHTML='Sensor order: '+S+'<br><b>'+(i<0?'Resolved!':'Collision: '+c.indexOf(c[i])+' and '+i)+'</b><br>'+c.map((v,j)=>j+' → ('+v+')').join('<br>')
+}
+function reveal(){if(!R)return;let b=R.B.length,t=R.T,f=a=>a+(b>a?' ✗ refuted':' ✓ holds here')
+ $('answer').innerHTML=(b===+$('guess').value?'Correct! ':'Your guess: '+$('guess').value+'. ')+'β = '+b+'<br>A: β ≤ '+f(Math.max(2,t+1))+'<br>B: β ≤ '+f(t+2)+'<br><button onclick="if(R){S=R.B.slice();mode(0)}">Show minimum set</button>'}
+build()
+</script></html>
