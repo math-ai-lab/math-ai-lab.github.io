@@ -10,11 +10,25 @@
   ],
   "blogs": [
     {
+      "title": "Which Way Should the Robot Turn?",
+      "summary": "The rover’s camera goes offline. Preview two routes and choose which landmark can tell the robot where it is.",
+      "url": "blogs/which-way-should-the-robot-turn.html",
+      "date": "2026-12-17",
+      "thumbnail": "assets/blogs/rover-campus-cover.jpg"
+    },
+    {
       "title": "The Forecast Blind Spot: What Does 90% Coverage Hide?",
       "summary": "Compare three uncertainty rules as a time series changes, and measure what they miss as well as how wide they get.",
       "url": "blogs/conformal-forecast-coverage.html",
       "date": "2026-12-14",
       "thumbnail": "assets/blogs/conformal-forecast-coverage.svg"
+    },
+    {
+      "title": "The Missing Edge: When Can a GNN Still Tell Two Graphs Apart?",
+      "summary": "Compare the separation between clean graph representations with how far edge noise can move them.",
+      "url": "blogs/gnn-robust-expressivity.html",
+      "date": "2026-12-14",
+      "thumbnail": "assets/blogs/gnn-robust-expressivity.svg"
     },
     {
       "title": "It Sounds Like Your Sister. Is It Really Her?",

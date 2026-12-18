@@ -39,6 +39,13 @@
       }
       next.append(card);
     }
+    // A stale catalog must not remove newly published static article cards.
+    if(mode==='blogs'){
+      const urls=new Set(cards.map(v=>safe(v.url)));
+      for(const link of rail.querySelectorAll('a.feed-card')){
+        if(!urls.has(link.href)){urls.add(link.href);next.append(link)}
+      }
+    }
     rail.replaceChildren(next);
   }
   render();
