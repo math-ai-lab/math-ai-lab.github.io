@@ -1,5 +1,7 @@
 # Math & AI Lab — technical maintenance
 
+Follow the [Website Maintenance and Publishing Policy](website-maintenance-and-publishing-policy.md) for all releases.
+
 ## Local quality checks
 
 Run `python3 scripts/check_site.py` from the repository root before publishing. This uses only the Python standard library. It checks sitemap entries, their local HTML files and canonical URLs, duplicate sitemap URLs, and course mini-lab destination anchors. It does not run JavaScript or measure accessibility or loading performance.
