@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can One Van Carry the Pickup? · Python for Beginners | Math &amp; AI Lab</title><meta name="description" content="Read a CSV pickup manifest, flag uncertain parcel counts, and decide which loads fit.">
+<link rel="canonical" href="https://mathailab.pk/courses/python-for-beginners/lessons/lesson-06-pickup-manifest.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Math &amp; AI Lab"><meta property="og:title" content="Can One Van Carry the Pickup? · Python for Beginners | Math &amp; AI Lab"><meta property="og:description" content="Read a CSV pickup manifest, flag uncertain parcel counts, and decide which loads fit."><meta property="og:url" content="https://mathailab.pk/courses/python-for-beginners/lessons/lesson-06-pickup-manifest.html"><meta property="og:image" content="https://mathailab.pk/assets/share-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mathailab.pk/assets/share-preview.png">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/menu.css?v=restore-18"><link rel="stylesheet" href="/footer.css?v=shared-1"><link rel="stylesheet" href="/courses/python-for-beginners/python.css"><script defer src="/menu.js?v=restore-18"></script>
+<style>
+@media (max-width: 640px) {
+  .py-panel pre { box-sizing: border-box; max-width: 100%; padding: .75rem; }
+  .py-panel pre, .py-panel pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a><button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button><nav id="primary-nav" aria-label="Primary"><a href="/">Home</a><a href="/about.html">About</a><a href="/courses.html" aria-current="page">Learning</a><a href="/artifacts.html">Interactive Labs</a><a href="/youtube.html">Video Library</a><a href="/research.html">Research</a><a href="/blogs.html">Blogs</a><a href="/collaborations.html">Collaborations</a><a href="/contact.html">Contact</a></nav></header>
+<main id="main" class="py-page">
+<nav class="py-breadcrumb" aria-label="Breadcrumb"><a href="/courses.html">Courses &amp; Learning</a> / <a href="../index.html">Python for Beginners</a> / <span aria-current="page">Lesson 6</span></nav>
+<section class="py-hero"><p class="py-kicker">Lesson 06 · About 25 min · CSV files</p><h1>Can One Van Carry the Pickup?</h1><p>Read a CSV pickup manifest, flag uncertain parcel counts, and decide which loads fit.</p><div class="py-actions"><a class="py-btn" href="#case-study">Try the case study</a><a class="py-btn py-outline" href="../workbooks/lesson-06-pickup-manifest-colab.ipynb" download>Download Google Colab workbook</a></div></section>
+<section class="py-panel" id="try"><h2>Predict: How many fields?</h2>
+<pre><code>stop,parcels
+Library,4
+&quot;Studio, East Wing&quot;,7
+Café,6
+Workshop,
+Reception,0
+Annex,three</code></pre>
+<p>Look at the Studio row. Does it have two fields or three? A comma inside quotes belongs to the stop name. The row has <strong>two</strong> fields, so splitting the line at every comma would give the wrong result.</p></section>
+<section class="py-panel" id="step-2"><h2>Read one row</h2>
+<pre><code>import csv
+from io import StringIO
+
+sample = 'stop,parcels\n"Studio, East Wing",7\n'
+for row in csv.DictReader(StringIO(sample)):
+    print(row["stop"], row["parcels"])</code></pre>
+<p><code>StringIO</code> lets you use the sample text like an open file. <code>csv.DictReader</code> takes the column names from the header and turns each row into a dictionary. In this row, <code>row[&quot;parcels&quot;]</code> is the string <code>&quot;7&quot;</code>. Use <code>int()</code> on a valid count before adding it.</p></section>
+<section class="py-panel" id="case-study"><h2>Case study: Build the pickup plan</h2>
+<ul><li>Read each row. For this manifest, only positive whole-number counts are valid. Put the stop name on a review list if its count is blank, zero or not a whole-number count. Use <code>isdecimal()</code> before converting; use <code>continue</code> to skip the invalid row.</li><li>Add the valid counts. Use <code>max(0, total - capacity)</code> to find how many confirmed parcels will not fit. Report the count and the review list separately.</li><li>Check the result, then change the van capacity to 17. Next, restore capacity 15 and change Workshop’s count to 3. Predict both results before running the workbook.</li></ul></section>
+<section class="py-panel" id="step-4"><h2>Check your dispatch decision</h2>
+<details class="py-check"><summary>Reveal expected results</summary><ul><li><strong>15 spaces:</strong> 17 confirmed parcels, 2 won’t fit. Verify Workshop, Reception and Annex.</li><li><strong>17 spaces:</strong> the 17 confirmed parcels fit exactly, but the three unverified stops might change the plan.</li><li><strong>15 spaces, with Workshop now confirming 3:</strong> 20 confirmed parcels, 5 won’t fit. Reception and Annex still need review.</li></ul>
+<p>A blank is not a zero. The 17 is what the courier can confirm, not the final total.</p></details></section>
+<section class="py-panel" id="case-study-extension"><h2>Dispatch update: There’s a backup vehicle</h2><p>Workshop confirms 3 parcels after the dispatcher has booked the 15-parcel van. A volunteer can take 4 more. Before coding, decide whether both vehicles cover the confirmed load. Then update the CSV and run your function with a combined capacity of 19.</p><details class="py-check"><summary>Check your updated plan</summary><p>20 confirmed parcels, 1 still needs transport, and Reception and Annex still need verification.</p></details></section>
+<section class="py-panel"><h2>Continue learning</h2><p>Download the workbook above, then upload it in <a href="https://colab.research.google.com/">Google Colab</a>. No installation needed.</p><p><a href="lesson-05-cafe-preorder-tally.html">Previous lesson</a> · <a href="../index.html#lessons">All lessons</a> · <a href="lesson-07-bike-repair-queue.html">Next lesson</a></p></section>
+</main>
+<footer class="lab-colophon" id="contact">
+  <div class="colophon-inner">
+    <section class="colophon-invite" aria-labelledby="collab-invitation">
+      <h2 id="collab-invitation">Work with the lab</h2>
+      <p>Bring a mathematical question, a dataset, or an idea for a learning tool.</p>
+      <a class="colophon-action" href="https://mathailab.pk/collaborations.html">Explore collaborations</a>
+    </section>
+    <div class="colophon-directory">
+      <div><a class="colophon-brand" href="https://mathailab.pk/"><svg aria-hidden="true" focusable="false" width="32" height="34" viewBox="0 0 32 34" style="vertical-align:middle;margin-right:3px"><path fill="#27b8be" d="M16 1 30 9 16 17 2 9Z"/><path fill="#235dc0" d="M2 9 16 17V33L2 25Z"/><path fill="#6951c8" d="M16 17 30 9V25L16 33Z"/></svg> Math &amp; AI Lab</a>
+        <p>Independent Research &amp; Innovation Initiative</p>
+        <a href="https://drhirabenish.github.io/">Dr. Hira Benish · Founder’s academic profile</a></div>
+      <nav aria-label="Footer resources"><h3>Resources</h3><a href="https://mathailab.pk/artifacts.html">Interactive Labs</a><a href="https://mathailab.pk/courses.html">Courses &amp; Learning</a><a href="https://mathailab.pk/youtube.html">Video lessons</a><a href="https://mathailab.pk/blogs.html">Blogs</a><a href="/research.html#publications">Publications</a></nav>
+      <nav aria-label="Footer connections"><h3>Connect</h3><a href="https://mathailab.pk/contact.html">Contact the lab</a><a href="https://www.linkedin.com/company/maths-ai-lab/">LinkedIn</a><a href="https://www.youtube.com/@DrHiraBenish">YouTube channel</a><a href="https://github.com/math-ai-lab">GitHub organization</a></nav>
+    </div>
+  </div>
+</footer></body></html>
