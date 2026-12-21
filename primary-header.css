@@ -1,0 +1,65 @@
+/* Shared homepage header for pages using a specialist stylesheet. */
+header.lab-primary-header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 21px clamp(18px, 5vw, 76px);
+  background: #faf9f3;
+  color: #152d2b;
+  border-bottom: 1px solid #cbd0c4;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+header.lab-primary-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: inherit;
+  font: bold 24px Georgia, serif;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+header.lab-primary-header .brand svg { width: 32px; height: 34px; flex: none; }
+header.lab-primary-header #primary-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1vw, 16px);
+  margin: 0;
+}
+header.lab-primary-header #primary-nav a {
+  box-sizing: border-box;
+  color: #152d2b;
+  font-family: inherit;
+  font-weight: 400;
+  text-decoration: none;
+}
+header.lab-primary-header #primary-nav a:hover,
+header.lab-primary-header #primary-nav a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+header.lab-primary-header .menu-toggle {
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+header.lab-primary-header :focus-visible { outline: 3px solid #d68418; outline-offset: 3px; }
+.lab-local-return { margin-block: 12px 0; }
+@media (max-width: 1190px) {
+  header.lab-primary-header.menu-enhanced .menu-toggle[aria-expanded="false"] + nav { display: none; }
+  header.lab-primary-header.menu-enhanced .menu-toggle[aria-expanded="true"] + nav {
+    display: flex;
+    box-sizing: border-box;
+    gap: 0;
+  }
+  header.lab-primary-header:not(.menu-enhanced) #primary-nav { width: 100%; gap: 4px 12px; }
+}
+@media (max-width: 360px) {
+  header.lab-primary-header { gap: 8px; padding-inline: 14px; }
+  header.lab-primary-header .brand { font-size: 21px; }
+}
