@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mathailab.pk/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://mathailab.pk/about.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://mathailab.pk/artifacts.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mathailab.pk/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mathailab.pk/about.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mathailab.pk/artifacts.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://mathailab.pk/locate-the-fault.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mathailab.pk/mathematical-workbench.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://mathailab.pk/math-mini-labs.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mathailab.pk/research.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mathailab.pk/math-mini-labs.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mathailab.pk/research.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://mathailab.pk/collaborations.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/courses.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/contact.html</loc><lastmod>2026-12-16</lastmod></url>
@@ -109,19 +109,21 @@
   <url><loc>https://mathailab.pk/courses/python-for-beginners/lessons/lesson-04-workshop-signups.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mathailab.pk/courses/python-for-beginners/lessons/lesson-05-cafe-preorder-tally.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mathailab.pk/courses/python-for-beginners/lessons/lesson-06-pickup-manifest.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://mathailab.pk/courses/python-for-beginners/lessons/lesson-07-bike-repair-queue.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mathailab.pk/courses/python-for-beginners/lessons/lesson-07-bike-repair-queue.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://mathailab.pk/research-mini-labs/forecast-coverage.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/research-mini-labs/pattern-or-proof.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/research-mini-labs/missing-edge.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://mathailab.pk/blogs/gnn-robust-expressivity.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://mathailab.pk/blogs/conformal-forecast-coverage.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://mathailab.pk/blogs/gnn-robust-expressivity.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mathailab.pk/blogs/conformal-forecast-coverage.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://mathailab.pk/people/hira-benish.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/people/muhammad-asad-iqbal.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/people/abdul-salam.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/people/samer-parveen.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/people/ghulam-murtaza.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mathailab.pk/people/shumaila-asghar.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://mathailab.pk/blogs/which-way-should-the-robot-turn.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://mathailab.pk/proof-audit.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/lectures/counting-studio/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mathailab.pk/blogs/which-way-should-the-robot-turn.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mathailab.pk/proof-audit.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/lectures/counting-studio/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mathailab.pk/twin-lab.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mathailab.pk/editorial-policy.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

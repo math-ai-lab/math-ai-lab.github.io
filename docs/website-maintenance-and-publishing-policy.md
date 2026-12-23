@@ -37,6 +37,11 @@ The approved main menu follows this order on desktop and mobile.
 - **Moves and removals.** Check the previous sitemap, catalogues and inbound links. Retain working old URLs and anchors, or provide compatible redirects for approved moves. Update the sitemap and canonical metadata for affected pages.
 - **Privacy.** Keep credentials, private pilot materials, student records and personal submissions out of the public repository.
 
+### Editorial and AI-use checks
+
+- Follow the [public editorial and AI-use standards](https://mathailab.pk/editorial-policy.html). Credit confirmed contributors, describe substantial AI assistance where relevant, distinguish demonstrations and hypotheses from established results, and provide reproducible materials or source links where practical.
+- Keep both lab-library navigation rows below their hero banners. Preserve every existing card and deep link. Update both the published pages and the corresponding content fragments when editing the lab catalogues.
+
 ## 4. Verify before publishing
 
 Run these commands from the repository root. For documentation-only updates, check Markdown links and confirm the diff contains only intended documentation changes.

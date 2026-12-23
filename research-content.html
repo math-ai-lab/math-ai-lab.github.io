@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="lab-grid.css?v=research-contours">
 <link rel="stylesheet" href="research-hub.css?v=paper-reviews-3">
 <article class="research-notes hub"><section class="rh-head"><small>Math &amp; AI Lab · Independent research</small><h1>Research</h1><p>Can a few distances identify every station in a network? Explore how graph theory helps us test mathematical reasoning in AI.</p>
-<div class="rh-links"><a href="#paper-reviews">Paper Reviews</a><a href="#investigation">Projects</a><a href="#publications">Publications</a><a href="landmark-data.html">Data &amp; code</a><a href="#participate">Participate</a></div></section>
+<div class="rh-links"><a href="#paper-reviews">Paper Reviews</a><a href="#research-tools">Research Tools</a><a href="#project-status">Projects</a><a href="#publications">Publications</a><a href="landmark-data.html">Data &amp; code</a><a href="#participate">Participate</a></div></section>
 <div class="rh-grid">
 <div><small>Graph theory</small><h3>Distance and symmetry</h3><p>Which vertices look identical to a sensor?</p><a href="landmark-data.html#explore">Test a placement →</a></div>
 <div><small>AI reasoning</small><h3>Proof and evidence</h3><p>Can a language model find a counterexample?</p><a href="graph-reasoning.html">Read the study plan →</a></div>
@@ -19,6 +19,44 @@
     <a class="rh-button" href="blogs/gnn-robust-expressivity.html" aria-label="Read The Missing Edge paper review">Read the review →</a></div>
   </div>
 </section>
+<section id="research-tools" aria-labelledby="research-tools-heading">
+  <small>Research resources · 16 December 2026</small>
+  <h2 id="research-tools-heading">Tools for computational research</h2>
+  <div class="rh-record" id="google-or-tools">
+    <small>Open source · Optimization · Python</small>
+    <h3>Google OR-Tools: Turn mathematical models into solutions</h3>
+    <p>Google OR-Tools is a free, open-source optimization suite for problems in integer and linear programming, constraint programming, routing and scheduling. It helps students and researchers test mathematical models, compare solutions and explore real-world decisions.</p>
+    <p><strong>Graph theory application:</strong> Find a minimum resolving set by selecting the fewest landmarks such that every pair of distinct vertices has different distances to at least one selected landmark.</p>
+    <details>
+      <summary>Try a small research example · Metric dimension of C₆</summary>
+      <p>For each vertex s, let x<sub>s</sub> be 1 if it is selected and 0 otherwise. Minimize the sum of these variables. For every pair u, v, require the sum over vertices s with d(u,s) ≠ d(v,s) to be at least 1. Raising the requirement to 2 models tolerance of one landmark failure. Alternatively, relaxing the original binary variables to the interval [0,1] yields fractional metric dimension; use a linear programming solver for this relaxation.</p>
+      <p>In Google Colab, install the package in a notebook cell with <code>%pip install ortools</code>. Then run:</p>
+      <pre style="overflow-x:auto;max-width:100%;font-size:.88rem;line-height:1.6"><code>from ortools.sat.python import cp_model
+from itertools import combinations
+
+V = range(6)
+def d(u, v):
+    return min(abs(u-v), 6-abs(u-v))
+
+model = cp_model.CpModel()
+x = [model.new_bool_var(f"x{s}") for s in V]
+for u, v in combinations(V, 2):
+    model.add(sum(x[s] for s in V
+                  if d(u,s) != d(v,s)) &gt;= 1)
+model.minimize(sum(x))
+
+solver = cp_model.CpSolver()
+if solver.solve(model) == cp_model.OPTIMAL:
+    print([s for s in V if solver.value(x[s])])
+    print("Metric dimension:", int(solver.objective_value))</code></pre>
+      <p><strong>Expected result:</strong> An optimal set of two non-antipodal vertices and metric dimension 2. Change the lower bound to 2 to investigate fault tolerance. This is an illustrative computational exercise, not a new research finding.</p>
+    </details>
+    <p><strong>Other applications:</strong> Timetabling, resource allocation, vehicle routing and network design.</p>
+    <div class="rh-links"><a href="https://developers.google.com/optimization">Explore official OR-Tools documentation ↗</a><a href="https://github.com/google/or-tools">Source code and examples ↗</a><a href="https://colab.research.google.com/">Try in Google Colab ↗</a></div>
+    <p><small>Source: Google for Developers · Independent educational resource from Math &amp; AI Lab</small></p>
+  </div>
+</section>
+<section id="project-status" aria-labelledby="project-status-title"><small>Research transparency · updated 16 December 2026</small><h2 id="project-status-title">Research projects and evidence</h2><p>Follow the question, method and evidence for each project. Planned studies are not reported as completed findings.</p><div class="rh-grid"><div><small>Computational experiment</small><h3>Can you break the AI’s rule?</h3><p>Test two proposed metric-dimension bounds using editable graphs and exact distance signatures. A reproducible exploration, not a claim of a new theorem.</p><a href="twin-lab.html">Open Twin Lab and notebook →</a></div><div><small>Interactive investigation</small><h3>The proof audit</h3><p>Compare counterexamples, induction and formal proof-checking logs.</p><a href="proof-audit.html">Explore proof audit →</a></div><div><small>Planned evaluation</small><h3>Local vs. global LLM reasoning</h3><p>Compare direct answers with counterexample prompts on graph questions and renamed vertices. Results are not yet reported here.</p><a href="graph-reasoning.html">Study design and protocol →</a></div><div><small>Proposed investigation</small><h3>Landmark distances in graph learning</h3><p>Compare distance signatures on graph families; identify indistinguishable cases. The examples are exploratory, not evidence of model performance.</p><a href="landmark-data.html">Explore data and code →</a></div><div><small>Research review</small><h3>The Missing Edge</h3><p>External preprint review with an independent illustrative experiment, not a reproduction.</p><a href="blogs/gnn-robust-expressivity.html">Review and experiment →</a></div><div><small>Applied case study</small><h3>Lahore air quality prediction</h3><p>Explore the data, forecasting method and reported limitations in the linked case study.</p><a href="https://drhirabenish.github.io/projects/pakistan-air-quality-intelligence/">Case study →</a></div></div><details><summary>Reproducibility checklist for new studies</summary><ul><li>Define the question, graph family or dataset and comparison baseline.</li><li>Record data provenance, exact parameters, software versions and random seeds.</li><li>Publish code and evaluation metrics where permitted.</li><li>Separate observed results, limitations and future work from hypotheses.</li></ul></details></section>
 <section id="investigation">
     <small>Ongoing investigation</small>
     <h2>When does a language model mistake local evidence for a global proof?</h2>

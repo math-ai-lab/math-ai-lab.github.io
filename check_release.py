@@ -15,7 +15,7 @@ def read(path):
     if live:
         with urlopen(base + path, timeout=20) as response:
             return response.read().decode()
-    return (Path(__file__).parent / (path or "index.html")).read_text()
+    return (Path(__file__).parent / (path + "index.html" if path.endswith("/") or not path else path)).read_text()
 
 def require(condition, message):
     if not condition:
@@ -39,4 +39,14 @@ for url in urls:
     require(f'href="{url}"' in archive and '<h1' in read(url), "Missing article or archive link " + url)
 locations = ElementTree.fromstring(read("sitemap.xml")).findall(".//{*}loc")
 require(any(item.text == base for item in locations), "Homepage missing from sitemap")
+for path, hero in [('artifacts.html','class="gallery-hero"'), ('math-mini-labs.html','class="mast"')]:
+    page = read(path)
+    navs = re.findall(r'<nav class="lab-library-tabs lab-start-links"[^>]*>(.*?)</nav>', page, re.S)
+    require(len(navs) == 1 and page.index(hero) < page.index('class="lab-library-tabs lab-start-links"'), "Lab navigation must follow banner: " + path)
+    require(navs[0].count('<a ') == 5 and navs[0].count('aria-current="page"') == 1, "Lab navigation links or active tab missing: " + path)
+require('href="twin-lab.html"' in read("artifacts.html") and 'href="twin-lab.html"' in read("research.html"), "Twin Lab discovery links missing")
+require('name="description"' in read("courses/discrete-mathematics-for-ai/lectures/counting-studio/") and '<h1>Counting, permutations' in read("courses/discrete-mathematics-for-ai/lectures/counting-studio/"), "Counting Studio fallback content missing")
+for slug in ('twin-lab.html', 'editorial-policy.html'):
+    require(any(item.text == base + slug for item in locations), "Sitemap missing " + slug)
+    require('rel="canonical" href="' + base + slug + '"' in read(slug), "Canonical missing for " + slug)
 print(f"Release checks passed for {'live site' if live else 'built files'} ({len(locations)} sitemap URLs).")
