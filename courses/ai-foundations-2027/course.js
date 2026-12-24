@@ -11,7 +11,7 @@ function update(){
  const t=q('#af-progress-text'); if(t)t.textContent=completed.size+' of 7 modules complete';
  qa('[data-done]').forEach(el=>{el.textContent=completed.has(el.dataset.done)?'✓ Complete':''});
  const mark=q('[data-mark]');if(mark){const done=completed.has(mark.dataset.mark);mark.textContent=done?'✓ Completed — undo':'Mark this module complete';mark.setAttribute('aria-pressed',String(done));}
- const cont=q('#af-continue'); if(cont){let next=ids.find(x=>!completed.has(x));cont.href='lessons/'+(next||ids[0])+'.html'; cont.textContent=next?'Continue learning →':'Review the course →'}
+ const cont=q('#af-continue'); if(cont){let next=ids.find(x=>!completed.has(x));cont.href='lessons/'+(next||ids[0])+'.html'; cont.textContent=next?(completed.size?'Continue learning →':'Start learning →'):'Review the course →'}
  const note=q('#af-save-note');if(note&&!available)note.textContent='Progress is available for this page only because browser storage is unavailable.';
 }
 function save(){try{localStorage.setItem(STORAGE,JSON.stringify([...completed]));available=true;}catch{available=false}update()}
@@ -40,7 +40,11 @@ function vectors(){
  let lines=items.map(([name,a,b],i)=>'<line x1="'+originX+'" y1="'+originY+'" x2="'+(originX+a*scale)+'" y2="'+(originY-b*scale)+'" stroke="'+['#4986b3','#9d6db4','#e09138'][i]+'" stroke-width="3" stroke-linecap="round"/><text x="'+(originX+a*scale+5)+'" y="'+(originY-b*scale-4)+'">'+name.slice(-1)+'</text>').join('');
  lines+='<line x1="'+originX+'" y1="'+originY+'" x2="'+(originX+x*scale)+'" y2="'+(originY-y*scale)+'" stroke="#00766b" stroke-width="5" stroke-dasharray="6 3"/><circle cx="'+(originX+x*scale)+'" cy="'+(originY-y*scale)+'" r="5" fill="#00766b"/><text x="240" y="36" fill="#00766b">Dashed = query</text>';
  html(svg('<path d="M70 12V195H440" stroke="#a4c5cf" stroke-width="1.5" fill="none"/><text x="12" y="27">Maths</text><text x="350" y="216">Coding</text>'+lines,'Vector directions from a common origin')+bars(scores.map(([n,s])=>[n,s||0,s===null?'Undefined':s.toFixed(2)]),1));
- result.textContent=Math.hypot(x,y)?'Top match: '+scores.slice().sort((a,b)=>b[1]-a[1])[0][0]+' · scores '+scores.map(([n,s])=>s.toFixed(2)).join(', '):'Zero query: cosine similarity is undefined. Ask for preferences.';return result.textContent;
+ if(Math.hypot(x,y)){
+  let max=Math.max(...scores.map(x=>x[1])),ties=scores.filter(x=>Math.abs(x[1]-max)<1e-12).map(x=>x[0]);
+  result.textContent=(ties.length>1?'Joint top matches: ':'Top match: ')+ties.join(' & ')+' · scores '+scores.map(([n,s])=>s.toFixed(2)).join(', ');
+ }else result.textContent='Zero query: cosine similarity is undefined. Ask for preferences.';
+ return result.textContent;
 }
 function bayes(){
  const p=Number(initial('#af-prior').value)/100; q('#af-prior-value',lab).textContent=percent(p);let tp=100*.8*p,fp=100*.1*(1-p),fn=100*.2*p,tn=100*.9*(1-p);
@@ -55,15 +59,24 @@ function gradient(){
  result.textContent='w after 1 step: '+fmt(weights[1],4)+' · w after 10: '+fmt(w,4)+' · final loss: '+fmt(loss[10],4)+' (initial 9)';return result.textContent;
 }
 function graph(){
- let close=initial('#af-close').checked,close2=initial('#af-close2').checked;
+ let close=initial('#af-close').checked,close2=initial('#af-close2').checked,close3=initial('#af-close3').checked,addE=initial('#af-open-e').checked;
  let edges=[['A','B',2],['B','C',1],['C','D',2],['A','D',9],['B','D',6]];
- const availableEdges=edges.filter(([a,b])=>!(close&&a==='B'&&b==='C')&&!(close2&&a==='A'&&b==='B'));
- let paths=[], walk=(at,p,c)=>{if(at==='D'){paths.push([p,c]);return;}availableEdges.forEach(([a,b,w])=>{let next=a===at?b:b===at?a:null;if(next&&!p.includes(next))walk(next,[...p,next],c+w)})};walk('A',['A'],0);
- let best=paths.sort((a,b)=>a[1]-b[1])[0],coords={A:[58,160],B:[150,48],C:[306,48],D:[402,160]};
+ if(addE)edges.push(['A','E',1],['E','D',1]);
+ const availableEdges=edges.filter(([a,b])=>!(close&&a==='B'&&b==='C')&&!(close2&&a==='A'&&b==='B')&&!(close3&&a==='A'&&b==='D'));
+ // Dijkstra on this small graph. Pop the least-cost candidate; mark a vertex settled.
+ const queue=[{at:'A',p:['A'],cost:0}],seen=new Set(),trace=[];let best=null;
+ while(queue.length){
+  queue.sort((a,b)=>a.cost-b.cost);const cur=queue.shift();
+  if(seen.has(cur.at))continue;
+  seen.add(cur.at);trace.push(cur.at+' ('+cur.cost+')');
+  if(cur.at==='D'){best=[cur.p,cur.cost];break;}
+  for(const [a,b,w] of availableEdges){const next=a===cur.at?b:b===cur.at?a:null;if(next&&!seen.has(next))queue.push({at:next,p:[...cur.p,next],cost:cur.cost+w})}
+ }
+ let coords={A:[58,138],B:[140,35],C:[320,35],D:[402,138]};if(addE)coords.E=[230,205];
  const isPath=(a,b)=>best&&best[0].some((v,i)=>i>0&&((v===a&&best[0][i-1]===b)||(v===b&&best[0][i-1]===a)));
  let g=edges.map(([a,b,w])=>{let [x,y]=coords[a],[xx,yy]=coords[b],open=availableEdges.some(e=>e[0]===a&&e[1]===b);return '<line x1="'+x+'" y1="'+y+'" x2="'+xx+'" y2="'+yy+'" stroke="'+(open?isPath(a,b)?'#087b6c':'#7d9cb0':'#cc7858')+'" stroke-width="'+(isPath(a,b)?6:3)+'" '+(!open?'stroke-dasharray="6 5"':'')+'/><text x="'+((x+xx)/2)+'" y="'+((y+yy)/2-6)+'" text-anchor="middle" style="paint-order:stroke;stroke:white;stroke-width:4px">'+w+(!open?' ✕':'')+'</text>'}).join('');
- g+=Object.entries(coords).map(([k,[x,y]])=>'<circle cx="'+x+'" cy="'+y+'" r="19" fill="#163c54"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="fill:white;font-weight:700">'+k+'</text>').join('');
- html(svg(g,'Campus graph, thick teal edges show shortest available path'));
+ g+=Object.entries(coords).map(([k,[x,y]])=>'<circle cx="'+x+'" cy="'+y+'" r="17" fill="#163c54"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="fill:white;font-weight:700">'+k+'</text>').join('');
+ html(svg(g,'Campus graph, thick teal edges show shortest available path')+'<p class="af-mini">Dijkstra settled in increasing cost: '+trace.join(' → ')+'</p>');
  result.textContent=best?'Fastest surviving route: '+best[0].join(' → ')+' · '+best[1]+' min':'No route';return result.textContent;
 }
 function ml(){
@@ -73,13 +86,21 @@ function ml(){
  result.textContent='k = '+k+' · '+Math.round(d.accuracy*30)+' of 30 validation examples correct. Test labels stay hidden here.';return result.textContent;
 }
 function retrieval(){
- const query=initial('#af-query').value, docs={A:'Registration deadline: 15 January.',B:'Python workshop uses Google Colab.',C:'Tutorial venue: Room 12.'};
+ const query=initial('#af-custom-query').value.trim()||initial('#af-query').value, docs={A:'Registration deadline: 15 January.',B:'Python workshop uses Google Colab.',C:'Tutorial venue: Room 12.'};
  const stop=new Set(['a','an','the','is','what','when','where','does','use','for','of','in','and']);
  const tokens=s=>new Set((s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!stop.has(w)));
  let qq=tokens(query), scores=Object.entries(docs).map(([k,v])=>[k,[...tokens(v)].filter(w=>qq.has(w)).length,v]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
  let threshold=initial('#af-strict').checked?2:1,best=scores[0];
  html(bars(scores.map(([k,s])=>['Source '+k,s,s+' match'+(s===1?'':'es')]),Math.max(1,...scores.map(x=>x[1])))+'<ol>'+scores.map(([k,s,v])=>'<li>Source '+k+': '+v+'</li>').join('')+'</ol>');
- result.textContent=best[1]>=threshold?'Retrieved source '+best[0]+': '+best[2]+(query==='scholarship deadline'?' ⚠ This does NOT answer the scholarship question.':''):'Abstain: no source passes the overlap rule.';return result.textContent;
+ const normalized=(query.toLowerCase().match(/[a-z0-9]+/g)||[]).join(' ');
+ const aliases={'registration deadline':'A','when must i register':'A','python workshop':'B','python workshop platform':'B','tutorial venue':'C','where is the tutorial':'C'};
+ const approved=Object.hasOwn(aliases,normalized)?aliases[normalized]:null;
+ if(initial('#af-verified').checked){
+  result.textContent=approved?'Approved intent · source '+approved+': '+docs[approved]:'Abstain: no approved intent; request clarification.';
+ } else {
+  result.textContent=best[1]>=threshold?'Retrieved candidate '+best[0]+': '+best[2]+(approved===best[0]?' · Known supported intent; verify the passage.':' · Candidate only: NOT a verified answer.'): 'Abstain: no source passes the overlap rule.';
+ }
+ return result.textContent;
 }
 render={missing,vectors,bayes,gradient,graph,ml,retrieval}[lab.dataset.lab];
 if(!render)return;

@@ -1,0 +1,29 @@
+/* Scoped to AI Foundations only. Existing catalogue and shared site assets unchanged. */
+.af-micro-list{display:grid;gap:.55rem;list-style:none;padding:0;margin:1rem 0}
+.af-micro-list a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.55rem;align-items:center;border:1px solid #c5dedd;border-radius:9px;background:#f4fbfa;padding:.65rem;color:#164b55;text-decoration:none;font-weight:650;line-height:1.35}
+.af-micro-list small{font-weight:500;color:#416678;white-space:nowrap}
+.af-micro-index{background:#d1ece6;color:#0b645a;border-radius:5px;padding:.15rem .4rem;font-weight:800;font-size:.8rem}
+.af-micro{scroll-margin-top:80px}.af-micro details{margin-top:.6rem}.af-micro summary{min-height:36px;line-height:1.4;padding:.2rem 0}
+.af-syntax{font-size:.9rem!important;border:1px dashed #94b7c1;background:#f5faf9;padding:.65rem .8rem;border-radius:8px;color:#264e5b}
+.af-predict-box{border-left:4px solid #e0a151;background:#fffaed;padding:.8rem;border-radius:8px;margin-top:.8rem}
+.af-predict-box label{display:block;font-weight:750;color:#704517}
+.af-predict-box textarea,.af-lab input[type=text],.af-micro input[type=text]{width:100%;max-width:100%;font:inherit;background:#fff;color:#1d3749;border:1px solid #94b6c1;border-radius:8px;padding:.55rem}
+.af-predict-box textarea{margin:.45rem 0;min-height:66px;resize:vertical}
+.af-micro .af-micro-choices{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.af-micro button.af-micro-choice{min-height:44px;max-width:100%;white-space:normal;text-align:left;line-height:1.35;padding:.55rem .75rem;border:1px solid #8ab2bd;background:white;border-radius:8px;color:#174b60;font:inherit;cursor:pointer}
+.af-micro button.af-micro-choice[aria-pressed=true]{background:#d9f1e7;border-color:#086a63}
+.af-micro .af-micro-status{display:block;min-height:1.5em;font-weight:700;color:#0b6258}
+.af-micro .af-mini-lab{margin-top:.7rem}
+.af-mini-lab input[type=range]{width:min(100%,230px);vertical-align:middle}
+.af-mini-lab .af-result{white-space:pre-line;font-size:.93rem}
+.af-card .af-micro-preview{color:#47616e;font-size:.79rem;line-height:1.4;border-top:1px solid #d8e8e8;padding-top:.45rem;margin-top:.1rem}
+.af-capstone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.7rem 0}
+.af-capstone-task{padding:.8rem;border:1px solid #d4e3e1;background:#f3faf7;border-radius:10px;min-width:0}
+.af-capstone-task strong{display:block;color:#075e54;font-size:.94rem}
+.af-capstone-task p{font-size:.9rem}
+.af-evidence-table{width:100%;border-collapse:collapse;font-size:.85rem;overflow-wrap:anywhere}
+.af-evidence-table td,.af-evidence-table th{border:1px solid #cededa;padding:.55rem;vertical-align:top;text-align:left}
+.af-evidence-table th{background:#dff2eb;color:#165646}
+.af-micro .af-micro-choices button:focus-visible{outline:3px solid #ad5600;outline-offset:2px}
+.af-lab .af-result{overflow-wrap:anywhere}
+@media(max-width:480px){.af-micro-list a{grid-template-columns:auto minmax(0,1fr)}.af-micro-list small{grid-column:2;white-space:normal}.af-capstone-grid{grid-template-columns:1fr}.af-micro button.af-micro-choice{width:100%}.af-mini-lab select{width:100%}.af-evidence-table th,.af-evidence-table td{font-size:.78rem;padding:.35rem}.af-lab input[type=range]{display:block;width:100%}.af-micro .af-result{font-size:.85rem}}
