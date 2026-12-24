@@ -1,0 +1,26 @@
+(()=>{const R=[["Python • Study time", "Arithmetic", "Variables and lists: store four sessions", "Write a function that handles empty input", "Clean blanks with pandas and compare zero filling", "Plot observed minutes with Matplotlib and explain missingness", "What mean uses only 4, 8 and 6?", "6. Dropping a missing session changes the denominator to three.", "courses/python-for-beginners/index.html", "https://cs50.harvard.edu/python/"], ["Linear algebra • Lesson ranker", "Coordinates and loops", "Encode two lesson features as NumPy vectors", "Rank candidates by dot product and cosine", "Apply a matrix stretch and find a fixed direction", "Center points and project onto a leading covariance eigenvector", "Cosine of (3,4) and (6,8)?", "1. Both nonzero vectors point in exactly the same direction.", "courses/linear-algebra/lesson-01.html#activity", "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"], ["Probability • Inbox filter", "Fractions and tables", "Build a two-way table of 100 messages", "Use Bayes to reverse a conditional probability", "Simulate Bernoulli trials and bootstrap the match rate", "Choose a threshold and compare false positives and misses", "What fraction of 17 matches are the 8 spam messages?", "8/17, about 47%. The denominator includes legitimate matches.", "courses/discrete-mathematics-for-ai/", "https://cs50.harvard.edu/ai/notes/2/"], ["Calculus • Train one neuron", "Functions and slopes", "Plot squared loss for a single weight", "Derive the slope and implement ten updates", "Estimate partial derivatives on a two-variable surface", "Check the chain rule numerically and compare step sizes", "First weight from zero with slope -6 and step 0.1?", "0.6. Subtract the scaled gradient. With step 1 this loss oscillates between equal values.", "courses/multivariable-calculus/lesson-03.html#activity", "https://developers.google.com/machine-learning/crash-course"], ["Graphs and ML • Route and audit", "Sets and Python dictionaries", "Model logical prerequisites with sets, relations and functions", "Count DAG routes by recurrence and trace a shortest path tree", "Contrast regression, clustering and classification on flowers", "Fit on training rows and publish a confusion matrix", "Which route costs five in the notebook?", "A to B to C to D. The costs sum to 2 + 1 + 2.", "courses/linear-algebra-for-data-science/lesson-01.html#activity", "https://cs50.harvard.edu/ai/"], ["Modern AI • Study assistant", "Similarity and a test split", "Compute attention weights for three tokens and inspect transformer embeddings", "Retrieve passages from your notes and compare answers with and without context", "Map agent tools as a graph and test unsupported claims", "Publish five test cases, sources, baseline and failure analysis", "Does a retrieved citation prove a claim?", "No. Read the passage, check assumptions and try a counterexample. Formal verification also requires the right statement.", "math-mini-labs.html", "https://developers.google.com/machine-learning/crash-course"]];const el=k=>document.getElementById(k+'27'),track=el('track'),work=el('work')
+let m=0,state={done:{},trials:[],t:0}
+try{state=JSON.parse(localStorage.ai27)||state}catch{}
+function sync(){
+ const n=Object.values(state.done).filter(Boolean).length
+ el('prog').value=n;el('count').textContent=n+' / 24 weeks complete'
+ el('trials').replaceChildren(...state.trials.map(x=>{let l=document.createElement('li');l.textContent=x;return l}))
+ try{localStorage.ai27=JSON.stringify(state)}catch{}
+}
+function show(){
+ track.selectedIndex=state.t
+ el('tip').textContent=['Repeat each notebook with a smaller example before moving on.','Turn each derivation into a tested function. Compare numerical and exact answers.','Derive each rule by hand and construct a failing test case before coding.'][state.t]
+ const r=R[m]
+ el('months').innerHTML=R.map((x,j)=>'<button aria-pressed="'+(j===m)+'" data-i="'+j+'">'+['1 Code','2 Vectors','3 Bayes','4 Slopes','5 Graphs','6 Agents'][j]+'</button>').join('')
+ work.innerHTML='<h3>'+r[0]+'</h3>Prerequisite • '+r[1]+'<p><a href="'+r[8]+'">Lab resource</a> · <a href="'+r[9]+'">Free course</a></p>'+r.slice(2,6).map((s,i)=>{let n=m*4+i+1;return '<label><input type="checkbox" value="'+n+'" '+(state.done[n]?'checked':'')+'> Week '+n+' · '+s+'</label>'}).join('')+'<details><summary>Checkpoint · '+r[6]+'</summary><p>'+r[7]+'</p></details>'
+ sync()
+}
+track.onchange=()=>{state.t=track.selectedIndex;show()}
+el('months').onclick=e=>{if(e.target.dataset.i!=null){m=+e.target.dataset.i;show();el('months').children[m].focus()}}
+work.onchange=e=>{state.done[e.target.value]=e.target.checked;sync()}
+const calc=()=>el('out').textContent='η = '+el('eta').value+' • loss = '+(9*(1-2*el('eta').value)**20).toPrecision(4)
+el('eta').oninput=calc
+el('save').onclick=()=>{state.trials.push(el('out').textContent);sync()}
+el('reset').onclick=()=>{if(confirm('Clear all weeks and trials?')){state={done:{},trials:[],t:0};m=0;el('eta').value=.1;calc();show()}}
+calc();show()
+})();

@@ -19,6 +19,32 @@
 <link rel="stylesheet" href="course-cards.css?v=details-2">
 <article class="research-notes learning-catalog">
   <h1>Courses &amp; Learning</h1>
+<section id="roadmap" aria-label="AI roadmap">
+<style>
+#roadmap{background:#101e33;color:white;border-radius:20px;padding:clamp(15px,4vw,40px);margin:20px 0;scroll-margin-top:100px;font:17px/1.55 system-ui;overflow-wrap:anywhere}
+#roadmap :is(h2,h3,p,li,label,summary){color:white;letter-spacing:normal;max-width:100%;font-family:inherit;line-height:1.5}
+#roadmap h2{font-size:clamp(24px,4vw,36px)}#roadmap a,#roadmap strong{color:#82f4df;text-decoration:underline}
+#roadmap :is(button,select){background:#25405b;color:white;padding:10px;border:1px solid #7695aa;border-radius:12px;font:inherit;max-width:100%;cursor:pointer}
+#roadmap :focus-visible{outline:3px solid orange}#roadmap button[aria-pressed=true]{background:#94f2cf;color:#102337}
+#roadmap label{display:block;margin:12px 0}#roadmap input{accent-color:#12b296;max-width:100%}
+#roadmap nav{display:flex;flex-wrap:wrap;gap:6px;position:static;background:none}
+#roadmap summary{cursor:pointer}#roadmap progress{width:100%}
+</style>
+<small>2027  /  FREE STUDY GUIDE</small><h2>Learn AI in 24 weeks</h2>
+<p>Choose a track. Build one project each month. Allow five hours weekly, including an hour to explain your results.</p>
+<a href="Roadmap.pdf" download>Download PDF</a> · Python notebooks <a href="Foundations.ipynb" download>Foundations</a> / <a href="Models.ipynb" download>Models</a>
+<label>Starting point <select id="track27"><option>Beginner</option><option>Mathematics</option><option>Computer science</option></select></label>
+<p id="tip27"></p><nav id="months27" aria-label="Choose month"></nav>
+<progress id="prog27" max="24" value="0"></progress><span id="count27"></span>
+<div id="work27"></div>
+<details><summary>Experiment • Will a larger step learn faster?</summary>
+<p>Predict the loss after ten updates from zero for L = (w − 3)². Try 0.1, 1 and 1.1. Each step subtracts 2η(w − 3).</p>
+<label>Step η <input id="eta27" type="range" min="0" max="1.2" step=".05" value=".1"></label>
+<output id="out27"></output><br><button id="save27">Record trial</button><ol id="trials27"></ol>
+<p>The error is multiplied by 1 − 2η. Its magnitude shrinks only for 0 &lt; η &lt; 1. What changes at the boundary?</p></details>
+<p>Progress stays in this browser when local storage is enabled. <button id="reset27">Reset progress</button></p>
+<small>Math &amp; AI Lab • Dr. Hira Benish. AI-assisted curriculum and code. Synthetic inbox example. Optional depth after week 20: graph neural networks and formal verification.</small>
+<script src="roadmap27.js" defer></script></section>
   <div class="learning-tutor"><p>Get explanations, hints and practice across the Lab.</p>
     <a href="/tutor.html"><span aria-hidden="true">✦</span> Open MathAI Tutor <span aria-hidden="true">→</span></a></div>
   <nav aria-label="Course departments"><a href="#mathematics">Mathematics</a> · <a href="#computing">Computing, AI &amp; Data Science</a> · <a href="#practice">Try the activities</a></nav>
