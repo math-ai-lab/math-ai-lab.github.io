@@ -10,6 +10,13 @@
   ],
   "blogs": [
     {
+      "title": "Three AIs Agree. Can They All Be Wrong?",
+      "summary": "Three AI assistants agree on a discount. Check the receipt, then explore how shared errors change the reliability of a majority vote.",
+      "url": "blogs/three-ais-agree.html",
+      "date": "2026-12-24",
+      "thumbnail": "assets/blogs/three-ais-agree-cover.png"
+    },
+    {
       "title": "Which Way Should the Robot Turn?",
       "summary": "The rover’s camera goes offline. Preview two routes and choose which landmark can tell the robot where it is.",
       "url": "blogs/which-way-should-the-robot-turn.html",
