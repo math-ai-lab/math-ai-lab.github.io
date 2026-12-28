@@ -10,6 +10,13 @@
   ],
   "blogs": [
     {
+      "title": "Different Graphs, Same Information: Can AI Tell the Difference?",
+      "summary": "Reverse arrows, compare adjacency matrices and test when the same information should produce the same AI output.",
+      "url": "blogs/graph-information-equivalence.html",
+      "date": "2026-12-28",
+      "thumbnail": "assets/blogs/graph-information-equivalence.svg"
+    },
+    {
       "title": "Three AIs Agree. Can They All Be Wrong?",
       "summary": "Three AI assistants agree on a discount. Check the receipt, then explore how shared errors change the reliability of a majority vote.",
       "url": "blogs/three-ais-agree.html",

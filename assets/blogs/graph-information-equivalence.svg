@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+<title id="t">Different graphs, same information?</title><desc id="d">One graph has two arrows pointing away from a central node and another reverses them.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102a43"/><stop offset="1" stop-color="#1a5e66"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#a1e8df"/></marker></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><text x="68" y="80" fill="#a1e8df" font-size="24" font-weight="700" font-family="Arial,sans-serif" letter-spacing="4">MATH &amp; AI LAB • RESEARCH TO PRACTICE</text>
+<text x="68" y="155" fill="#fff" font-size="56" font-weight="700" font-family="Arial,sans-serif">Different graphs,</text><text x="68" y="216" fill="#fff" font-size="56" font-weight="700" font-family="Arial,sans-serif">same information?</text>
+<g stroke="#a1e8df" stroke-width="10" marker-end="url(#a)"><path d="M265 344L167 453"/><path d="M312 344L408 453"/><path d="M792 453L889 344"/><path d="M1034 453L937 344"/></g>
+<g fill="#dcf9f2" stroke="#70c8c5" stroke-width="4"><circle cx="290" cy="316" r="37"/><circle cx="140" cy="484" r="37"/><circle cx="435" cy="484" r="37"/><circle cx="913" cy="316" r="37"/><circle cx="765" cy="484" r="37"/><circle cx="1060" cy="484" r="37"/></g>
+<g fill="#133e51" font-size="30" font-weight="700" text-anchor="middle" font-family="Arial,sans-serif"><text x="290" y="326">A</text><text x="140" y="494">B</text><text x="435" y="494">C</text><text x="913" y="326">A</text><text x="765" y="494">B</text><text x="1060" y="494">C</text></g>
+<text x="600" y="418" font-family="Arial,sans-serif" text-anchor="middle" fill="#f8df9b" font-size="56" font-weight="700">?</text>
+<text x="600" y="580" font-family="Arial,sans-serif" text-anchor="middle" fill="#e8f8f6" font-size="25">Graph theory • GNNs • Invariance</text></svg>
