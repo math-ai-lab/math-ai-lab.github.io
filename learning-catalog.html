@@ -2,39 +2,38 @@
 <link rel="stylesheet" href="course-cards.css?v=details-2">
 <article class="research-notes learning-catalog">
   <h1>Courses &amp; Learning</h1>
-<link rel="stylesheet" href="courses/ai-foundations-2027/course.css?v=1">
-<section class="af-feature" aria-labelledby="ai-foundations-feature">
-<div><p class="af-eyebrow">New course · Learn AI in 2027</p><h2 id="ai-foundations-feature">AI Foundations 2027: From Mathematics to AI</h2><p>Seven compact modules with real-world decisions, interactive experiments, Python/Colab workbooks and self-checks. Begin here, then use the 24-week roadmap below for deeper study.</p><div class="af-actions"><a class="af-btn" href="courses/ai-foundations-2027/">Start the course →</a><a class="af-btn alt" href="#roadmap">24-week study plan ↓</a></div></div><svg class="af-art" viewBox="0 0 240 150" role="img" aria-label="Seven connected stages from data to AI"><g fill="none" stroke="#87d9d1" stroke-width="2"><path d="M25 35H90L120 78L150 35H215M120 78V124M25 35V124H120H215V35"/></g><g fill="#153e50" stroke="#a9f2db" stroke-width="2"><circle cx="25" cy="35" r="16"/><circle cx="90" cy="35" r="16"/><circle cx="150" cy="35" r="16"/><circle cx="215" cy="35" r="16"/><circle cx="120" cy="78" r="19"/><circle cx="25" cy="124" r="16"/><circle cx="215" cy="124" r="16"/></g><g text-anchor="middle" fill="#e3fff7" font-family="system-ui,sans-serif" font-weight="700" font-size="10"><text x="25" y="39">01</text><text x="90" y="39">02</text><text x="150" y="39">03</text><text x="215" y="39">04</text><text x="120" y="82">AI</text><text x="25" y="128">05</text><text x="215" y="128">06</text><text x="120" y="143">07</text></g></svg></section>
-<section id="roadmap" aria-label="AI roadmap">
-<style>
-#roadmap{background:#101e33;color:white;border-radius:20px;padding:clamp(15px,4vw,40px);margin:20px 0;scroll-margin-top:100px;font:17px/1.55 system-ui;overflow-wrap:anywhere}
-#roadmap :is(h2,h3,p,li,label,summary){color:white;letter-spacing:normal;max-width:100%;font-family:inherit;line-height:1.5}
-#roadmap h2{font-size:clamp(24px,4vw,36px)}#roadmap a,#roadmap strong{color:#82f4df;text-decoration:underline}
-#roadmap :is(button,select){background:#25405b;color:white;padding:10px;border:1px solid #7695aa;border-radius:12px;font:inherit;max-width:100%;cursor:pointer}
-#roadmap :focus-visible{outline:3px solid orange}#roadmap button[aria-pressed=true]{background:#94f2cf;color:#102337}
-#roadmap label{display:block;margin:12px 0}#roadmap input{accent-color:#12b296;max-width:100%}
-#roadmap nav{display:flex;flex-wrap:wrap;gap:6px;position:static;background:none}
-#roadmap summary{cursor:pointer}#roadmap progress{width:100%}
-</style>
-<small>2027  /  FREE STUDY GUIDE</small><h2>Learn AI in 24 weeks</h2>
-<p>Choose a track. Build one project each month. Allow five hours weekly, including an hour to explain your results.</p>
-<a href="Roadmap.pdf" download>Download PDF</a> · Python notebooks <a href="Foundations.ipynb" download>Foundations</a> / <a href="Models.ipynb" download>Models</a>
-<label>Starting point <select id="track27"><option>Beginner</option><option>Mathematics</option><option>Computer science</option></select></label>
-<p id="tip27"></p><nav id="months27" aria-label="Choose month"></nav>
-<progress id="prog27" max="24" value="0"></progress><span id="count27"></span>
-<div id="work27"></div>
-<details><summary>Experiment • Will a larger step learn faster?</summary>
-<p>Predict the loss after ten updates from zero for L = (w − 3)². Try 0.1, 1 and 1.1. Each step subtracts 2η(w − 3).</p>
-<label>Step η <input id="eta27" type="range" min="0" max="1.2" step=".05" value=".1"></label>
-<output id="out27"></output><br><button id="save27">Record trial</button><ol id="trials27"></ol>
-<p>The error is multiplied by 1 − 2η. Its magnitude shrinks only for 0 &lt; η &lt; 1. What changes at the boundary?</p></details>
-<p>Progress stays in this browser when local storage is enabled. <button id="reset27">Reset progress</button></p>
-<small>Math &amp; AI Lab • Dr. Hira Benish. AI-assisted curriculum and code. Synthetic inbox example. Optional depth after week 20: graph neural networks and formal verification.</small>
-<script src="roadmap27.js" defer></script></section>
   <div class="learning-tutor"><p>Get explanations, hints and practice across the Lab.</p>
     <a href="/tutor.html"><span aria-hidden="true">✦</span> Open MathAI Tutor <span aria-hidden="true">→</span></a></div>
-  <nav aria-label="Course departments"><a href="#mathematics">Mathematics</a> · <a href="#computing">Computing, AI &amp; Data Science</a> · <a href="#practice">Try the activities</a></nav>
+  <aside class="learning-news" aria-label="Latest course news">
+    <strong class="learning-news-badge">New course</strong>
+    <p><a href="#ai-foundations-feature">AI Foundations 2027 is live!</a> Explore 20 practical micro-lessons and the companion 24-week roadmap.</p>
+  </aside>
+  <style>
+    .learning-catalog .learning-news{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:0 0 1.25rem;padding:.75rem 1rem;background:#e9f7f4;color:#173947;border:1px solid #9bcfc8;border-left:4px solid #157572;border-radius:12px}
+    .learning-catalog .learning-news-badge{font-size:.76rem;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;background:#135b57;color:#fff;padding:.24rem .55rem;border-radius:6px;white-space:nowrap}
+    .learning-catalog .learning-news p{margin:0;color:#173947;flex:1 1 18rem;font-size:.95rem;line-height:1.5;max-width:none}
+    .learning-catalog .learning-news a{color:#075b57;font-weight:700;text-decoration:underline;text-underline-offset:.15em}
+    .learning-catalog .learning-news a:focus-visible{outline:3px solid #235dc0;outline-offset:3px}
+    .learning-catalog #ai-courses .department-courses{max-width:49rem}
+    .learning-catalog #ai-foundations-feature{scroll-margin-top:7rem}
+    .learning-catalog #ai-courses .course-card .course-details>span{display:block;color:inherit;margin:0;text-decoration:none}
+    .learning-catalog #ai-courses .course-card .course-details>span+span{margin-top:.2rem}
+    @media(max-width:480px){.learning-catalog .learning-news{gap:.35rem;padding:.7rem .8rem}}
+  </style>
+  <nav aria-label="Course departments"><a href="#ai-courses">AI Courses</a> · <a href="#mathematics">Mathematics</a> · <a href="#computing">Computing, AI &amp; Data Science</a> · <a href="#practice">Try the activities</a></nav>
   <label class="learning-motion"><input type="checkbox"> Pause thumbnail motion</label>
+  <section id="ai-courses"><h2>AI Courses</h2>
+    <div class="department-courses">
+    <a class="course-card" id="ai-foundations-feature" href="courses/ai-foundations-2027/">
+      <div class="course-thumb" style="--shade:#155b65"><svg viewBox="0 0 240 150" aria-hidden="true" focusable="false"><g fill="none" stroke="#87d9d1" stroke-width="2"><path d="M25 35H90L120 78L150 35H215M120 78V124M25 35V124H120H215V35"/></g><g fill="#153e50" stroke="#a9f2db" stroke-width="2"><circle cx="25" cy="35" r="16"/><circle cx="90" cy="35" r="16"/><circle cx="150" cy="35" r="16"/><circle cx="215" cy="35" r="16"/><circle cx="120" cy="78" r="19"/><circle cx="25" cy="124" r="16"/><circle cx="215" cy="124" r="16"/></g><g text-anchor="middle" fill="#e3fff7" font-family="system-ui,sans-serif" font-weight="700" font-size="10"><text x="25" y="39">01</text><text x="90" y="39">02</text><text x="150" y="39">03</text><text x="215" y="39">04</text><text x="120" y="82">AI</text><text x="25" y="128">05</text><text x="215" y="128">06</text><text x="120" y="143">07</text></g></svg></div>
+      <h3>AI Foundations 2027: From Mathematics to AI</h3><p>Seven project-led modules, 20 concise micro-lessons, interactive experiments, Python workbooks, self-checks and a capstone.</p><p class="course-details"><span><strong>Level:</strong> Foundational</span><span><strong>Audience:</strong> Beginners learning AI</span><span><strong>Suggested background:</strong> Basic algebra; start with Python for Beginners if new to coding</span></p><span>Open course ↗</span>
+    </a>
+    <a class="course-card" href="#roadmap">
+      <div class="course-thumb" style="--shade:#344579"><svg aria-hidden="true" focusable="false" viewBox="0 0 168 104" fill="none" stroke="#a9eee7" stroke-width="2.4"><path d="M19 75H43V61H68V47H93V33H118V19H147" stroke-linejoin="round"/><g fill="#ffdc9d" stroke="none"><circle cx="19" cy="75" r="4"/><circle cx="43" cy="61" r="4"/><circle cx="68" cy="47" r="4"/><circle cx="93" cy="33" r="4"/><circle cx="118" cy="19" r="4"/><circle cx="147" cy="19" r="4"/></g><text x="19" y="94" fill="#e3fff7" stroke="none" font-size="10" font-family="system-ui,sans-serif">WEEK 1</text><text x="109" y="10" fill="#e3fff7" stroke="none" font-size="10" font-family="system-ui,sans-serif">WEEK 24</text></svg></div>
+      <h3>Learn AI in 24 Weeks</h3><p>Free self-study roadmap with personalized learning tracks, six monthly projects, downloadable PDF and Python notebooks, and a progress tracker.</p><p class="course-details"><span><strong>Level:</strong> Beginner to applied</span><span><strong>Audience:</strong> Independent AI learners</span><span><strong>Study plan:</strong> 5 hours per week</span></p><span>Open study guide →</span>
+    </a>
+    </div>
+  </section>
   <section id="mathematics"><h2>Department of Mathematics</h2>
     <div class="department-courses">
     <a class="course-card" href="courses/discrete-structures/">
@@ -71,6 +70,32 @@
     </div>
     </div>
   </section>
+<section id="roadmap" aria-label="AI roadmap">
+<style>
+#roadmap{background:#101e33;color:white;border-radius:20px;padding:clamp(15px,4vw,40px);margin:20px 0;scroll-margin-top:100px;font:17px/1.55 system-ui;overflow-wrap:anywhere}
+#roadmap :is(h2,h3,p,li,label,summary){color:white;letter-spacing:normal;max-width:100%;font-family:inherit;line-height:1.5}
+#roadmap h2{font-size:clamp(24px,4vw,36px)}#roadmap a,#roadmap strong{color:#82f4df;text-decoration:underline}
+#roadmap :is(button,select){background:#25405b;color:white;padding:10px;border:1px solid #7695aa;border-radius:12px;font:inherit;max-width:100%;cursor:pointer}
+#roadmap :focus-visible{outline:3px solid orange}#roadmap button[aria-pressed=true]{background:#94f2cf;color:#102337}
+#roadmap label{display:block;margin:12px 0}#roadmap input{accent-color:#12b296;max-width:100%}
+#roadmap nav{display:flex;flex-wrap:wrap;gap:6px;position:static;background:none}
+#roadmap small{color:#d3e6f2}#roadmap summary{cursor:pointer}#roadmap progress{width:100%}
+</style>
+<small>2027  /  FREE STUDY GUIDE</small><h2>Learn AI in 24 weeks</h2>
+<p>Choose a track. Build one project each month. Allow five hours weekly, including an hour to explain your results.</p>
+<a href="Roadmap.pdf" download>Download PDF</a> · Python notebooks <a href="Foundations.ipynb" download>Foundations</a> / <a href="Models.ipynb" download>Models</a>
+<label>Starting point <select id="track27"><option>Beginner</option><option>Mathematics</option><option>Computer science</option></select></label>
+<p id="tip27"></p><nav id="months27" aria-label="Choose month"></nav>
+<progress id="prog27" max="24" value="0"></progress><span id="count27"></span>
+<div id="work27"></div>
+<details><summary>Experiment • Will a larger step learn faster?</summary>
+<p>Predict the loss after ten updates from zero for L = (w − 3)². Try 0.1, 1 and 1.1. Each step subtracts 2η(w − 3).</p>
+<label>Step η <input id="eta27" type="range" min="0" max="1.2" step=".05" value=".1"></label>
+<output id="out27"></output><br><button id="save27">Record trial</button><ol id="trials27"></ol>
+<p>The error is multiplied by 1 − 2η. Its magnitude shrinks only for 0 &lt; η &lt; 1. What changes at the boundary?</p></details>
+<p>Progress stays in this browser when local storage is enabled. <button id="reset27">Reset progress</button></p>
+<small>Math &amp; AI Lab • Dr. Hira Benish. AI-assisted curriculum and code. Synthetic inbox example. Optional depth after week 20: graph neural networks and formal verification.</small>
+<script src="roadmap27.js" defer></script></section>
   <section id="practice"><h2>Practice in the lab</h2><p><a href="weekly-challenge.html">Weekly challenge</a> · <a href="educator-toolkit.html">Educator toolkit</a> · <a href="student-gallery.html">Student gallery</a></p>
     <div class="learning-tools">
     <div class="tool-tile"><!-- CYCLE --></div>
