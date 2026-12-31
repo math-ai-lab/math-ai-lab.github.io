@@ -10,6 +10,13 @@
   ],
   "blogs": [
     {
+      "title": "AI says “Done.” Did it really happen?",
+      "summary": "An AI says your seat is reserved, but the service times out. Play both hidden booking worlds and explore expected loss.",
+      "url": "blogs/ai-says-done.html",
+      "date": "2026-12-31",
+      "thumbnail": "assets/blogs/ai-says-done-cover.png"
+    },
+    {
       "title": "Different Graphs, Same Information: Can AI Tell the Difference?",
       "summary": "Reverse arrows, compare adjacency matrices and test when the same information should produce the same AI output.",
       "url": "blogs/graph-information-equivalence.html",
