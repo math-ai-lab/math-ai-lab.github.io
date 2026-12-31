@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mathailab.pk/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mathailab.pk/about.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://mathailab.pk/artifacts.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mathailab.pk/artifacts.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://mathailab.pk/locate-the-fault.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mathailab.pk/mathematical-workbench.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mathailab.pk/math-mini-labs.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -139,4 +139,5 @@
   <url><loc>https://mathailab.pk/blogs/graph-information-equivalence.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://mathailab.pk/courses/discrete-mathematics-for-ai/lectures/graph-adventure-studio/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://mathailab.pk/blogs/ai-says-done.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://mathailab.pk/AI-Learning-Arena.html</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
